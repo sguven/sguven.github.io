@@ -61,6 +61,17 @@ select{font:inherit;font-size:18px;padding:8px 10px;border:0;border-radius:8px;b
 .satir .tik{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:17px;color:transparent}
 .satir.tamam .tik{background:var(--ok);border-color:var(--ok);color:#fff}
 
+.ozel{background:#FFF3D6;border-left:5px solid var(--amber);border-radius:0 12px 12px 0;padding:12px 14px;margin-bottom:14px;font-weight:600}
+.ramazan{display:flex;align-items:center;gap:10px;background:var(--green2);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.ramazan b{flex:1;font-size:18px;line-height:1.25}
+.ramazan span{text-align:center;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.12);border-radius:10px;padding:6px 10px}
+.ramazan i{display:block;font-style:normal;font-weight:400;font-size:14px;opacity:.85}
+.soz{background:var(--card);border-radius:14px;padding:16px 18px;margin:10px 0 0;box-shadow:0 1px 2px rgba(20,40,34,.08)}
+.soz blockquote{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:23px;line-height:1.35}
+.soz figcaption{color:var(--soft);font-size:17px;margin-top:8px}
+.soz.ic{background:var(--tint);box-shadow:none;margin-top:18px}
+.ipucu{font-size:22px;line-height:1.5;margin-top:4px}
+
 /* --- Adım sayfaları --- */
 .ust{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .geri{flex:none;display:flex;align-items:center;gap:6px;min-height:48px;padding:0 14px 0 10px;border-radius:999px;background:var(--card);
@@ -107,6 +118,8 @@ p{margin-bottom:12px}
   <section id="ana">
     <h1 class="selam" id="selam"></h1>
     <p class="tarih" id="tarih"></p>
+    <p class="ozel" id="ozel" hidden></p>
+    <div class="ramazan" id="ramazan" hidden></div>
     <div class="one">
       <div class="gorsel" id="o-gorsel" aria-hidden="true"></div>
       <div class="yazi">
@@ -118,6 +131,8 @@ p{margin-bottom:12px}
     <h2 class="baslik">Bugün neler var</h2>
     <p class="durum" id="durum"></p>
     <div id="liste"></div>
+    <h2 class="baslik">Günün sözü</h2>
+    <figure class="soz"><blockquote id="soz"></blockquote><figcaption id="anlam"></figcaption></figure>
   </section>
 
   <section id="akis" hidden>
@@ -129,70 +144,10 @@ p{margin-bottom:12px}
   </section>
 </main>
 
+<script src="icerik-1.js"></script>
+<script src="icerik-2.js"></script>
+<script src="icerik-3.js"></script>
 <script>
-/* ================= İÇERİK =================
-   Her gün: bilgi, tarihte bugün, video, 3 soru.
-   Yeni gün eklemek için aşağıya "AA-GG" anahtarıyla aynı kalıpta bir kayıt eklemek yeterli.
-   video.id: YouTube video kimliği (varsa sayfada oynar). Yoksa "ara" metniyle YouTube'da arama açılır. */
-const GUNLER = {
- "12-07": {
-  bilgi:{e:"🍯",b:"Bal bozulmayan tek yiyecektir",m:["Mısır'daki firavun mezarlarında binlerce yıllık bal kavanozları bulundu ve bal hâlâ yenebilir durumdaydı.","Sebebi basit: balda su çok az, şeker çok fazladır. Mikroplar bu ortamda yaşayamaz. Kapağı kapalı durdukça bal yıllarca bozulmaz."]},
-  tarih:{y:1941,b:"Pearl Harbor baskını",m:"Japon uçakları Hawaii'deki Amerikan deniz üssüne ani bir saldırı düzenledi. Bu olay Amerika'nın İkinci Dünya Savaşı'na girmesine yol açtı."},
-  video:{b:"Arılar balı nasıl yapar?",ara:"arılar balı nasıl yapar belgesel"},
-  sorular:[
-   {s:"Sınırlarımız içindeki en uzun nehir hangisidir?",c:["Kızılırmak","Sakarya","Fırat"],d:0,a:"Kızılırmak 1.355 km ile Türkiye'de doğup Türkiye'de denize dökülen en uzun nehirdir."},
-   {s:"İstiklal Marşı'nın şairi kimdir?",c:["Yahya Kemal Beyatlı","Mehmet Akif Ersoy","Namık Kemal"],d:1,a:"Mehmet Akif Ersoy marşı 1921'de yazdı ve ödülünü kabul etmedi."},
-   {s:"Bir yılda kaç hafta vardır?",c:["48","50","52"],d:2,a:"Bir yıl 52 hafta ve 1 gündür."}]},
- "12-08": {
-  bilgi:{e:"🐙",b:"Ahtapotun üç kalbi vardır",m:["İki kalp kanı solungaçlara, üçüncüsü vücudun geri kalanına pompalar. Kanı da bizimki gibi kırmızı değil, mavidir.","Ahtapot yüzerken vücuda kan pompalayan kalbi durur. Bu yüzden yüzmek yerine çoğu zaman deniz dibinde yürümeyi tercih eder."]},
-  tarih:{y:1980,b:"John Lennon hayatını kaybetti",m:"Beatles grubunun kurucularından John Lennon, New York'ta evinin önünde uğradığı silahlı saldırıda öldü. 40 yaşındaydı."},
-  video:{b:"Ahtapotların şaşırtan zekâsı",ara:"ahtapot belgesel türkçe"},
-  sorular:[
-   {s:"Dünyanın en büyük okyanusu hangisidir?",c:["Atlas Okyanusu","Hint Okyanusu","Büyük Okyanus"],d:2,a:"Büyük Okyanus (Pasifik), dünya yüzeyinin yaklaşık üçte birini kaplar."},
-   {s:"Türkiye'nin en yüksek dağı hangisidir?",c:["Ağrı Dağı","Erciyes","Uludağ"],d:0,a:"Ağrı Dağı 5.137 metre ile Türkiye'nin en yüksek noktasıdır."},
-   {s:"Gökkuşağında kaç renk vardır?",c:["5","7","9"],d:1,a:"Kırmızı, turuncu, sarı, yeşil, mavi, lacivert ve mor."}]},
- "12-09": {
-  bilgi:{e:"🗿",b:"Göbeklitepe, piramitlerden çok daha eskidir",m:["Şanlıurfa'daki Göbeklitepe yaklaşık 12 bin yıl önce yapıldı. Mısır piramitlerinden yaklaşık 7 bin yıl daha eskidir.","Bu dev taşları dikenler henüz çiftçilik bilmiyor, çanak çömlek kullanmıyordu. Bilinen en eski anıtsal yapılardan biridir."]},
-  tarih:{y:1979,b:"Çiçek hastalığı dünyadan silindi",m:"Uluslararası bilim kurulu, çiçek hastalığının tüm dünyada yok edildiğini onayladı. Aşıyla tamamen ortadan kaldırılan ilk insan hastalığı oldu."},
-  video:{b:"Göbeklitepe'nin hikâyesi",ara:"Göbeklitepe belgeseli"},
-  sorular:[
-   {s:"Göbeklitepe hangi ilimizdedir?",c:["Mardin","Şanlıurfa","Gaziantep"],d:1,a:"Göbeklitepe, Şanlıurfa şehir merkezine yaklaşık 15 km uzaklıktadır."},
-   {s:"Yüzölçümü en büyük ilimiz hangisidir?",c:["Konya","Ankara","Sivas"],d:0,a:"Konya, yüzölçümü bakımından Türkiye'nin en büyük ilidir."},
-   {s:"Peribacalarıyla ünlü Kapadokya'nın merkezi sayılan il hangisidir?",c:["Kayseri","Niğde","Nevşehir"],d:2,a:"Göreme, Ürgüp ve Avanos Nevşehir'e bağlıdır."}]},
- "12-10": {
-  bilgi:{e:"🌷",b:"Lale Hollanda'ya Osmanlı'dan gitti",m:["Bugün Hollanda'nın simgesi olan lale, Avrupa'ya 16. yüzyılda İstanbul'dan götürüldü. Çiçeğin anavatanı Orta Asya'dır.","Hollanda'da lale öyle sevildi ki bir dönem tek bir lale soğanı bir ev fiyatına satıldı."]},
-  tarih:{y:1948,b:"İnsan Hakları Evrensel Beyannamesi kabul edildi",m:"Birleşmiş Milletler, bütün insanların eşit haklarla doğduğunu ilan eden beyannameyi Paris'te kabul etti. 10 Aralık o günden beri İnsan Hakları Günü olarak anılır."},
-  video:{b:"Lalenin İstanbul'dan Hollanda'ya yolculuğu",ara:"lalenin tarihi Osmanlı Hollanda belgesel"},
-  sorular:[
-   {s:"Lale Devri hangi padişah zamanındadır?",c:["III. Ahmed","II. Mahmud","Kanuni Sultan Süleyman"],d:0,a:"Lale Devri, III. Ahmed döneminde 1718-1730 yılları arasındadır."},
-   {s:"İstanbul hangi yıl fethedildi?",c:["1071","1299","1453"],d:2,a:"Fatih Sultan Mehmed İstanbul'u 29 Mayıs 1453'te fethetti."},
-   {s:"Nobel Edebiyat Ödülü alan ilk Türk yazar kimdir?",c:["Yaşar Kemal","Orhan Pamuk","Aziz Nesin"],d:1,a:"Orhan Pamuk ödülü 2006 yılında aldı."}]},
- "12-11": {
-  bilgi:{e:"🐈",b:"Kediler tatlı tadını alamaz",m:["Kedilerin dilinde tatlıyı algılayan tat alıcısı çalışmaz. Bu yüzden şekerli yiyecekler onlara bir şey ifade etmez.","Bir kedi pastaya ilgi gösteriyorsa sebebi şekeri değil, içindeki yağ ve süttür."]},
-  tarih:{y:1946,b:"UNICEF kuruldu",m:"Birleşmiş Milletler, İkinci Dünya Savaşı'ndan zarar gören çocuklara yardım etmek için UNICEF'i kurdu. Kurum bugün 190'dan fazla ülkede çalışıyor."},
-  video:{b:"Kediler hakkında bilmediklerimiz",ara:"kediler hakkında ilginç bilgiler belgesel"},
-  sorular:[
-   {s:"Van kedisi en çok hangi özelliğiyle bilinir?",c:["Kuyruksuz olmasıyla","İki gözünün farklı renkte olabilmesiyle","Hiç miyavlamamasıyla"],d:1,a:"Van kedisinin bir gözü mavi, diğeri kehribar rengi olabilir. Suyu sevmesiyle de tanınır."},
-   {s:"İnsan vücudunun en büyük organı hangisidir?",c:["Deri","Karaciğer","Akciğer"],d:0,a:"Deri, yetişkin bir insanda yaklaşık 2 metrekare yer kaplar."},
-   {s:"Bir düzine kaç tanedir?",c:["10","12","20"],d:1,a:"Bir düzine 12 tanedir."}]},
- "12-12": {
-  bilgi:{e:"🍵",b:"Dünyada en çok çayı biz içiyoruz",m:["Kişi başına çay tüketiminde Türkiye dünyada ilk sıradadır. Bir kişi yılda ortalama 3 kilodan fazla çay tüketir.","Oysa çay bizde çok eski değildir. Rize'de yaygın çay tarımı ancak Cumhuriyet döneminde, 1930'larda başladı."]},
-  tarih:{y:1901,b:"Okyanusu aşan ilk radyo sinyali",m:"İtalyan mucit Marconi, İngiltere'den gönderilen radyo sinyalini Atlas Okyanusu'nun öbür yakasında, Kanada'da almayı başardı. Telsiz haberleşmenin yolu açıldı."},
-  video:{b:"Rize'de çay nasıl toplanır?",ara:"Rize çay hasadı belgesel"},
-  sorular:[
-   {s:"Türkiye'de çay en çok hangi ilde yetişir?",c:["Trabzon","Rize","Artvin"],d:1,a:"Türkiye'deki çayın büyük bölümü Rize'de üretilir."},
-   {s:"Su deniz seviyesinde kaç derecede kaynar?",c:["90","100","120"],d:1,a:"Su deniz seviyesinde 100 derecede kaynar. Yükseklere çıkıldıkça bu derece düşer."},
-   {s:"Kahve Osmanlı'ya hangi ülkeden gelmiştir?",c:["Yemen","Brezilya","Hindistan"],d:0,a:"Kahve İstanbul'a 16. yüzyılda Yemen'den geldi."}]},
- "12-13": {
-  bilgi:{e:"🦩",b:"Flamingolar pembe doğmaz",m:["Yavru flamingolar gri-beyazdır. Pembe renklerini yedikleri küçük karideslerden ve yosunlardan alırlar.","Tuz Gölü, flamingoların dünyadaki en büyük kuluçka alanlarından biridir. Her yaz binlerce yavru burada yumurtadan çıkar."]},
-  tarih:{y:1642,b:"Yeni Zelanda'yı gören ilk Avrupalı",m:"Hollandalı denizci Abel Tasman, Yeni Zelanda kıyılarını gören ilk Avrupalı oldu. Avustralya'nın güneyindeki Tasmanya adası onun adını taşır."},
-  video:{b:"Tuz Gölü'nün flamingoları",ara:"Tuz Gölü flamingolar belgesel"},
-  sorular:[
-   {s:"Türkiye'nin en büyük gölü hangisidir?",c:["Tuz Gölü","Beyşehir Gölü","Van Gölü"],d:2,a:"Van Gölü, Türkiye'nin en büyük gölüdür. Tuz Gölü ikinci sıradadır."},
-   {s:"Tuz Gölü hangi bölgemizdedir?",c:["İç Anadolu","Ege","Akdeniz"],d:0,a:"Tuz Gölü Ankara, Konya ve Aksaray arasında, İç Anadolu'dadır."},
-   {s:"Karada en hızlı koşan hayvan hangisidir?",c:["Aslan","Çita","Ceylan"],d:1,a:"Çita kısa mesafede saatte 100 kilometreyi aşabilir."}]}
-};
-
 const SEHIRLER = {
  "Aliağa":[38.7996,26.9707],"Köprüköy":[39.571,33.432],"Ankara":[39.9334,32.8597],"Kırıkkale":[39.8468,33.5153]
 };
@@ -206,6 +161,8 @@ const kayit = {
 // Telefon nerede olursa olsun Türkiye saatine göre çalışır
 function trSimdi(){
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
+  const o=/^(\d{4})-(\d{2})-(\d{2})$/.exec(new URLSearchParams(location.search).get("gun")||"");
+  if(o) return {y:+o[1],m:+o[2],d:+o[3],dk:p.hour*60+p.minute}; // önizleme: adresin sonuna ?gun=2027-02-10 yaz
   return {y:p.year,m:p.month,d:p.day,dk:p.hour*60+p.minute};
 }
 const AYLAR=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
@@ -242,10 +199,16 @@ function vakitCiz(){
   }else{
     const k=v[sira][1]-t.dk, h=Math.floor(k/60), d=k%60;
     $("s-ad").textContent="Sıradaki vakit, "+s;
-    $("s-vkt").textContent=v[sira][0]+" "+saat(v[sira][1]);
+    $("s-vkt").textContent=(ramazanGunu()&&sira===4?"İftar":v[sira][0])+" "+saat(v[sira][1]);
     $("s-kalan").textContent=(h?h+" sa ":"")+d+" dk kaldı";
   }
 }
+// Diyanet takvimine göre 2027 Ramazan'ı: 8 Şubat - 8 Mart
+function ramazanGunu(){
+  const t=trSimdi(), g=Math.round((Date.UTC(t.y,t.m-1,t.d)-Date.UTC(2027,1,8))/86400000)+1;
+  return g>=1&&g<=29?g:0;
+}
+function bugunVakit(){const t=trSimdi(),[lat,lng]=SEHIRLER[$("sehir").value];return vakitHesapla(t.y,t.m,t.d,lat,lng)}
 $("seritbtn").onclick=()=>{const p=$("panel"),a=p.hidden;p.hidden=!a;$("seritbtn").setAttribute("aria-expanded",a)};
 
 /* ================= GÜNÜN İÇERİĞİ ================= */
@@ -257,9 +220,26 @@ const gunListe=Object.keys(GUNLER);
 const ozel=!!GUNLER[anahtar];
 const G=GUNLER[anahtar]||GUNLER[gunListe[Math.floor(Date.UTC(bugun.y,bugun.m-1,bugun.d)/86400000)%gunListe.length]];
 
-// Adımlar: bilgi, (tarihte bugün), video, sorular, sonuç
+const OZEL={
+ "2026-12-10":"Bu gece Regaib Kandili. Kandilin mübarek olsun.",
+ "2026-12-21":"Bu gece yılın en uzun gecesi. Yarından sonra günler uzamaya başlıyor.",
+ "2026-12-31":"Yılın son günü. Yeni yıl sağlık ve huzur getirsin.",
+ "2027-01-01":"Yeni yılın kutlu olsun.",
+ "2027-01-04":"Bu gece Miraç Kandili. Kandilin mübarek olsun.",
+ "2027-01-22":"Bu gece Berat Kandili. Kandilin mübarek olsun.",
+ "2027-02-08":"Hoş geldin Ramazan. Bugün ilk oruç.",
+ "2027-02-14":"Sevgililer Günü kutlu olsun.",
+ "2027-03-05":"Bu gece Kadir Gecesi. Mübarek olsun.",
+ "2027-03-08":"Bugün arefe ve Dünya Kadınlar Günü. Günün kutlu olsun.",
+ "2027-03-09":"Ramazan Bayramın mübarek olsun.",
+ "2027-03-10":"Bayramın ikinci günü. İyi bayramlar.",
+ "2027-03-11":"Bayramın üçüncü günü. İyi bayramlar."
+};
+
+// Adımlar: bilgi, (tarihte bugün), ipucu, video, sorular, sonuç
 const adimlar=[{t:"bilgi"}];
 if(ozel) adimlar.push({t:"tarih"});
+adimlar.push({t:"ipucu"});
 adimlar.push({t:"video"});
 const ilkSoru=adimlar.length;
 G.sorular.forEach((s,i)=>adimlar.push({t:"soru",i}));
@@ -268,8 +248,11 @@ adimlar.push({t:"son"});
 // Ana sayfadaki bölümler
 const bolumler=[{k:"bilgi",ik:G.bilgi.e,b:"Günün bilgisi",a:G.bilgi.b,git:0}];
 if(ozel) bolumler.push({k:"tarih",ik:"📅",b:"Tarihte bugün",a:G.tarih.y+": "+G.tarih.b,git:1});
+bolumler.push({k:"ipucu",ik:"🏠",b:"Evde işine yarar",a:G.ipucu,git:ilkSoru-2});
 bolumler.push({k:"video",ik:"▶️",b:"Günün videosu",a:G.video.b,git:ilkSoru-1});
 bolumler.push({k:"oyun",ik:"❓",b:"Bilgi oyunu",a:G.sorular.length+" kısa soru",git:ilkSoru});
+// Doğru şık hep aynı yerde durmasın diye şıklar her açılışta karıştırılır
+G.sorular.forEach(s=>{const dogru=s.c[s.d];for(let i=s.c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[s.c[i],s.c[j]]=[s.c[j],s.c[i]]}s.d=s.c.indexOf(dogru)});
 
 let gorulen=kayit.al("gorulen",{}); if(gorulen.gun!==tarihStr) gorulen={gun:tarihStr,k:[]};
 function isaretle(k){if(!gorulen.k.includes(k)){gorulen.k.push(k);kayit.yaz("gorulen",gorulen)}}
@@ -279,6 +262,10 @@ function anaCiz(){
   const h=trSimdi().dk/60;
   $("selam").textContent=h<5?"İyi geceler":h<12?"Günaydın":h<18?"İyi günler":"İyi akşamlar";
   $("tarih").textContent=`${bugun.d} ${AYLAR[bugun.m-1]} ${bugun.y}, ${HAFTA[new Date(Date.UTC(bugun.y,bugun.m-1,bugun.d)).getUTCDay()]}`;
+  const oz=OZEL[tarihStr]; $("ozel").hidden=!oz; if(oz) $("ozel").textContent=oz;
+  const rg=ramazanGunu(), rk=$("ramazan"); rk.hidden=!rg;
+  if(rg){const v=bugunVakit(); rk.innerHTML=`<b>Ramazan'ın ${rg}. günü</b><span><i>Sahur bitişi</i>${saat(v[0][1])}</span><span><i>İftar</i>${saat(v[4][1])}</span>`}
+  $("soz").textContent=G.soz.s; $("anlam").textContent=G.soz.a;
   $("o-gorsel").textContent=G.bilgi.e; $("o-baslik").textContent=G.bilgi.b;
   const biten=bolumler.filter(b=>gorulen.k.includes(b.k)).length, hepsi=biten===bolumler.length;
   const sonraki=bolumler.find(b=>!gorulen.k.includes(b.k));
@@ -305,6 +292,9 @@ function git(n){
   }else if(a.t==="tarih"){
     isaretle("tarih");
     ic.innerHTML=`<span class="etiket">Tarihte bugün, ${bugun.d} ${AYLAR[bugun.m-1]}</span><div class="yil-buyuk">${G.tarih.y}</div><h2>${G.tarih.b}</h2><p>${G.tarih.m}</p>${devam}`;
+  }else if(a.t==="ipucu"){
+    isaretle("ipucu");
+    ic.innerHTML=`<div class="resim" aria-hidden="true">🏠</div><span class="etiket">Evde işine yarar</span><p class="ipucu">${G.ipucu}</p><figure class="soz ic"><span class="etiket">Günün sözü</span><blockquote>${G.soz.s}</blockquote><figcaption>${G.soz.a}</figcaption></figure>${devam}`;
   }else if(a.t==="video"){
     isaretle("video");
     const v=G.video;
@@ -332,7 +322,7 @@ function git(n){
       kayit.yaz("bitti",tarihStr);
     }
     const n=G.sorular.length;
-    ic.innerHTML=`<div class="orta"><span class="etiket">Bilgi oyunu bitti</span><div class="puan">${puan} / ${n}</div><h2>${puan===n?"Hepsi doğru, tebrikler.":puan>=n-1?"Çok iyi.":"Yarın yeni sorular var."}</h2><p>Yarın yeni bir bilgi, yeni bir video ve yeni sorular olacak.</p></div><button class="btn" id="devam">Ana sayfaya dön</button>`;
+    ic.innerHTML=`<div class="orta"><span class="etiket">Bilgi oyunu bitti</span><div class="puan">${puan} / ${n}</div><h2>${puan===n?"Hepsi doğru, tebrikler.":puan>=n-1?"Çok iyi.":"Yarın yeni sorular var."}</h2><p>Yarın yeni bir bilgi, yeni bir ipucu ve yeni sorular olacak.</p></div><button class="btn" id="devam">Ana sayfaya dön</button>`;
     $("devam").onclick=anaDon;
   }
   const d=$("devam"); if(d&&!d.onclick) d.onclick=()=>git(no+1);
@@ -343,7 +333,7 @@ $("geri").onclick=anaDon;
 const sel=$("sehir");
 sel.innerHTML=Object.keys(SEHIRLER).map(s=>`<option>${s}</option>`).join("");
 sel.value=kayit.al("sehir","Aliağa"); if(!SEHIRLER[sel.value]) sel.value="Aliağa";
-sel.onchange=()=>{kayit.yaz("sehir",sel.value);vakitCiz()};
+sel.onchange=()=>{kayit.yaz("sehir",sel.value);vakitCiz();anaCiz()};
 vakitCiz(); setInterval(vakitCiz,30000);
 anaCiz();
 </script>
