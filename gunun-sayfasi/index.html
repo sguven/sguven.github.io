@@ -194,10 +194,7 @@ const GUNLER = {
 };
 
 const SEHIRLER = {
- "Adana":[37.0,35.3213],"Ankara":[39.9334,32.8597],"Antalya":[36.8969,30.7133],"Bursa":[40.1885,29.061],
- "Diyarbakır":[37.9144,40.2306],"Erzurum":[39.9043,41.2679],"Eskişehir":[39.7767,30.5206],"Gaziantep":[37.0662,37.3833],
- "İstanbul":[41.0082,28.9784],"İzmir":[38.4237,27.1428],"Kayseri":[38.7205,35.4826],"Kırıkkale":[39.8468,33.5153],
- "Konya":[37.8746,32.4932],"Samsun":[41.2867,36.33],"Trabzon":[41.0027,39.7168]
+ "Aliağa":[38.7996,26.9707],"Köprüköy":[39.571,33.432],"Ankara":[39.9334,32.8597],"Kırıkkale":[39.8468,33.5153]
 };
 
 /* ================= YARDIMCILAR ================= */
@@ -345,7 +342,7 @@ $("geri").onclick=anaDon;
 
 const sel=$("sehir");
 sel.innerHTML=Object.keys(SEHIRLER).map(s=>`<option>${s}</option>`).join("");
-sel.value=kayit.al("sehir","Ankara");
+sel.value=kayit.al("sehir","Aliağa"); if(!SEHIRLER[sel.value]) sel.value="Aliağa";
 sel.onchange=()=>{kayit.yaz("sehir",sel.value);vakitCiz()};
 vakitCiz(); setInterval(vakitCiz,30000);
 anaCiz();
