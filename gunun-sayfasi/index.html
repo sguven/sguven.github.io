@@ -181,6 +181,13 @@ li+li .satir::before{content:"";position:absolute;left:78px;right:0;top:0;height
 .gunler .bugun-g i{background:#fff;box-shadow:inset 0 0 0 2.5px var(--yesil)}
 .gunler .bugun-g span{color:var(--murekkep);font-weight:750}
 .gunler .oldu i{background:var(--yesil);color:#fff;box-shadow:none}
+.arsiv-bant{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:12px 14px 12px 16px;border-radius:16px;background:#E8EEF8;font-size:16px;font-weight:600;color:#2A3B5C}
+.arsiv-bant span{flex:1}
+.arsiv-bant a{flex:none;padding:9px 14px;border-radius:999px;background:#fff;color:var(--murekkep);font-weight:700;font-size:15.5px;text-decoration:none;box-shadow:var(--golge1)}
+.arsiv-ac{margin-top:26px}
+a.satir{color:inherit;text-decoration:none}
+.ay-bas{margin:22px 2px 10px;font-size:18px;font-weight:750}
+.ay-bas:first-child{margin-top:0}
 .hafta-not{margin-top:12px;font-size:15px;color:var(--murekkep2);text-align:center}
 
 /* ---------- Adım sayfaları ---------- */
@@ -313,6 +320,7 @@ li+li .satir::before{content:"";position:absolute;left:78px;right:0;top:0;height
 
 <main class="sayfa">
   <section id="ana">
+    <div class="arsiv-bant" id="arsiv-bant" hidden><span>Geçmiş bir günün sayfasını okuyorsun.</span><a href="./">Bugüne dön</a></div>
     <p class="selam" id="selam"></p>
     <h1 class="bugun" id="bugun"></h1>
     <p class="hicri"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.300 1.200a7 7 0 1 0 5.500 9.800A5.600 5.600 0 0 1 9.300 1.200z"/></svg><span id="hicri"></span></p>
@@ -342,8 +350,9 @@ li+li .satir::before{content:"";position:absolute;left:78px;right:0;top:0;height
     <div class="bolum-bas"><h2>Günün sözü</h2></div>
     <figure class="soz"><span class="tirnak" aria-hidden="true">“</span><blockquote id="soz"></blockquote><figcaption id="anlam"></figcaption></figure>
 
-    <div class="bolum-bas"><h2>Bu hafta</h2><span id="seri-yazi"></span></div>
-    <div class="hafta" id="hafta"></div>
+    <div id="hafta-bolum"><div class="bolum-bas"><h2>Bu hafta</h2><span id="seri-yazi"></span></div>
+    <div class="hafta" id="hafta"></div></div>
+    <button class="btn ikincil arsiv-ac" id="arsiv-ac">Geçmiş günlere bak</button>
   </section>
 
   <section id="akis" hidden>
@@ -352,6 +361,14 @@ li+li .satir::before{content:"";position:absolute;left:78px;right:0;top:0;height
       <div class="ilerleme" id="ilerleme" aria-hidden="true"></div>
     </div>
     <article class="kagit" id="icerik"></article>
+  </section>
+
+  <section id="arsiv" hidden>
+    <div class="akis-ust">
+      <button class="geri" id="geri3"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.500 5.500 8l4.500 4.500"/></svg>Ana sayfa</button>
+    </div>
+    <h2 class="bas">Geçmiş günler</h2>
+    <div id="arsiv-liste"></div>
   </section>
 
   <section id="paylas" hidden>
@@ -558,7 +575,12 @@ $("k-ev").setAttribute("d",YOL_EV); $("k-cami").setAttribute("d",YOL_CAMI);
 $("k-isik").innerHTML=PENCERE.map(p=>`<rect x="${p[0]}" y="${p[1]}" width="${p[2]}" height="${p[3]}" rx=".8"/>`).join("");
 
 /* ================= GÜNÜN İÇERİĞİ ================= */
-const bugun=trSimdi();
+// Arşiv: adres ?arsiv=2026-12-08 ile açılırsa o günün içeriği gösterilir; namaz vakitleri yine bugünündür ve ilerleme kaydedilmez
+const gercek=trSimdi(), gercekStr=gunStr(gercek.y,gercek.m,gercek.d);
+const ILK_GUN="2026-12-07";
+const arsivO=/^(\d{4})-(\d{2})-(\d{2})$/.exec(new URLSearchParams(location.search).get("arsiv")||"");
+const ARSIV=!!(arsivO&&arsivO[0]>=ILK_GUN&&arsivO[0]<gercekStr&&GUNLER[arsivO[2]+"-"+arsivO[3]]);
+const bugun=ARSIV?{y:+arsivO[1],m:+arsivO[2],d:+arsivO[3],dk:gercek.dk}:gercek;
 const anahtar=iki(bugun.m)+"-"+iki(bugun.d);
 const tarihStr=bugun.y+"-"+anahtar;
 const bugunMs=Date.UTC(bugun.y,bugun.m-1,bugun.d);
@@ -634,8 +656,8 @@ bolumler.push({k:"oyun",ik:"puzzle-piece",b:"Bilgi oyunu",a:G.sorular.length+" k
 // Doğru şık hep aynı yerde durmasın diye şıklar her açılışta karıştırılır
 G.sorular.forEach(s=>{const dogru=s.c[s.d];for(let i=s.c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[s.c[i],s.c[j]]=[s.c[j],s.c[i]]}s.d=s.c.indexOf(dogru)});
 
-let gorulen=kayit.al("gorulen",{}); if(gorulen.gun!==tarihStr) gorulen={gun:tarihStr,k:[]};
-function isaretle(k){if(!gorulen.k.includes(k)){gorulen.k.push(k);kayit.yaz("gorulen",gorulen)}}
+let gorulen=ARSIV?{}:kayit.al("gorulen",{}); if(gorulen.gun!==tarihStr) gorulen={gun:tarihStr,k:[]};
+function isaretle(k){if(!gorulen.k.includes(k)){gorulen.k.push(k);if(!ARSIV) kayit.yaz("gorulen",gorulen)}}
 
 // Bütün bölümlerin bitirildiği günler (bu haftanın şeridi için). Eski kayıttan (seri, bitti) bir kez doldurulur
 let gunler=kayit.al("gunler",null);
@@ -658,6 +680,7 @@ function haftaHTML(){
 
 /* ================= ANA SAYFA ================= */
 function anaCiz(){
+  $("arsiv-bant").hidden=!ARSIV; $("hafta-bolum").hidden=ARSIV;
   const h=trSimdi().dk/60;
   $("selam").textContent=h<5?"İyi geceler":h<12?"Günaydın":h<18?"İyi günler":"İyi akşamlar";
   $("bugun").textContent=`${bugun.d} ${AYLAR[bugun.m-1]} ${HAFTA[haftaGunu]}`;
@@ -696,14 +719,14 @@ const uyg=$("uyg"), ust=$("ust");
 let derinlik=0;
 function ilerle(durum){derinlik++; durum.d=derinlik; try{history.pushState(durum,"")}catch(e){}}
 function gorunum(ad){
-  $("ana").hidden=ad!=="ana"; $("akis").hidden=ad!=="akis"; $("paylas").hidden=ad!=="paylas";
+  $("ana").hidden=ad!=="ana"; $("akis").hidden=ad!=="akis"; $("paylas").hidden=ad!=="paylas"; $("arsiv").hidden=ad!=="arsiv";
   uyg.classList.toggle("ic",ad!=="ana"); acilirKapat(); scrollTo(0,0);
 }
 function anaGoster(){gorunum("ana"); anaCiz(); const a=$("ana"); a.classList.remove("gir-yukari"); void a.offsetWidth; a.classList.add("gir-yukari")}
 function anaDon(){ if(derinlik>0){const d=derinlik; derinlik=0; try{history.go(-d);return}catch(e){}} anaGoster(); }
 addEventListener("popstate",e=>{
   const s=e.state||{}; derinlik=s.d||0;
-  if(s.p&&KART) paylasGoster(); else if(s.a!=null&&adimlar[s.a]){gorunum("akis"); git(s.a,-1)} else anaGoster();
+  if(s.p&&KART) paylasGoster(); else if(s.r) arsivGoster(); else if(s.a!=null&&adimlar[s.a]){gorunum("akis"); git(s.a,-1)} else anaGoster();
 });
 try{if(history.state) history.replaceState(null,"")}catch(e){}
 
@@ -765,7 +788,7 @@ function git(n,yon){
     // Seri: bütün bölümler bittiyse sayılır; dün de bittiyse bir artar, yoksa 1'den başlar
     const hepsi=bolumler.every(b=>gorulen.k.includes(b.k));
     let ilkKez=false;
-    if(hepsi && kayit.al("bitti","")!==tarihStr){
+    if(!ARSIV && hepsi && kayit.al("bitti","")!==tarihStr){
       const dun=gunStr(bugun.y,bugun.m,bugun.d-1);
       kayit.yaz("seri",kayit.al("bitti","")===dun?kayit.al("seri",0)+1:1);
       kayit.yaz("bitti",tarihStr);
@@ -774,7 +797,7 @@ function git(n,yon){
     }
     const n=G.sorular.length, puan=G.sorular.filter((s,i)=>cevap[i]===s.d).length;
     const gorsel=puan===n?"trophy":puan>=n-1?"glowing-star":"seedling", seri=seriSayi();
-    ic.innerHTML=`<div class="sahne orta" style="${tonStil(gorsel)}">${resim(gorsel,"kon")}<div class="konfeti" id="konfeti"></div></div><div class="govde orta"><p class="etiket">Bilgi oyunu bitti</p><p class="puan">${puan} / ${n}</p><h2 class="bas">${puan===n?"Hepsi doğru, tebrikler.":puan>=n-1?"Çok iyi.":"Yarın yeni sorular var."}</h2><p class="yardim">${hepsi?(seri>1?`Bugünün sayfası tamam. Üst üste ${seri} gündür aksatmıyorsun.`:"Bugünün sayfası tamam. Yarın yeni bir bilgi, yeni bir ipucu ve yeni sorular olacak."):"Okumadığın bölümler ana sayfada seni bekliyor."}</p>${hepsi?`<div class="hafta">${haftaHTML()}</div>`:""}<button class="btn" id="devam">Ana sayfaya dön</button></div>`;
+    ic.innerHTML=`<div class="sahne orta" style="${tonStil(gorsel)}">${resim(gorsel,"kon")}<div class="konfeti" id="konfeti"></div></div><div class="govde orta"><p class="etiket">Bilgi oyunu bitti</p><p class="puan">${puan} / ${n}</p><h2 class="bas">${puan===n?"Hepsi doğru, tebrikler.":puan>=n-1?"Çok iyi.":"Yarın yeni sorular var."}</h2><p class="yardim">${ARSIV?"Bu günün sayfasını bitirdin.":hepsi?(seri>1?`Bugünün sayfası tamam. Üst üste ${seri} gündür aksatmıyorsun.`:"Bugünün sayfası tamam. Yarın yeni bir bilgi, yeni bir ipucu ve yeni sorular olacak."):"Okumadığın bölümler ana sayfada seni bekliyor."}</p>${hepsi&&!ARSIV?`<div class="hafta">${haftaHTML()}</div>`:""}<button class="btn" id="devam">Ana sayfaya dön</button></div>`;
     $("devam").onclick=anaDon;
     if(ilkKez||puan===n) konfeti();
   }
@@ -788,7 +811,23 @@ function konfeti(){
   k.innerHTML=Array.from({length:30},(_,i)=>`<i style="left:${4+Math.random()*92}%;background:${renk[i%renk.length]};--s:${(1.5+Math.random()*1.1).toFixed(2)}s;--b:${(Math.random()*.5).toFixed(2)}s;--d:${Math.round(300+Math.random()*600)*(i%2?1:-1)}deg"></i>`).join("");
   setTimeout(()=>{k.innerHTML=""},3400);
 }
-$("geri").onclick=anaDon; $("geri2").onclick=anaDon;
+$("geri").onclick=anaDon; $("geri2").onclick=anaDon; $("geri3").onclick=anaDon;
+
+/* ================= ARŞİV: geçmiş günlerin listesi ================= */
+function arsivGoster(){
+  gorunum("arsiv");
+  const liste=$("arsiv-liste"); if(liste.firstChild) return;
+  let html="", ay="";
+  const [iy,im,id]=ILK_GUN.split("-").map(Number);
+  for(let t=Date.UTC(gercek.y,gercek.m-1,gercek.d-1); t>=Date.UTC(iy,im-1,id); t-=86400000){
+    const d=new Date(t), g=d.toISOString().slice(0,10), ic=GUNLER[g.slice(5)]; if(!ic) continue;
+    const ayAd=AYLAR[d.getUTCMonth()]+" "+d.getUTCFullYear();
+    if(ayAd!==ay){html+=(ay?"</ul>":"")+`<h3 class="ay-bas">${ayAd}</h3><ul class="liste">`; ay=ayAd}
+    html+=`<li><a class="satir" href="?arsiv=${g}"><span class="ik" style="${tonStil(ic.bilgi.e)}">${resim(ic.bilgi.e).replace("<img","<img loading=\"lazy\"")}</span><span class="t"><b>${d.getUTCDate()} ${AYLAR[d.getUTCMonth()]} ${HAFTA[d.getUTCDay()]}</b><span>${T(ic.bilgi.b)}</span></span><span class="durum">${SIMGE.ok}</span></a></li>`;
+  }
+  liste.innerHTML=html?html+"</ul>":`<p class="yardim">Henüz geçmiş gün yok. Yarından itibaren bugünün sayfası burada görünecek.</p>`;
+}
+$("arsiv-ac").onclick=()=>{ilerle({r:1}); arsivGoster()};
 
 /* ================= PAYLAŞIM KARTI: özel günlerde ve cumaları indirilebilen görsel ================= */
 // Ayetler sade Türkçe anlamıyla, hadisler rivayet eden kaynağın adıyla verilir
