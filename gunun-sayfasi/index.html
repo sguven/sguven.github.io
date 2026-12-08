@@ -270,6 +270,45 @@ a.satir{color:inherit;text-decoration:none}
 .kart-on img,.kart-on canvas{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;border-radius:16px;box-shadow:0 16px 32px -12px rgba(15,25,60,.55)}
 .kart-on{padding-bottom:20px}
 
+
+/* ---------- Hava durumu, altın fiyatları, günün yemeği ---------- */
+.hava{margin-top:16px;padding:14px 16px;background:#fff;border-radius:20px;box-shadow:var(--golge1)}
+.hava-ust{display:flex;align-items:center;gap:12px}
+.hava-ik{flex:none;font-size:40px;line-height:1}
+.hava-t{flex:1;min-width:0}
+.hava-t b{display:block;font-size:34px;font-weight:750;line-height:1.05;font-variant-numeric:tabular-nums}
+.hava-t span{display:block;font-size:15.5px;color:var(--murekkep2)}
+.hava-mm{flex:none;text-align:right;font-size:15.5px;color:var(--murekkep2);font-variant-numeric:tabular-nums;line-height:1.45}
+.hava-mm i{font-style:normal;font-weight:700;color:var(--murekkep)}
+.hava-gun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--cizgi);text-align:center}
+.hava-gun div{font-size:14.5px;color:var(--murekkep2);font-variant-numeric:tabular-nums}
+.hava-gun em{display:block;font-style:normal;font-size:24px;line-height:1.3}
+.hava-gun b{color:var(--murekkep);font-weight:700}
+.bos-yazi{font-size:15.5px;color:var(--murekkep2)}
+.altin{padding:6px 16px;background:#fff;border-radius:20px;box-shadow:var(--golge1)}
+.altin li{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--cizgi);list-style:none}
+.altin ul{padding:0}
+.altin li:last-child{border-bottom:0}
+.altin li span{flex:1;font-weight:650}
+.altin li b{font-size:19px;font-weight:750;font-variant-numeric:tabular-nums}
+.altin li i{flex:none;width:62px;text-align:right;font-style:normal;font-size:14.5px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--murekkep3)}
+.altin li i.art{color:var(--yesil)} .altin li i.dus{color:var(--mercan)}
+.altin-not{margin:8px 2px 0;font-size:14px;color:var(--murekkep3)}
+.yemek{background:#fff;border-radius:20px;box-shadow:var(--golge1);overflow:hidden}
+.yemek-ust{display:flex;align-items:center;gap:14px;padding:16px}
+.yemek-ust .em{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:#FCEFD9;font-size:34px}
+.yemek-ust h3{font-family:var(--serif);font-weight:650;font-size:21px;line-height:1.25}
+.yemek-ust p{font-size:15px;color:var(--murekkep2);margin-top:2px}
+.yemek details{border-top:1px solid var(--cizgi)}
+.yemek summary{list-style:none;cursor:pointer;padding:15px 16px;font-weight:700;color:var(--yesil);display:flex;justify-content:space-between;align-items:center}
+.yemek summary::-webkit-details-marker{display:none}
+.yemek summary::after{content:"";width:9px;height:9px;border-right:2.2px solid currentColor;border-bottom:2.2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.yemek details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.yemek-ic{padding:0 16px 16px}
+.yemek-ic h4{font-size:16px;font-weight:750;margin:6px 0 6px}
+.yemek-ic ul,.yemek-ic ol{padding-left:22px;font-size:16.5px;line-height:1.5}
+.yemek-ic li+li{margin-top:5px}
+.yemek-ic .btn{margin-top:16px}
 @media (max-width:359px){
   .ust-ic{padding-left:16px;padding-right:16px}
   .s-vkt{font-size:24px}
@@ -334,6 +373,7 @@ a.satir{color:inherit;text-decoration:none}
       </button>
     </section>
     <div class="ramazan" id="ramazan" hidden></div>
+    <section class="hava" id="hava" aria-live="polite"><p class="bos-yazi">Hava durumu yükleniyor…</p></section>
 
     <article class="kapak" id="kapak">
       <div class="sahne" id="k-sahne"></div>
@@ -349,6 +389,13 @@ a.satir{color:inherit;text-decoration:none}
 
     <div class="bolum-bas"><h2>Günün sözü</h2></div>
     <figure class="soz"><span class="tirnak" aria-hidden="true">“</span><blockquote id="soz"></blockquote><figcaption id="anlam"></figcaption></figure>
+
+    <div class="bolum-bas"><h2>Günün yemeği</h2></div>
+    <article class="yemek" id="yemek"></article>
+
+    <div class="bolum-bas"><h2>Altın fiyatları</h2><span id="altin-saat"></span></div>
+    <div class="altin" id="altin"><p class="bos-yazi" style="padding:12px 0">Fiyatlar yükleniyor…</p></div>
+    <p class="altin-not">Satış fiyatı, Türk lirası. Kuyumcuya göre biraz değişebilir.</p>
 
     <div id="hafta-bolum"><div class="bolum-bas"><h2>Bu hafta</h2><span id="seri-yazi"></span></div>
     <div class="hafta" id="hafta"></div></div>
@@ -394,9 +441,13 @@ a.satir{color:inherit;text-decoration:none}
 <script src="icerik-3.js"></script>
 <script src="icerik-4.js"></script>
 <script src="gorseller.js"></script>
+<script src="tarifler.js"></script>
 <script>
+// [enlem, boylam, saat dilimi]
+const TR_SAAT="Europe/Istanbul";
 const SEHIRLER = {
- "Aliağa":[38.7996,26.9707],"Köprüköy":[39.571,33.432],"Ankara":[39.9334,32.8597],"Kırıkkale":[39.8468,33.5153]
+ "Aliağa":[38.7996,26.9707,TR_SAAT],"Köprüköy":[39.571,33.432,TR_SAAT],"Ankara":[39.9334,32.8597,TR_SAAT],"Kırıkkale":[39.8468,33.5153,TR_SAAT],
+ "Rotterdam":[51.9244,4.4777,"Europe/Amsterdam"]
 };
 
 /* ================= YARDIMCILAR ================= */
@@ -405,16 +456,24 @@ const kayit = {
   al(k,v){try{const x=localStorage.getItem("gy_"+k);return x===null?v:JSON.parse(x)}catch(e){return v}},
   yaz(k,v){try{localStorage.setItem("gy_"+k,JSON.stringify(v))}catch(e){}}
 };
-// Telefon nerede olursa olsun Türkiye saatine göre çalışır.
+// Günün içeriği telefon nerede olursa olsun Türkiye saatine göre değişir; namaz vakitleri ve gökyüzü seçili şehrin saatine göre.
 // Önizleme: adresin sonuna ?gun=2027-02-10 ya da ?saat=18:05 (ikisi birlikte: ?gun=2027-02-10&saat=18:05) yaz
-function trSimdi(){
-  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
+const parcalar=(tz,t)=>Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(t).map(x=>[x.type,+x.value]));
+// O gün o saat diliminin UTC'den farkı (dakika); yaz saati uygulamasını da hesaba katar
+function ofset(tz,y,m,d){
+  const t=Date.UTC(y,m-1,d,12), p=parcalar(tz,new Date(t));
+  return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-t)/60000);
+}
+function simdi(tz){
+  const p=parcalar(tz,new Date());
   const q=new URLSearchParams(location.search);
   const o=/^(\d{4})-(\d{2})-(\d{2})$/.exec(q.get("gun")||""), s=/^(\d{1,2}):(\d{2})$/.exec(q.get("saat")||"");
   const dk=s?(+s[1])*60+(+s[2]):p.hour*60+p.minute;
-  if(o) return {y:+o[1],m:+o[2],d:+o[3],dk};
-  return {y:p.year,m:p.month,d:p.day,dk};
+  const t=o?{y:+o[1],m:+o[2],d:+o[3],dk}:{y:p.year,m:p.month,d:p.day,dk};
+  t.ofs=ofset(tz,t.y,t.m,t.d); return t;
 }
+const trSimdi=()=>simdi(TR_SAAT);
+const sehirSimdi=()=>simdi(SEHIRLER[sel.value][2]);
 const AYLAR=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 const HAFTA=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
 const iki = n => String(n).padStart(2,"0");
@@ -451,8 +510,12 @@ function resim(e,sinif){
 const kucuk=s=>`<img src="gorsel/k/${s}.png" alt="" width="120" height="120" decoding="async">`;
 function tonStil(e){const t=TON[dosya(e)]||["#EEF2F8","#DCE3EE","#6B7890","#55617A"];return `--a:${t[0]};--b:${t[1]};--g:${t[2]};--e:${t[3]}`}
 
-/* ================= NAMAZ VAKİTLERİ (Diyanet yöntemi: imsak 18°, yatsı 17°) ================= */
-function vakitHesapla(y,m,d,lat,lng){
+/* ================= NAMAZ VAKİTLERİ (Diyanet yöntemi) =================
+   Türkiye: imsak 18°, yatsı 17°.
+   Avrupa (45. enlemin kuzeyi): Diyanet'in Avrupa takvimi gibi imsak 18°, yatsı 16°. Yazın güneş o kadar alçalmadığı için
+   açı, gece yarısı güneşin inebildiği en derin noktaya göre küçülür (imsak 0,665 katı, yatsı 0,616 katı).
+   Bu katsayılar Diyanet'in Hollanda vakitlerinden çıkarıldı; yazın 1-4 dakika fark olabilir. */
+function vakitHesapla(y,m,d,lat,lng,tz){
   const r=Math.PI/180, sin=x=>Math.sin(x*r), cos=x=>Math.cos(x*r), tan=x=>Math.tan(x*r);
   const fix=(a,b)=>a-b*Math.floor(a/b);
   const jd = Date.UTC(y,m-1,d)/86400000+2440587.5 - lng/360;
@@ -460,26 +523,28 @@ function vakitHesapla(y,m,d,lat,lng){
   const L=fix(q+1.915*sin(g)+0.02*sin(2*g),360), e=23.439-0.00000036*D;
   const RA=fix(Math.atan2(cos(e)*sin(L),cos(L))/r/15,24);
   const dec=Math.asin(sin(e)*sin(L))/r, eqt=q/15-RA;
-  const ogle=fix(12+3-lng/15-eqt,24);
+  const ogle=fix(12+ofset(tz,y,m,d)/60-lng/15-eqt,24);
   const T=a=>Math.acos((-sin(a)-sin(lat)*sin(dec))/(cos(lat)*cos(dec)))/r/15;
   const ikindiA=Math.atan(1/(1+tan(Math.abs(lat-dec))))/r;
   const A=Math.acos((sin(ikindiA)-sin(lat)*sin(dec))/(cos(lat)*cos(dec)))/r/15;
   // Diyanet'in temkin payları (dakika)
   const dk=(h,ek)=>Math.round(h*60)+ek;
-  return [["İmsak",dk(ogle-T(18),0)],["Güneş",dk(ogle-T(0.833),-7)],["Öğle",dk(ogle,5)],
-          ["İkindi",dk(ogle+A,4)],["Akşam",dk(ogle+T(0.833),7)],["Yatsı",dk(ogle+T(17),0)]];
+  const avrupa=lat>45, enDerin=90-lat-dec;
+  const imsakA=avrupa?Math.min(18,.665*enDerin):18, yatsiA=avrupa?Math.min(16,.616*enDerin):17;
+  return [["İmsak",dk(ogle-T(imsakA),0)],["Güneş",dk(ogle-T(0.833),-7)],["Öğle",dk(ogle,5)],
+          ["İkindi",dk(ogle+A,4)],["Akşam",dk(ogle+T(0.833),7)],["Yatsı",dk(ogle+T(yatsiA),0)]];
 }
 const saat = dk => iki(Math.floor(dk/60)%24)+":"+iki(dk%60);
 
 // Güneşin o günkü eğimi ve tam öğle anı (yukarıdaki hesabın aynısı); gökyüzünü çizmek için
-function gunesGun(y,m,d,lng){
+function gunesGun(y,m,d,lng,tz){
   const r=Math.PI/180, sin=x=>Math.sin(x*r), cos=x=>Math.cos(x*r);
   const fix=(a,b)=>a-b*Math.floor(a/b);
   const jd = Date.UTC(y,m-1,d)/86400000+2440587.5 - lng/360;
   const D=jd-2451545, g=fix(357.529+0.98560028*D,360), q=fix(280.459+0.98564736*D,360);
   const L=fix(q+1.915*sin(g)+0.02*sin(2*g),360), e=23.439-0.00000036*D;
   const RA=fix(Math.atan2(cos(e)*sin(L),cos(L))/r/15,24);
-  return {dec:Math.asin(sin(e)*sin(L))/r, ogle:fix(12+3-lng/15-(q/15-RA),24)};
+  return {dec:Math.asin(sin(e)*sin(L))/r, ogle:fix(12+ofset(tz,y,m,d)/60-lng/15-(q/15-RA),24)};
 }
 // Güneşin ufuktan yüksekliği (derece); eksi değer ufkun altında demek
 function gunesYukseklik(dk,lat,g){
@@ -488,16 +553,16 @@ function gunesYukseklik(dk,lat,g){
 }
 
 // Diyanet takvimine göre 2027 Ramazan'ı: 8 Şubat - 8 Mart
+const sel=$("sehir");
 function ramazanGunu(){
-  const t=trSimdi(), g=Math.round((Date.UTC(t.y,t.m-1,t.d)-Date.UTC(2027,1,8))/86400000)+1;
+  const t=sehirSimdi(), g=Math.round((Date.UTC(t.y,t.m-1,t.d)-Date.UTC(2027,1,8))/86400000)+1;
   return g>=1&&g<=29?g:0;
 }
-const sel=$("sehir");
-function bugunVakit(){const t=trSimdi(),[lat,lng]=SEHIRLER[sel.value];return vakitHesapla(t.y,t.m,t.d,lat,lng)}
+function bugunVakit(){const t=sehirSimdi(),[lat,lng,tz]=SEHIRLER[sel.value];return vakitHesapla(t.y,t.m,t.d,lat,lng,tz)}
 
 function vakitCiz(){
-  const t=trSimdi(), [lat,lng]=SEHIRLER[sel.value];
-  const v=vakitHesapla(t.y,t.m,t.d,lat,lng);
+  const t=sehirSimdi(), [lat,lng,tz]=SEHIRLER[sel.value];
+  const v=vakitHesapla(t.y,t.m,t.d,lat,lng,tz);
   const sira=v.findIndex(x=>x[1]>t.dk);
   const html=v.map((x,i)=>`<div class="v${i===sira?" sira":sira>=0&&i<sira?" gecti":""}"><span>${x[0]}</span><b>${saat(x[1])}</b></div>`).join("");
   $("vakitler").innerHTML=html; $("vakitler2").innerHTML=html;
@@ -507,14 +572,14 @@ function vakitCiz(){
     $("s-ad").textContent="Sıradaki vakit";
   }else{
     // Yatsıdan sonra: yarının imsağı
-    const y=new Date(Date.UTC(t.y,t.m-1,t.d+1)), yv=vakitHesapla(y.getUTCFullYear(),y.getUTCMonth()+1,y.getUTCDate(),lat,lng);
+    const y=new Date(Date.UTC(t.y,t.m-1,t.d+1)), yv=vakitHesapla(y.getUTCFullYear(),y.getUTCMonth()+1,y.getUTCDate(),lat,lng,tz);
     ad="İmsak"; zaman=yv[0][1]; kalan=zaman+1440-t.dk;
     $("s-ad").textContent="Yarın ilk vakit";
   }
   $("s-vkt").textContent=ad+" "+saat(zaman);
   const h=Math.floor(kalan/60), d=kalan%60;
   $("s-kalan").textContent=(h?h+" sa ":"")+d+" dk kaldı";
-  gokCiz(t,lat,lng,v);
+  gokCiz(t,lat,lng,tz,v);
 }
 
 /* ================= GÖKYÜZÜ: renkler ve güneş, o anki gerçek güneş yüksekliğine göre ================= */
@@ -533,13 +598,13 @@ function gokRenk(alt,aksam){
   return [1,2,3].map(k=>kar(S[i][k],S[i+1][k],t));
 }
 function ayEvresi(t){
-  const jd=(Date.UTC(t.y,t.m-1,t.d)+(t.dk-180)*60000)/86400000+2440587.5, AY=29.530588853;
+  const jd=(Date.UTC(t.y,t.m-1,t.d)+(t.dk-t.ofs)*60000)/86400000+2440587.5, AY=29.530588853;
   let yas=(jd-2451550.1)%AY; if(yas<0) yas+=AY;
   const k=(1-Math.cos(2*Math.PI*yas/AY))/2, r=12, rx=(r*Math.abs(1-2*k)).toFixed(2);
   return {d:`M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${rx} ${r} 0 0 ${k<.5?0:1} 0 ${-r}Z`, kuculen:yas>AY/2, k};
 }
-function gokCiz(t,lat,lng,v){
-  const g=gunesGun(t.y,t.m,t.d,lng), alt=gunesYukseklik(t.dk,lat,g), aksam=t.dk/60>g.ogle;
+function gokCiz(t,lat,lng,tz,v){
+  const g=gunesGun(t.y,t.m,t.d,lng,tz), alt=gunesYukseklik(t.dk,lat,g), aksam=t.dk/60>g.ogle;
   const [tepe,orta,ufuk]=gokRenk(alt,aksam), st=document.documentElement.style, koyu="#0A1530";
   const gunduz=sinirla((alt+6)/18,0,1);
   st.setProperty("--g0",tepe); st.setProperty("--g1",kar(tepe,orta,.55)); st.setProperty("--g2",orta); st.setProperty("--g3",ufuk);
@@ -681,7 +746,7 @@ function haftaHTML(){
 /* ================= ANA SAYFA ================= */
 function anaCiz(){
   $("arsiv-bant").hidden=!ARSIV; $("hafta-bolum").hidden=ARSIV;
-  const h=trSimdi().dk/60;
+  const h=sehirSimdi().dk/60;
   $("selam").textContent=h<5?"İyi geceler":h<12?"Günaydın":h<18?"İyi günler":"İyi akşamlar";
   $("bugun").textContent=`${bugun.d} ${AYLAR[bugun.m-1]} ${HAFTA[haftaGunu]}`;
   const hic=hicriTarih(), kacinci=Math.round((bugunMs-Date.UTC(bugun.y,0,1))/86400000)+1;
@@ -1017,14 +1082,83 @@ $("kart-satir").onclick=()=>{ilerle({p:1}); paylasGoster()};
 $("paylas-btn").onclick=()=>{ if(kartDosya) navigator.share({files:[kartDosya],title:KART.b,text:KART.b}).catch(()=>{}) };
 $("indir-btn").onclick=()=>{ const a=document.createElement("a"); a.href=kartAdres; a.download=KART.ad+".jpg"; document.body.appendChild(a); a.click(); a.remove() };
 
+
+/* ================= HAVA DURUMU (Open-Meteo, seçili şehir) ================= */
+const HAVA_KOD=[[0,"☀️","Açık"],[1,"🌤️","Az bulutlu"],[2,"⛅","Parçalı bulutlu"],[3,"☁️","Kapalı"],[45,"🌫️","Sisli"],[48,"🌫️","Kırağılı sis"],
+ [51,"🌦️","Hafif çisenti"],[53,"🌦️","Çisenti"],[55,"🌧️","Yoğun çisenti"],[56,"🌧️","Donan çisenti"],[57,"🌧️","Donan çisenti"],
+ [61,"🌧️","Hafif yağmur"],[63,"🌧️","Yağmurlu"],[65,"🌧️","Kuvvetli yağmur"],[66,"🌧️","Donan yağmur"],[67,"🌧️","Donan yağmur"],
+ [71,"🌨️","Hafif kar"],[73,"🌨️","Karlı"],[75,"❄️","Yoğun kar"],[77,"🌨️","Kar taneleri"],[80,"🌦️","Sağanak"],[81,"🌧️","Sağanak yağmur"],
+ [82,"⛈️","Şiddetli sağanak"],[85,"🌨️","Kar sağanağı"],[86,"❄️","Yoğun kar sağanağı"],[95,"⛈️","Gök gürültülü"],[96,"⛈️","Dolu ve fırtına"],[99,"⛈️","Dolu ve fırtına"]];
+const havaKod=k=>{let b=HAVA_KOD[0];for(const h of HAVA_KOD) if(h[0]<=k) b=h; return b};
+let havaIstek=0;
+async function havaCiz(){
+  const ad=sel.value, [lat,lng,tz]=SEHIRLER[ad], kutu=$("hava"), no=++havaIstek;
+  const sakla=kayit.al("hava_"+ad,null);
+  let v=sakla&&Date.now()-sakla.t<30*60000?sakla.v:null;
+  if(!v){
+    try{
+      const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=${encodeURIComponent(tz)}&forecast_days=4`);
+      if(!r.ok) throw 0; v=await r.json(); kayit.yaz("hava_"+ad,{t:Date.now(),v});
+    }catch(e){ v=sakla&&sakla.v }
+  }
+  if(no!==havaIstek) return;
+  if(!v||!v.current){kutu.innerHTML=`<p class="bos-yazi">${esc(ad)} için hava durumu şu an alınamadı.</p>`;return}
+  const c=v.current, d=v.daily, k=havaKod(c.weather_code), yuv=Math.round;
+  const gunler=[1,2,3].map(i=>{const t=new Date(d.time[i]+"T12:00:00Z"), hk=havaKod(d.weather_code[i]);
+    return `<div>${i===1?"Yarın":HAFTA[t.getUTCDay()]}<em role="img" aria-label="${hk[2]}">${hk[1]}</em><b>${yuv(d.temperature_2m_max[i])}°</b> / ${yuv(d.temperature_2m_min[i])}°</div>`}).join("");
+  const yag=d.precipitation_probability_max[0];
+  kutu.innerHTML=`<div class="hava-ust"><span class="hava-ik" role="img" aria-label="${k[2]}">${k[1]}</span>
+    <span class="hava-t"><b>${yuv(c.temperature_2m)}°</b><span>${esc(ad)} · ${k[2]}</span><span>Hissedilen ${yuv(c.apparent_temperature)}°</span></span>
+    <span class="hava-mm">En yüksek <i>${yuv(d.temperature_2m_max[0])}°</i><br>En düşük <i>${yuv(d.temperature_2m_min[0])}°</i>${yag!=null?`<br>Yağış ihtimali <i>%${yag}</i>`:""}</span></div>
+    <div class="hava-gun">${gunler}</div>`;
+}
+
+/* ================= ALTIN FİYATLARI (canlı, dakikada bir yenilenir) ================= */
+const ALTINLAR=[["GRA","Gram altın"],["CEYREKALTIN","Çeyrek altın"],["YARIMALTIN","Yarım altın"],["TAMALTIN","Tam altın"],["CUMHURIYETALTINI","Cumhuriyet altını"]];
+const sayi=x=>typeof x==="number"?x:parseFloat(String(x).replace(/[^\d,.-]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."));
+const tl=x=>x.toLocaleString("tr-TR",{minimumFractionDigits:x<10000?2:0,maximumFractionDigits:x<10000?2:0})+" ₺";
+async function altinCiz(){
+  const kutu=$("altin");
+  try{
+    const r=await fetch("https://finans.truncgil.com/v4/today.json",{cache:"no-store"});
+    if(!r.ok) throw 0; const v=await r.json();
+    const satir=ALTINLAR.filter(a=>v[a[0]]&&!isNaN(sayi(v[a[0]].Selling))).map(([k,ad])=>{
+      const x=v[k], f=sayi(x.Selling), deg=sayi(x.Change);
+      const di=isNaN(deg)?"":`<i class="${deg>0?"art":deg<0?"dus":""}">${deg>0?"▲":deg<0?"▼":""} %${Math.abs(deg).toLocaleString("tr-TR",{maximumFractionDigits:2})}</i>`;
+      return `<li><span>${ad}</span><b>${tl(f)}</b>${di}</li>`}).join("");
+    if(!satir) throw 0;
+    kutu.innerHTML=`<ul>${satir}</ul>`;
+    const g=parcalar(TR_SAAT,new Date());
+    $("altin-saat").textContent=`Güncel · ${iki(g.hour)}:${iki(g.minute)}`;
+    kayit.yaz("altin",kutu.innerHTML);
+  }catch(e){
+    const eski=kayit.al("altin",null);
+    if(eski){kutu.innerHTML=eski; $("altin-saat").textContent="Son alınan fiyat"}
+    else kutu.innerHTML=`<p class="bos-yazi" style="padding:12px 0">Fiyatlar şu an alınamadı. Biraz sonra yeniden denenecek.</p>`;
+  }
+}
+
+/* ================= GÜNÜN YEMEĞİ (tarifler.js) ================= */
+function yemekCiz(){
+  const sira=Math.round((bugunMs-Date.UTC(2026,11,7))/86400000), Y=TARIFLER[((sira%TARIFLER.length)+TARIFLER.length)%TARIFLER.length];
+  const adres="https://www.youtube.com/results?search_query="+encodeURIComponent(Y.ad+" tarifi");
+  $("yemek").innerHTML=`<div class="yemek-ust"><span class="em" aria-hidden="true">${esc(Y.e)}</span><div><h3>${T(Y.ad)}</h3><p>${T(Y.tur)} · ${T(Y.sure)} · ${T(Y.kisi)} kişilik</p></div></div>
+    <details><summary>Tarifi göster</summary>
+    <div class="yemek-ic"><h4>Malzemeler</h4><ul>${Y.mal.map(x=>`<li>${T(x)}</li>`).join("")}</ul>
+    <h4 style="margin-top:14px">Yapılışı</h4><ol>${Y.yap.map(x=>`<li>${T(x)}</li>`).join("")}</ol>
+    <a class="btn ikincil" target="_blank" rel="noopener" href="${adres}">Videosunu YouTube’da aç</a></div></details>`;
+}
+
 /* ================= BAŞLANGIÇ ================= */
 sel.innerHTML=Object.keys(SEHIRLER).map(s=>`<option>${s}</option>`).join("");
 sel.value=kayit.al("sehir","Aliağa"); if(!SEHIRLER[sel.value]) sel.value="Aliağa";
-sel.onchange=()=>{kayit.yaz("sehir",sel.value);vakitCiz();anaCiz()};
+sel.onchange=()=>{kayit.yaz("sehir",sel.value);vakitCiz();anaCiz();havaCiz()};
 vakitCiz(); setInterval(vakitCiz,20000);
 addEventListener("resize",vakitCiz);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden) vakitCiz()});
-anaCiz();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){vakitCiz();havaCiz();altinCiz()}});
+anaCiz(); yemekCiz(); havaCiz(); altinCiz();
+setInterval(()=>{if(!document.hidden) altinCiz()},60000);
+setInterval(()=>{if(!document.hidden) havaCiz()},15*60000);
 kartHazirla();
 </script>
 </body>
