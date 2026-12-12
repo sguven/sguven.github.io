@@ -309,6 +309,18 @@ a.satir{color:inherit;text-decoration:none}
 .yemek-ic ul,.yemek-ic ol{padding-left:22px;font-size:16.5px;line-height:1.5}
 .yemek-ic li+li{margin-top:5px}
 .yemek-ic .btn{margin-top:16px}
+/* Bu akşam TV'de */
+.tv{padding:4px 16px;background:#fff;border-radius:20px;box-shadow:var(--golge1)}
+.tv ul{list-style:none;padding:0;margin:0}
+.tv li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--cizgi)}
+.tv li:last-child{border-bottom:0}
+.tv .kanal{flex:none;width:82px;font-weight:750;font-size:16px;padding-top:1px}
+.tv .prog{flex:1;min-width:0}
+.tv .prog p{font-size:17.5px;font-weight:650;line-height:1.35}
+.tv .prog p+p{margin-top:5px}
+.tv .prog time{display:inline-block;min-width:50px;font-size:15.5px;font-weight:650;color:var(--murekkep2);font-variant-numeric:tabular-nums}
+.tv .prog .yayinda{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:8px;background:var(--mercan-acik);color:var(--mercan);font-size:13px;font-weight:700;vertical-align:2px}
+.tv li.bos .prog p{font-size:15.5px;font-weight:500;color:var(--murekkep3)}
 /* BİM alışveriş listesi */
 .bim-ic{padding:0 16px 16px}
 .kisi{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
@@ -419,6 +431,10 @@ a.satir{color:inherit;text-decoration:none}
 
     <div class="bolum-bas"><h2>Günün yemeği</h2></div>
     <article class="yemek" id="yemek"></article>
+
+    <div id="tv-bolum"><div class="bolum-bas"><h2>Bu akşam TV’de</h2><span id="tv-saat"></span></div>
+    <div class="tv" id="tv"><p class="bos-yazi" style="padding:12px 0">Yayın akışı yükleniyor…</p></div>
+    <p class="altin-not">Akşam dizileri ve programları. Kanal son anda değiştirebilir.</p></div>
 
     <div class="bolum-bas"><h2>Altın fiyatları</h2><span id="altin-saat"></span></div>
     <div class="altin" id="altin"><p class="bos-yazi" style="padding:12px 0">Fiyatlar yükleniyor…</p></div>
@@ -1179,6 +1195,25 @@ function yemekCiz(){
   const d=$("bim-d"); d.addEventListener("toggle",()=>{if(d.open) marketCiz(Y)});
 }
 
+/* ================= BU AKŞAM TV'DE (tv-akisi.json, GitHub'da her gün güncellenir) ================= */
+async function tvCiz(){
+  const kutu=$("tv");
+  let o=null;
+  try{const r=await fetch("tv-akisi.json",{cache:"no-cache"}); if(r.ok) o=await r.json()}catch(e){}
+  if(o) kayit.yaz("tv",o); else o=kayit.al("tv",null);
+  const liste=o&&o.gunler&&o.gunler[gercekStr];
+  if(!liste||!liste.some(k=>k.p.length)){
+    kutu.innerHTML=`<p class="bos-yazi" style="padding:12px 0">Bugünün yayın akışı şu an alınamadı.</p>`; $("tv-saat").textContent=""; return;
+  }
+  const g=parcalar(TR_SAAT,new Date()), su=g.hour*60+g.minute, dk=s=>{const [h,m]=s.split(":").map(Number);return h*60+m};
+  const yayinda=p=>{const a=dk(p.s); let b=dk(p.e); if(b<=a) b+=1440; return su>=a&&su<b};
+  kutu.innerHTML=`<ul>${liste.map(k=>k.p.length
+    ?`<li><span class="kanal">${esc(k.kanal)}</span><div class="prog">${k.p.map(p=>`<p><time>${esc(p.s)}</time> ${esc(p.b)}${yayinda(p)?`<span class="yayinda">Şimdi</span>`:""}</p>`).join("")}</div></li>`
+    :`<li class="bos"><span class="kanal">${esc(k.kanal)}</span><div class="prog"><p>Bilgi yok</p></div></li>`).join("")}</ul>`;
+  $("tv-saat").textContent=haftaGunuAdi();
+}
+function haftaGunuAdi(){return new Intl.DateTimeFormat("tr-TR",{weekday:"long",timeZone:"UTC"}).format(new Date(Date.UTC(gercek.y,gercek.m-1,gercek.d)))}
+
 /* ================= MARKET ALIŞVERİŞ LİSTESİ (market.js) ================= */
 // BİM, A101, ŞOK ve Migros. Fiyat sırası: telefondaki önbellek (1 gün) → GitHub'daki günlük liste (market-fiyatlar.json) → marketfiyati.org.tr canlı
 const FIYAT_OMUR=24*3600e3;
@@ -1293,8 +1328,9 @@ sel.value=kayit.al("sehir","Aliağa"); if(!SEHIRLER[sel.value]) sel.value="Alia�
 sel.onchange=()=>{kayit.yaz("sehir",sel.value);vakitCiz();anaCiz();havaCiz();if($("bim-d")&&$("bim-d").open) $("bim-d").dispatchEvent(new Event("toggle"))};
 vakitCiz(); setInterval(vakitCiz,20000);
 addEventListener("resize",vakitCiz);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){vakitCiz();havaCiz();altinCiz()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){vakitCiz();havaCiz();altinCiz();if(!ARSIV) tvCiz()}});
 anaCiz(); yemekCiz(); havaCiz(); altinCiz();
+if(ARSIV) $("tv-bolum").hidden=true; else tvCiz();
 setInterval(()=>{if(!document.hidden) altinCiz()},60000);
 setInterval(()=>{if(!document.hidden) havaCiz()},15*60000);
 kartHazirla();
