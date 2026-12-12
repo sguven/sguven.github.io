@@ -225,7 +225,8 @@ function paketBoyu(...metinler){
 const MARKETLER=[["bim","BİM"],["a101","A101"],["sok","ŞOK"],["migros","Migros"]];
 // "şok", "ŞOK Market", "sok-123", "migros_jet" → bim | a101 | sok | migros | null
 function marketKodu(x){
-  const s=kucuk(x||"").replace(/ş/g,"s").replace(/[^a-z0-9]/g,"");
+  // Büyük harfli adlar ("MIGROS", "BIM") Türkçe küçültmede "ı" olur; harfleri sade Latin'e indir
+  const s=String(x||"").replace(/[İIı]/g,"i").replace(/[Şş]/g,"s").replace(/[Öö]/g,"o").replace(/[Üü]/g,"u").replace(/[Çç]/g,"c").replace(/[Ğğ]/g,"g").toLowerCase().replace(/[^a-z0-9]/g,"");
   for(const [k] of MARKETLER) if(s.startsWith(k)) return k;
   return null;
 }

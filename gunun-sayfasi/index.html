@@ -1265,6 +1265,20 @@ function marketCiz(Y){
     $("kisi-cok").onclick=()=>{kayit.yaz("kisi",kisi+1);marketCiz(Y)};
     kutu.querySelectorAll(".mkt button").forEach(b=>b.onclick=()=>{kayit.yaz("market",b.dataset.m);ciz(o)});
   };
+  // Tanı: adresin sonuna ?tani yazınca marketfiyati'nın ham yanıtının özeti listenin altına basılır
+  if(new URLSearchParams(location.search).has("tani")) (async()=>{
+    const k=marketKonum(), say=(l,f)=>l.reduce((a,x)=>{const n=f(x);a[n]=(a[n]||0)+1;return a},{});
+    let t="";
+    try{
+      const r=await fetch(MARKET.API+"/nearest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({latitude:k.lat,longitude:k.lon,distance:15})});
+      const l=await r.json(); t+="yakın şubeler: "+JSON.stringify(say(l||[],d=>d.marketName||d.id))+"\n";
+      const dep=await MARKET.yakinDepolar(k.lat,k.lon); t+="seçilen: "+dep.join(", ")+"\n";
+      const u=alinacak[0].u, y=await fetch(MARKET.API+"/search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({keywords:u.ara,latitude:k.lat,longitude:k.lon,distance:15,depots:dep,pages:0,size:24})}).then(r=>r.json());
+      t+=u.ara+" sonuçları: "+(y.content||[]).length+", marketler: "+JSON.stringify(say((y.content||[]).flatMap(c=>c.productDepotInfoList||[]),d=>d.marketAdi))+"\n";
+      t+="seçilen ürünler: "+JSON.stringify(Object.fromEntries(Object.entries(MARKET.urunSec(u,y)).map(([m,a])=>[m,a.length])));
+    }catch(e){ t+="hata: "+e.message }
+    const p=document.createElement("pre"); p.style.cssText="white-space:pre-wrap;font-size:12px;margin-top:10px"; p.textContent=t; kutu.after(p);
+  })();
   const onbellek=kayit.al("marketf",null);
   ciz(onbellek&&onbellek.sehir===marketKonum().ad&&alinacak.every(x=>onbellek.urun[x.u.k])?onbellek:null);
   const anahtarlar=h.liste.map(x=>x.u.k);
