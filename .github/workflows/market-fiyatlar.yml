@@ -1,4 +1,4 @@
-name: BİM fiyatlarını güncelle
+name: Market fiyatlarını güncelle
 on:
   schedule:
     - cron: "0 3 * * *"   # her gün 06:00 (Türkiye)
@@ -14,13 +14,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node gunun-sayfasi/araclar/bim-fiyat-guncelle.mjs
+      - run: node gunun-sayfasi/araclar/market-fiyat-guncelle.mjs
       - name: Değiştiyse gönder
         run: |
-          if [ -n "$(git status --porcelain gunun-sayfasi/bim-fiyatlar.json)" ]; then
+          if [ -n "$(git status --porcelain gunun-sayfasi/market-fiyatlar.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add gunun-sayfasi/bim-fiyatlar.json
-            git commit -m "BİM fiyatları güncellendi"
+            git add gunun-sayfasi/market-fiyatlar.json
+            git commit -m "Market fiyatları güncellendi"
             git push
           fi

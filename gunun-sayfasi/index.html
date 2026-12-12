@@ -329,6 +329,13 @@ a.satir{color:inherit;text-decoration:none}
 .bim-toplam b{font-size:24px;font-weight:800;color:var(--yesil-koyu);font-variant-numeric:tabular-nums}
 .bim-not{font-size:14.5px;color:var(--murekkep2);margin-top:8px;line-height:1.45}
 .bim-kaynak{font-size:13.5px;color:var(--murekkep3);margin-top:10px;line-height:1.4}
+.mkt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.mkt button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 12px;border-radius:14px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px #D5DBE6;text-align:left;cursor:pointer;font:inherit;color:var(--murekkep)}
+.mkt button.secili{background:var(--yesil-acik);box-shadow:inset 0 0 0 2px var(--yesil)}
+.mkt span{font-weight:750;font-size:16px}
+.mkt b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.mkt i,.mkt em{font-style:normal;font-size:13.5px;font-weight:650;color:var(--murekkep2)}
+.mkt i{color:var(--yesil-koyu)}
 @media (max-width:359px){
   .ust-ic{padding-left:16px;padding-right:16px}
   .s-vkt{font-size:24px}
@@ -462,7 +469,7 @@ a.satir{color:inherit;text-decoration:none}
 <script src="icerik-4.js"></script>
 <script src="gorseller.js"></script>
 <script src="tarifler.js"></script>
-<script src="bim.js"></script>
+<script src="market.js"></script>
 <script>
 // [enlem, boylam, saat dilimi]
 const TR_SAAT="Europe/Istanbul";
@@ -1168,82 +1175,102 @@ function yemekCiz(){
     <div class="yemek-ic"><h4>Malzemeler</h4><ul>${Y.mal.map(x=>`<li>${T(x)}</li>`).join("")}</ul>
     <h4 style="margin-top:14px">Yapılışı</h4><ol>${Y.yap.map(x=>`<li>${T(x)}</li>`).join("")}</ol>
     <a class="btn ikincil" target="_blank" rel="noopener" href="${adres}">Videosunu YouTube’da aç</a></div></details>
-    <details id="bim-d"><summary>BİM’den alınacaklar ve maliyeti</summary><div class="bim-ic" id="bim"></div></details>`;
-  const d=$("bim-d"); d.addEventListener("toggle",()=>{if(d.open) bimCiz(Y)});
+    <details id="bim-d"><summary>Marketten alınacaklar ve maliyeti</summary><div class="bim-ic" id="bim"></div></details>`;
+  const d=$("bim-d"); d.addEventListener("toggle",()=>{if(d.open) marketCiz(Y)});
 }
 
-/* ================= BİM ALIŞVERİŞ LİSTESİ (bim.js) ================= */
-// Fiyat sırası: telefondaki önbellek (1 gün) → GitHub'daki günlük liste (bim-fiyatlar.json) → marketfiyati.org.tr canlı
-const BIM_OMUR=24*3600e3;
-let bimYukleniyor=null;
-function bimKonum(){
+/* ================= MARKET ALIŞVERİŞ LİSTESİ (market.js) ================= */
+// BİM, A101, ŞOK ve Migros. Fiyat sırası: telefondaki önbellek (1 gün) → GitHub'daki günlük liste (market-fiyatlar.json) → marketfiyati.org.tr canlı
+const FIYAT_OMUR=24*3600e3;
+let fiyatYukleniyor=null;
+function marketKonum(){
   const ad=SEHIRLER[sel.value]&&SEHIRLER[sel.value][2]===TR_SAAT?sel.value:"Aliağa";
   return {ad,lat:SEHIRLER[ad][0],lon:SEHIRLER[ad][1]};
 }
-async function bimFiyatlar(anahtarlar){
-  const konum=bimKonum(), simdiMs=Date.now();
-  let o=kayit.al("bimf",null);
+async function marketFiyatlar(anahtarlar){
+  const konum=marketKonum(), simdiMs=Date.now();
+  let o=kayit.al("marketf",null);
   if(!o||o.sehir!==konum.ad) o={sehir:konum.ad,urun:{}};
-  const taze=k=>o.urun[k]&&simdiMs-o.urun[k].t<BIM_OMUR;
+  const taze=k=>o.urun[k]&&simdiMs-o.urun[k].t<FIYAT_OMUR;
   let eksik=anahtarlar.filter(k=>!taze(k));
   if(eksik.length){
     try{
-      const r=await fetch("bim-fiyatlar.json",{cache:"no-cache"});
+      const r=await fetch("market-fiyatlar.json",{cache:"no-cache"});
       if(r.ok){ const j=await r.json(), t=Date.parse(j.zaman);
-        if(simdiMs-t<3*BIM_OMUR) for(const k of eksik) if(j.urunler&&k in j.urunler) o.urun[k]={t,a:j.urunler[k],kaynak:j.konum}; }
+        if(simdiMs-t<3*FIYAT_OMUR) for(const k of eksik) if(j.urunler&&k in j.urunler) o.urun[k]={t,a:j.urunler[k]||{},kaynak:j.konum}; }
     }catch(e){}
     eksik=anahtarlar.filter(k=>!taze(k));
   }
   if(eksik.length){
     try{
-      if(!o.depolar||simdiMs-o.depoT>7*BIM_OMUR){ o.depolar=await BIM.yakinBim(konum.lat,konum.lon); o.depoT=simdiMs; }
+      if(!o.depolar||simdiMs-o.depoT>7*FIYAT_OMUR){ o.depolar=await MARKET.yakinDepolar(konum.lat,konum.lon); o.depoT=simdiMs; }
       for(const k of eksik){
-        o.urun[k]={t:Date.now(),a:await BIM.ara(BIM.KAT[k],{lat:konum.lat,lon:konum.lon,depolar:o.depolar}),kaynak:konum.ad};
+        o.urun[k]={t:Date.now(),a:await MARKET.ara(MARKET.KAT[k],{lat:konum.lat,lon:konum.lon,depolar:o.depolar}),kaynak:konum.ad};
         await new Promise(r=>setTimeout(r,250));
       }
     }catch(e){}
   }
-  kayit.yaz("bimf",o);
+  kayit.yaz("marketf",o);
   return o;
 }
 const miktarYaz=(m,bir)=>bir==="adet"||bir==="paket"?(m<1?"yarım":Math.round(m*2)/2+" adet").replace(".",","):
   m>=1000?(Math.round(m/100)/10).toLocaleString("tr-TR")+(bir==="ml"?" litre":" kg"):Math.max(5,Math.round(m/(m<100?5:50))*(m<100?5:50))+(bir==="ml"?" ml":" g");
-function bimCiz(Y){
+// Bir marketin listesi ve toplamı
+function marketHesap(m,alinacak,o){
+  let kasa=0,pay=0,eksik=0,zaman=null; const bulunamadi=[], satirlar=[];
+  for(const x of alinacak){
+    const u=x.u, kayitli=o.urun[u.k], ihtiyacYazi=x.paket&&u.bir!=="paket"?`${miktarYaz(x.paket,"paket")} paket`:miktarYaz(u.bir==="paket"?x.paket||x.mik:x.mik,u.bir==="paket"?"adet":u.bir);
+    const r=kayitli&&kayitli.a&&kayitli.a[m]&&MARKET.hesapla(x,kayitli.a[m]);
+    if(!r){ const yok=!!kayitli; if(yok) bulunamadi.push(u.ad); eksik++;
+      satirlar.push(`<li class="yok"><div><strong>${esc(u.ad)}</strong><small>${ihtiyacYazi}${yok?" · bu markette bulunamadı":""}</small></div><b>—</b></li>`); continue; }
+    kasa+=r.kasa; pay+=r.pay; if(r.zaman&&(!zaman||r.zaman>zaman)) zaman=r.zaman;
+    const tane=u.tane&&u.tane<1000?Math.max(1,Math.round(r.ihtiyac/u.tane)):0, al=r.dokme?(tane?`${tane} adet (yaklaşık ${miktarYaz(r.ihtiyac,"g")})`:`yaklaşık ${miktarYaz(r.ihtiyac,"g")}`):r.adet>1?`${r.adet} paket`:`1 paket`;
+    satirlar.push(`<li><div><strong>${esc(u.ad)}</strong><small>${al} · ${esc(r.ad)}</small></div><b>${tl(r.kasa)}</b></li>`);
+  }
+  return {m,kasa,pay,eksik,zaman,bulunamadi,satirlar:satirlar.join(""),veri:eksik<alinacak.length};
+}
+function marketCiz(Y){
   const kutu=$("bim"), yemekKisi=parseInt(Y.kisi)||4;
   const kisi=Math.min(12,Math.max(1,kayit.al("kisi",yemekKisi)));
-  const h=BIM.ihtiyac(Y,kisi/yemekKisi);
+  const h=MARKET.ihtiyac(Y,kisi/yemekKisi);
   const alinacak=h.liste.filter(x=>!x.istege), istege=h.liste.filter(x=>x.istege);
   const ciz=(o)=>{
-    let kasa=0,pay=0,eksik=0,bulunamadi=[],enZaman=null;
-    const satirlar=alinacak.map(x=>{
-      const u=x.u, kayitli=o&&o.urun[u.k], ihtiyacYazi=x.paket&&u.bir!=="paket"?`${miktarYaz(x.paket,"paket")} paket`:miktarYaz(u.bir==="paket"?x.paket||x.mik:x.mik,u.bir==="paket"?"adet":u.bir);
-      if(!o) return `<li><div><strong>${esc(u.ad)}</strong><small>${ihtiyacYazi}</small></div><b>…</b></li>`;
-      const r=kayitli&&kayitli.a&&BIM.hesapla(x,kayitli.a);
-      if(!r){ if(kayitli&&!kayitli.a) bulunamadi.push(u.ad); else eksik++;
-        return `<li class="yok"><div><strong>${esc(u.ad)}</strong><small>${ihtiyacYazi}${kayitli&&!kayitli.a?" · BİM’de bulunamadı":""}</small></div><b>—</b></li>`; }
-      kasa+=r.kasa; pay+=r.pay; if(r.zaman&&(!enZaman||r.zaman>enZaman)) enZaman=r.zaman;
-      const tane=u.tane&&u.tane<1000?Math.max(1,Math.round(r.ihtiyac/u.tane)):0, al=r.dokme?(tane?`${tane} adet (yaklaşık ${miktarYaz(r.ihtiyac,"g")})`:`yaklaşık ${miktarYaz(r.ihtiyac,"g")}`):r.adet>1?`${r.adet} paket`:`1 paket`;
-      return `<li><div><strong>${esc(u.ad)}</strong><small>${al} · ${esc(r.ad)}</small></div><b>${tl(r.kasa)}</b></li>`;
-    }).join("");
-    const kaynak=o&&Object.values(o.urun).find(v=>v.kaynak);
+    let govde;
+    if(!o){
+      govde=`<ul class="bim-liste">${alinacak.map(x=>`<li><div><strong>${esc(x.u.ad)}</strong><small>${miktarYaz(x.u.bir==="paket"?x.paket||x.mik:x.mik,x.u.bir==="paket"?"adet":x.u.bir)}</small></div><b>…</b></li>`).join("")}</ul><p class="bim-not">Fiyatlar yükleniyor…</p>`;
+    }else{
+      const hes=MARKET.MARKETLER.map(([m])=>marketHesap(m,alinacak,o)).filter(x=>x.veri);
+      if(!hes.length){
+        govde=`<ul class="bim-liste">${marketHesap("bim",alinacak,o).satirlar}</ul><p class="bim-not">Fiyatlar şu an alınamadı. Liste yine de alışverişte işine yarar.</p>`;
+      }else{
+        const enAzEksik=Math.min(...hes.map(x=>x.eksik));
+        const ucuz=hes.filter(x=>x.eksik===enAzEksik).reduce((a,b)=>b.kasa<a.kasa?b:a);
+        const secili=hes.find(x=>x.m===kayit.al("market",null))||ucuz;
+        const ad=k=>MARKET.MARKETLER.find(x=>x[0]===k)[1];
+        const kaynak=Object.values(o.urun).find(v=>v.kaynak);
+        govde=`<div class="mkt" role="tablist">${hes.map(x=>`<button role="tab" data-m="${x.m}" aria-selected="${x===secili}" class="${x===secili?"secili":""}"><span>${ad(x.m)}</span><b>${tl(x.kasa)}</b>${x===ucuz?`<i>En ucuz</i>`:x.eksik>enAzEksik?`<em>${x.eksik-enAzEksik} ürün eksik</em>`:`<em>+${tl(x.kasa-ucuz.kasa)}</em>`}</button>`).join("")}</div>
+          <ul class="bim-liste">${secili.satirlar}</ul>
+          <div class="bim-toplam"><span>${ad(secili.m)}${({bim:"’de",a101:"’de",sok:"’ta",migros:"’ta"})[secili.m]} kasada</span><b>${tl(secili.kasa)}</b></div>
+          ${secili.kasa-secili.pay>1?`<p class="bim-not">Bu yemekte kullanılan kısım yaklaşık <b>${tl(secili.pay)}</b>. Artan un, yağ, salça gibi şeyler evde kalır.</p>`:""}
+          ${secili.eksik?`<p class="bim-not">${secili.eksik} ürün ${ad(secili.m)}${({bim:"’de",a101:"’de",sok:"’ta",migros:"’ta"})[secili.m]} bulunamadı ya da fiyatı alınamadı, toplama dahil değil.</p>`:""}
+          <p class="bim-kaynak">Fiyatlar marketfiyati.org.tr’den${kaynak?", "+esc(kaynak.kaynak)+" yakınındaki şubeler":""}${secili.zaman?" · "+esc(secili.zaman):""}. Raftaki fiyat ve paket boyu biraz farklı olabilir.</p>`;
+      }
+    }
     kutu.innerHTML=`<div class="kisi"><span>Kaç kişi?</span><button id="kisi-az" aria-label="Bir kişi azalt" ${kisi<=1?"disabled":""}>−</button><b>${kisi}</b><button id="kisi-cok" aria-label="Bir kişi artır" ${kisi>=12?"disabled":""}>+</button></div>
-      <ul class="bim-liste">${satirlar}</ul>
-      ${o?`<div class="bim-toplam"><span>Kasada ödenecek</span><b>${eksik===alinacak.length?"—":tl(kasa)}</b></div>
-      ${pay>0&&kasa-pay>1?`<p class="bim-not">Bu yemekte kullanılan kısım yaklaşık <b>${tl(pay)}</b>. Artan un, yağ, salça gibi şeyler evde kalır.</p>`:""}
-      ${eksik?`<p class="bim-not">${eksik===alinacak.length?"Fiyatlar şu an alınamadı. Liste yine de alışverişte işine yarar.":eksik+" ürünün fiyatı alınamadı, toplama dahil değil."}</p>`:""}
-      ${bulunamadi.length?`<p class="bim-not">BİM’de bulunamayanlar (pazardan ya da manavdan): ${bulunamadi.map(esc).join(", ")}.</p>`:""}`:`<p class="bim-not">Fiyatlar yükleniyor…</p>`}
+      ${govde}
       ${istege.length?`<p class="bim-not">İsteğe bağlı, toplama dahil değil: ${istege.map(x=>esc(x.u.ad)).join(", ")}.</p>`:""}
       ${h.evde.length?`<p class="bim-not">Evde olduğu varsayıldı: ${h.evde.map(esc).join(", ")}.</p>`:""}
-      <p class="bim-kaynak">Tarif ${yemekKisi} kişilik, liste ${kisi} kişiye göre. Fiyatlar marketfiyati.org.tr’den${kaynak?", "+esc(kaynak.kaynak)+" BİM":""}${enZaman?" · "+esc(enZaman):""}. Raftaki fiyat ve paket boyu biraz farklı olabilir.</p>`;
-    $("kisi-az").onclick=()=>{kayit.yaz("kisi",kisi-1);bimCiz(Y)};
-    $("kisi-cok").onclick=()=>{kayit.yaz("kisi",kisi+1);bimCiz(Y)};
+      <p class="bim-kaynak">Tarif ${yemekKisi} kişilik, liste ${kisi} kişiye göre.</p>`;
+    $("kisi-az").onclick=()=>{kayit.yaz("kisi",kisi-1);marketCiz(Y)};
+    $("kisi-cok").onclick=()=>{kayit.yaz("kisi",kisi+1);marketCiz(Y)};
+    kutu.querySelectorAll(".mkt button").forEach(b=>b.onclick=()=>{kayit.yaz("market",b.dataset.m);ciz(o)});
   };
-  const onbellek=kayit.al("bimf",null);
-  ciz(onbellek&&onbellek.sehir===bimKonum().ad&&alinacak.every(x=>onbellek.urun[x.u.k])?onbellek:null);
+  const onbellek=kayit.al("marketf",null);
+  ciz(onbellek&&onbellek.sehir===marketKonum().ad&&alinacak.every(x=>onbellek.urun[x.u.k])?onbellek:null);
   const anahtarlar=h.liste.map(x=>x.u.k);
-  const is=(bimYukleniyor||Promise.resolve()).then(()=>bimFiyatlar(anahtarlar));
-  bimYukleniyor=is.catch(()=>{});
-  is.then(o=>{ if($("bim")===kutu&&kayit.al("kisi",yemekKisi)===kisi) ciz(o) });
+  const is=(fiyatYukleniyor||Promise.resolve()).then(()=>marketFiyatlar(anahtarlar));
+  fiyatYukleniyor=is.catch(()=>{});
+  is.then(o=>{ if(kayit.al("kisi",yemekKisi)===kisi) ciz(o) });
 }
 
 /* ================= BAŞLANGIÇ ================= */
