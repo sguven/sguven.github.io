@@ -1,8 +1,8 @@
-/* BİM alışveriş listesi: günün tarifindeki malzemeleri kişi sayısına göre ölçekler,
-   her malzemeyi BİM'deki en uygun ürünle eşleştirir ve toplam maliyeti çıkarır.
+/* Market alışveriş listesi: günün tarifindeki malzemeleri kişi sayısına göre ölçekler,
+   her malzemeyi BİM, A101, ŞOK ve Migros'taki en uygun ürünle eşleştirir, market başına toplamı çıkarır.
    Fiyatlar: marketfiyati.org.tr (T.C. Ticaret Bakanlığı + TÜBİTAK). Resmi, belgelenmiş bir API yok;
    sitenin kullandığı uç noktalar kullanılıyor, bu yüzden her şey önbellekli ve az istekle çalışır.
-   Tarayıcıda (index.html) ve Node'da (araclar/bim-fiyat-guncelle.mjs) aynı kod kullanılır. */
+   Tarayıcıda (index.html) ve Node'da (araclar/market-fiyat-guncelle.mjs) aynı kod kullanılır. */
 (function(kok){
 "use strict";
 const API="https://api.marketfiyati.org.tr/api/v2";
@@ -222,28 +222,36 @@ function paketBoyu(...metinler){
   return null;
 }
 
-// Bir arama yanıtından bu malzeme için en uygun BİM ürününü seçer
+const MARKETLER=[["bim","BİM"],["a101","A101"],["sok","ŞOK"],["migros","Migros"]];
+// "şok", "ŞOK Market", "sok-123", "migros_jet" → bim | a101 | sok | migros | null
+function marketKodu(x){
+  const s=kucuk(x||"").replace(/ş/g,"s").replace(/[^a-z0-9]/g,"");
+  for(const [k] of MARKETLER) if(s.startsWith(k)) return k;
+  return null;
+}
+// Bir arama yanıtından bu malzeme için her marketteki uygun ürünleri seçer: {bim:[...], a101:[...], ...}
 function urunSec(u,yanit){
-  const adaylar=[];
+  const sonuc={};
   for(const c of (yanit&&yanit.content)||[]){
     const baslik=kucuk(c.title||"");
     if(u.DAHIL&&!u.DAHIL.test(baslik)) continue;
     if(u.HARIC&&u.HARIC.test(baslik)) continue;
-    const bim=(c.productDepotInfoList||[]).filter(d=>kucuk(d.marketAdi||d.depotId||"").startsWith("bim")&&d.price>0);
-    if(!bim.length) continue;
-    const d=bim.reduce((a,b)=>b.price<a.price?b:a);
     const boy=paketBoyu(c.refinedVolumeOrWeight,c.title);
-    const kiloyla=/\/\s*kg/i.test(d.unitPrice||"")&&(!boy||boy.mik===1000);
-    let mik=boy?boy.mik:(u.bir==="adet"||u.bir==="paket"?1:null);
-    if(u.bir==="adet"&&boy&&boy.bir!=="adet") mik=1;
-    if(u.bir==="paket") mik=boy&&boy.bir==="adet"?boy.mik:1;
-    const birimFiyat=mik?d.price/mik:Infinity;
-    adaylar.push({ad:c.title,marka:c.brand,fiyat:d.price,mik,dokme:!!(u.dokme&&kiloyla),birimFiyat,zaman:d.indexTime||null,sube:d.depotName||null});
+    const enUcuz={};
+    for(const d of c.productDepotInfoList||[]){
+      const m=marketKodu(d.marketAdi||d.depotId); if(!m||!(d.price>0)) continue;
+      if(!enUcuz[m]||d.price<enUcuz[m].price) enUcuz[m]=d;
+    }
+    for(const [m,d] of Object.entries(enUcuz)){
+      const kiloyla=/\/\s*kg/i.test(d.unitPrice||"")&&(!boy||boy.mik===1000);
+      let mik=boy?boy.mik:(u.bir==="adet"||u.bir==="paket"?1:null);
+      if(u.bir==="adet"&&boy&&boy.bir!=="adet") mik=1;
+      if(u.bir==="paket") mik=boy&&boy.bir==="adet"?boy.mik:1;
+      (sonuc[m]||(sonuc[m]=[])).push({ad:c.title,marka:c.brand,fiyat:d.price,mik,dokme:!!(u.dokme&&kiloyla),birimFiyat:mik?d.price/mik:Infinity,zaman:d.indexTime||null,sube:d.depotName||null});
+    }
   }
-  if(!adaylar.length) return null;
-  // Çok büyük paketleri (ihtiyacın 6 katından büyük) en sona at: anne 5 kg şeker almasın
-  adaylar.sort((a,b)=>a.birimFiyat-b.birimFiyat);
-  return adaylar;
+  for(const m in sonuc) sonuc[m]=sonuc[m].sort((a,b)=>a.birimFiyat-b.birimFiyat).slice(0,6);
+  return sonuc;
 }
 
 // Aday listesinden ihtiyaca göre en ucuz kasa tutarını veren ürünü seçer ve maliyeti hesaplar
@@ -270,19 +278,25 @@ async function postJSON(yol,govde,f=kok.fetch){
   if(!r.ok) throw new Error(yol+" "+r.status);
   return r.json();
 }
-async function yakinBim(lat,lon,f){
+// Her marketten en yakın en fazla 3 şube
+async function yakinDepolar(lat,lon,f){
+  let secilen=[];
   for(const mesafe of [5,15,40]){
     const l=await postJSON("/nearest",{latitude:lat,longitude:lon,distance:mesafe},f);
-    const b=(l||[]).filter(d=>kucuk(d.marketName||d.id||"").startsWith("bim")).map(d=>d.id);
-    if(b.length) return b.slice(0,5);
+    const say={}; secilen=[];
+    for(const d of (l||[]).slice().sort((a,b)=>(a.distance||0)-(b.distance||0))){
+      const m=marketKodu(d.marketName||d.id); if(!m||(say[m]||0)>=3) continue;
+      say[m]=(say[m]||0)+1; secilen.push(d.id);
+    }
+    if(MARKETLER.every(([m])=>say[m])) break;
   }
-  return [];
+  return secilen;
 }
 async function ara(u,konum,f){
   const y=await postJSON("/search",{keywords:u.ara,latitude:konum.lat,longitude:konum.lon,distance:konum.mesafe||15,depots:konum.depolar,pages:0,size:24},f);
   return urunSec(u,y);
 }
 
-const BIM={KATALOG,KAT,parcala,olcuAl,eslestir,miktar,ihtiyac,paketBoyu,urunSec,hesapla,yakinBim,ara,API};
-if(typeof module!=="undefined"&&module.exports) module.exports=BIM; else kok.BIM=BIM;
+const MARKET={KATALOG,KAT,MARKETLER,marketKodu,parcala,olcuAl,eslestir,miktar,ihtiyac,paketBoyu,urunSec,hesapla,yakinDepolar,ara,API};
+if(typeof module!=="undefined"&&module.exports) module.exports=MARKET; else kok.MARKET=MARKET;
 })(typeof globalThis!=="undefined"?globalThis:this);
