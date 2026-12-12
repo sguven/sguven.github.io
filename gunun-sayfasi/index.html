@@ -309,6 +309,26 @@ a.satir{color:inherit;text-decoration:none}
 .yemek-ic ul,.yemek-ic ol{padding-left:22px;font-size:16.5px;line-height:1.5}
 .yemek-ic li+li{margin-top:5px}
 .yemek-ic .btn{margin-top:16px}
+/* BİM alışveriş listesi */
+.bim-ic{padding:0 16px 16px}
+.kisi{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+.kisi span{flex:1;font-weight:700;font-size:17px}
+.kisi button{width:52px;height:52px;border-radius:14px;border:0;background:var(--yesil-acik);color:var(--yesil-koyu);font-size:28px;font-weight:700;line-height:1;cursor:pointer}
+.kisi button:active{filter:brightness(.94)}
+.kisi button:disabled{opacity:.35}
+.kisi b{min-width:64px;text-align:center;font-size:22px;font-weight:750;font-variant-numeric:tabular-nums}
+.bim-liste{list-style:none;padding:0;margin:0}
+.bim-liste li{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--cizgi)}
+.bim-liste li div{flex:1;min-width:0}
+.bim-liste li strong{display:block;font-weight:650;font-size:16.5px}
+.bim-liste li small{display:block;font-size:14px;color:var(--murekkep2);line-height:1.35;margin-top:1px}
+.bim-liste li b{flex:none;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.bim-liste li.yok b{color:var(--murekkep3);font-weight:600}
+.bim-toplam{display:flex;align-items:baseline;gap:10px;padding:14px 0 4px}
+.bim-toplam span{flex:1;font-weight:750;font-size:18px}
+.bim-toplam b{font-size:24px;font-weight:800;color:var(--yesil-koyu);font-variant-numeric:tabular-nums}
+.bim-not{font-size:14.5px;color:var(--murekkep2);margin-top:8px;line-height:1.45}
+.bim-kaynak{font-size:13.5px;color:var(--murekkep3);margin-top:10px;line-height:1.4}
 @media (max-width:359px){
   .ust-ic{padding-left:16px;padding-right:16px}
   .s-vkt{font-size:24px}
@@ -442,6 +462,7 @@ a.satir{color:inherit;text-decoration:none}
 <script src="icerik-4.js"></script>
 <script src="gorseller.js"></script>
 <script src="tarifler.js"></script>
+<script src="bim.js"></script>
 <script>
 // [enlem, boylam, saat dilimi]
 const TR_SAAT="Europe/Istanbul";
@@ -1146,13 +1167,89 @@ function yemekCiz(){
     <details><summary>Tarifi göster</summary>
     <div class="yemek-ic"><h4>Malzemeler</h4><ul>${Y.mal.map(x=>`<li>${T(x)}</li>`).join("")}</ul>
     <h4 style="margin-top:14px">Yapılışı</h4><ol>${Y.yap.map(x=>`<li>${T(x)}</li>`).join("")}</ol>
-    <a class="btn ikincil" target="_blank" rel="noopener" href="${adres}">Videosunu YouTube’da aç</a></div></details>`;
+    <a class="btn ikincil" target="_blank" rel="noopener" href="${adres}">Videosunu YouTube’da aç</a></div></details>
+    <details id="bim-d"><summary>BİM’den alınacaklar ve maliyeti</summary><div class="bim-ic" id="bim"></div></details>`;
+  const d=$("bim-d"); d.addEventListener("toggle",()=>{if(d.open) bimCiz(Y)});
+}
+
+/* ================= BİM ALIŞVERİŞ LİSTESİ (bim.js) ================= */
+// Fiyat sırası: telefondaki önbellek (1 gün) → GitHub'daki günlük liste (bim-fiyatlar.json) → marketfiyati.org.tr canlı
+const BIM_OMUR=24*3600e3;
+let bimYukleniyor=null;
+function bimKonum(){
+  const ad=SEHIRLER[sel.value]&&SEHIRLER[sel.value][2]===TR_SAAT?sel.value:"Aliağa";
+  return {ad,lat:SEHIRLER[ad][0],lon:SEHIRLER[ad][1]};
+}
+async function bimFiyatlar(anahtarlar){
+  const konum=bimKonum(), simdiMs=Date.now();
+  let o=kayit.al("bimf",null);
+  if(!o||o.sehir!==konum.ad) o={sehir:konum.ad,urun:{}};
+  const taze=k=>o.urun[k]&&simdiMs-o.urun[k].t<BIM_OMUR;
+  let eksik=anahtarlar.filter(k=>!taze(k));
+  if(eksik.length){
+    try{
+      const r=await fetch("bim-fiyatlar.json",{cache:"no-cache"});
+      if(r.ok){ const j=await r.json(), t=Date.parse(j.zaman);
+        if(simdiMs-t<3*BIM_OMUR) for(const k of eksik) if(j.urunler&&k in j.urunler) o.urun[k]={t,a:j.urunler[k],kaynak:j.konum}; }
+    }catch(e){}
+    eksik=anahtarlar.filter(k=>!taze(k));
+  }
+  if(eksik.length){
+    try{
+      if(!o.depolar||simdiMs-o.depoT>7*BIM_OMUR){ o.depolar=await BIM.yakinBim(konum.lat,konum.lon); o.depoT=simdiMs; }
+      for(const k of eksik){
+        o.urun[k]={t:Date.now(),a:await BIM.ara(BIM.KAT[k],{lat:konum.lat,lon:konum.lon,depolar:o.depolar}),kaynak:konum.ad};
+        await new Promise(r=>setTimeout(r,250));
+      }
+    }catch(e){}
+  }
+  kayit.yaz("bimf",o);
+  return o;
+}
+const miktarYaz=(m,bir)=>bir==="adet"||bir==="paket"?(m<1?"yarım":Math.round(m*2)/2+" adet").replace(".",","):
+  m>=1000?(Math.round(m/100)/10).toLocaleString("tr-TR")+(bir==="ml"?" litre":" kg"):Math.max(5,Math.round(m/(m<100?5:50))*(m<100?5:50))+(bir==="ml"?" ml":" g");
+function bimCiz(Y){
+  const kutu=$("bim"), yemekKisi=parseInt(Y.kisi)||4;
+  const kisi=Math.min(12,Math.max(1,kayit.al("kisi",yemekKisi)));
+  const h=BIM.ihtiyac(Y,kisi/yemekKisi);
+  const alinacak=h.liste.filter(x=>!x.istege), istege=h.liste.filter(x=>x.istege);
+  const ciz=(o)=>{
+    let kasa=0,pay=0,eksik=0,bulunamadi=[],enZaman=null;
+    const satirlar=alinacak.map(x=>{
+      const u=x.u, kayitli=o&&o.urun[u.k], ihtiyacYazi=x.paket&&u.bir!=="paket"?`${miktarYaz(x.paket,"paket")} paket`:miktarYaz(u.bir==="paket"?x.paket||x.mik:x.mik,u.bir==="paket"?"adet":u.bir);
+      if(!o) return `<li><div><strong>${esc(u.ad)}</strong><small>${ihtiyacYazi}</small></div><b>…</b></li>`;
+      const r=kayitli&&kayitli.a&&BIM.hesapla(x,kayitli.a);
+      if(!r){ if(kayitli&&!kayitli.a) bulunamadi.push(u.ad); else eksik++;
+        return `<li class="yok"><div><strong>${esc(u.ad)}</strong><small>${ihtiyacYazi}${kayitli&&!kayitli.a?" · BİM’de bulunamadı":""}</small></div><b>—</b></li>`; }
+      kasa+=r.kasa; pay+=r.pay; if(r.zaman&&(!enZaman||r.zaman>enZaman)) enZaman=r.zaman;
+      const tane=u.tane&&u.tane<1000?Math.max(1,Math.round(r.ihtiyac/u.tane)):0, al=r.dokme?(tane?`${tane} adet (yaklaşık ${miktarYaz(r.ihtiyac,"g")})`:`yaklaşık ${miktarYaz(r.ihtiyac,"g")}`):r.adet>1?`${r.adet} paket`:`1 paket`;
+      return `<li><div><strong>${esc(u.ad)}</strong><small>${al} · ${esc(r.ad)}</small></div><b>${tl(r.kasa)}</b></li>`;
+    }).join("");
+    const kaynak=o&&Object.values(o.urun).find(v=>v.kaynak);
+    kutu.innerHTML=`<div class="kisi"><span>Kaç kişi?</span><button id="kisi-az" aria-label="Bir kişi azalt" ${kisi<=1?"disabled":""}>−</button><b>${kisi}</b><button id="kisi-cok" aria-label="Bir kişi artır" ${kisi>=12?"disabled":""}>+</button></div>
+      <ul class="bim-liste">${satirlar}</ul>
+      ${o?`<div class="bim-toplam"><span>Kasada ödenecek</span><b>${eksik===alinacak.length?"—":tl(kasa)}</b></div>
+      ${pay>0&&kasa-pay>1?`<p class="bim-not">Bu yemekte kullanılan kısım yaklaşık <b>${tl(pay)}</b>. Artan un, yağ, salça gibi şeyler evde kalır.</p>`:""}
+      ${eksik?`<p class="bim-not">${eksik===alinacak.length?"Fiyatlar şu an alınamadı. Liste yine de alışverişte işine yarar.":eksik+" ürünün fiyatı alınamadı, toplama dahil değil."}</p>`:""}
+      ${bulunamadi.length?`<p class="bim-not">BİM’de bulunamayanlar (pazardan ya da manavdan): ${bulunamadi.map(esc).join(", ")}.</p>`:""}`:`<p class="bim-not">Fiyatlar yükleniyor…</p>`}
+      ${istege.length?`<p class="bim-not">İsteğe bağlı, toplama dahil değil: ${istege.map(x=>esc(x.u.ad)).join(", ")}.</p>`:""}
+      ${h.evde.length?`<p class="bim-not">Evde olduğu varsayıldı: ${h.evde.map(esc).join(", ")}.</p>`:""}
+      <p class="bim-kaynak">Tarif ${yemekKisi} kişilik, liste ${kisi} kişiye göre. Fiyatlar marketfiyati.org.tr’den${kaynak?", "+esc(kaynak.kaynak)+" BİM":""}${enZaman?" · "+esc(enZaman):""}. Raftaki fiyat ve paket boyu biraz farklı olabilir.</p>`;
+    $("kisi-az").onclick=()=>{kayit.yaz("kisi",kisi-1);bimCiz(Y)};
+    $("kisi-cok").onclick=()=>{kayit.yaz("kisi",kisi+1);bimCiz(Y)};
+  };
+  const onbellek=kayit.al("bimf",null);
+  ciz(onbellek&&onbellek.sehir===bimKonum().ad&&alinacak.every(x=>onbellek.urun[x.u.k])?onbellek:null);
+  const anahtarlar=h.liste.map(x=>x.u.k);
+  const is=(bimYukleniyor||Promise.resolve()).then(()=>bimFiyatlar(anahtarlar));
+  bimYukleniyor=is.catch(()=>{});
+  is.then(o=>{ if($("bim")===kutu&&kayit.al("kisi",yemekKisi)===kisi) ciz(o) });
 }
 
 /* ================= BAŞLANGIÇ ================= */
 sel.innerHTML=Object.keys(SEHIRLER).map(s=>`<option>${s}</option>`).join("");
 sel.value=kayit.al("sehir","Aliağa"); if(!SEHIRLER[sel.value]) sel.value="Aliağa";
-sel.onchange=()=>{kayit.yaz("sehir",sel.value);vakitCiz();anaCiz();havaCiz()};
+sel.onchange=()=>{kayit.yaz("sehir",sel.value);vakitCiz();anaCiz();havaCiz();if($("bim-d")&&$("bim-d").open) $("bim-d").dispatchEvent(new Event("toggle"))};
 vakitCiz(); setInterval(vakitCiz,20000);
 addEventListener("resize",vakitCiz);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){vakitCiz();havaCiz();altinCiz()}});
