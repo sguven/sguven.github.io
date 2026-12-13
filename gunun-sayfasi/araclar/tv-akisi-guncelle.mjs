@@ -79,7 +79,8 @@ function xmltvGunler(xml){
     const [gun,c]=parca(bas), [,d]=parca(bit);
     const G=gunler[gun]||(gunler[gun]={k:[]});
     let K=G.k.find(x=>x.n===kanal); if(!K) G.k.push(K={n:kanal,p:[]});
-    K.p.push({b:xmlCoz(b[1]),c,d});
+    // Aynı kanalın SD/HD kopyaları aynı adı taşır: aynı saatteki aynı programı bir kez ekle
+    const t=xmlCoz(b[1]); if(!K.p.some(x=>x.c===c&&x.b===t)) K.p.push({b:t,c,d});
   }
   return gunler;
 }
