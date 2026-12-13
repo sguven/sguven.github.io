@@ -1,0 +1,28 @@
+name: TV yayın akışını güncelle
+on:
+  schedule:
+    - cron: "30 3 * * *"   # her gün 06:30 (Türkiye)
+    - cron: "0 13 * * *"   # her gün 16:00 (Türkiye), akış son anda değişirse
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node gunun-sayfasi/araclar/tv-akisi-guncelle.mjs
+      - name: Değiştiyse gönder
+        run: |
+          if [ -n "$(git status --porcelain gunun-sayfasi/tv-akisi.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add gunun-sayfasi/tv-akisi.json
+            git commit -m "TV yayın akışı güncellendi"
+            git pull --rebase
+            git push
+          fi
