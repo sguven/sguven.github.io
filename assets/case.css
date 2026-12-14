@@ -13,7 +13,8 @@
 .facts dt{font-family:var(--ui);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .facts dd{margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--ink)}
 .cs-hero{max-width:none}
-.cs-hero h1,.cs-lede{max-width:860px}
+.cs-hero h1,.cs-lede,.cs-hero .c-note{max-width:860px}
+.cs-hero .c-note{margin-top:16px;font-size:15px}
 .cs-cover{margin:40px 0 0}
 .cs-cover figcaption,.shot figcaption{margin-top:8px;font-family:var(--ui);font-size:13px;color:var(--muted)}
 
