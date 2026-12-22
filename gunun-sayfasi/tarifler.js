@@ -1,4 +1,4 @@
-/* Günün yemeği: her gün sıradaki tarif gösterilir, liste bitince baştan döner.
+/* Tarifler. Hangi gün hangilerinin birlikte pişeceği menuler.js dosyasında.
    Kalıp: t(ad, emoji, tür, süre, kaç kişilik, [malzemeler], [yapılışı]) */
 const TARIFLER = [];
 function t(ad,e,tur,sure,kisi,mal,yap){TARIFLER.push({ad,e,tur,sure,kisi,mal,yap})}
@@ -286,3 +286,11 @@ t("Kıymalı patates oturtma","🥔","Ana yemek","50 dakika","4",
 t("Elmalı tarçınlı kek","🍎","Tatlı","1 saat","10",
  ["3 yumurta","1 su bardağı toz şeker","Yarım su bardağı sıvı yağ","1 su bardağı süt","2,5 su bardağı un","1 paket kabartma tozu","3 elma","1 tatlı kaşığı tarçın","Yarım su bardağı ceviz"],
  ["Elmaları küçük küp doğra, tarçınla karıştır.","Yumurta ve şekeri köpürene kadar çırp, yağ ve sütü ekle.","Un ve kabartma tozunu ekleyip karıştır.","Elma ve cevizi una bulayıp hamura ekle.","Yağlanmış kalıpta 175 derece fırında 40-45 dakika pişir."]);
+
+t("Cacık","🥒","Meze","10 dakika","4",
+ ["2 su bardağı yoğurt","2 salatalık","1 diş sarımsak","1 su bardağı soğuk su","1 yemek kaşığı zeytinyağı","Tuz, kuru nane"],
+ ["Salatalıkları rendele ya da küçük küçük doğra.","Yoğurdu ezilmiş sarımsak ve tuzla pürüzsüz olana kadar çırp.","Soğuk suyu azar azar ekleyip istediğin kıvama getir.","Salatalığı karıştır, üstüne nane ve zeytinyağı gezdir. Soğuk servis et."]);
+
+t("Elma kompostosu","🍏","Tatlı","25 dakika (+soğuma)","4",
+ ["3 elma","Yarım su bardağı toz şeker","5 su bardağı su","Yarım limonun suyu","1 çubuk tarçın"],
+ ["Elmaları soy, dilimle, kararmaması için limonlu suda beklet.","Su, şeker ve tarçını kaynat.","Elmaları ekle, dağılmadan yumuşayana kadar 10-12 dakika pişir.","Ocaktan al, tarçını çıkar. Soğuyunca kaselere paylaştır."]);

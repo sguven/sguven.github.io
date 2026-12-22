@@ -271,7 +271,7 @@ a.satir{color:inherit;text-decoration:none}
 .kart-on{padding-bottom:20px}
 
 
-/* ---------- Hava durumu, altın fiyatları, günün yemeği ---------- */
+/* ---------- Hava durumu, altın fiyatları, günün menüsü ---------- */
 .hava{margin-top:16px;padding:14px 16px;background:#fff;border-radius:20px;box-shadow:var(--golge1)}
 .hava-ust{display:flex;align-items:center;gap:12px}
 .hava-ik{flex:none;font-size:40px;line-height:1}
@@ -295,9 +295,14 @@ a.satir{color:inherit;text-decoration:none}
 .altin li i.art{color:var(--yesil)} .altin li i.dus{color:var(--mercan)}
 .altin-not{margin:8px 2px 0;font-size:14px;color:var(--murekkep3)}
 .yemek{background:#fff;border-radius:20px;box-shadow:var(--golge1);overflow:hidden}
-.yemek-ust{display:flex;align-items:center;gap:14px;padding:16px}
-.yemek-ust .em{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:#FCEFD9;font-size:34px}
-.yemek-ust h3{font-family:var(--serif);font-weight:650;font-size:21px;line-height:1.25}
+.menu-sec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px}
+.menu-sec button{min-height:50px;border-radius:14px;box-shadow:inset 0 0 0 1.5px #D5DBE6;text-align:center;font-weight:750;font-size:17px}
+.menu-sec button[aria-pressed=true]{background:var(--yesil-acik);box-shadow:inset 0 0 0 2px var(--yesil);color:var(--yesil-koyu)}
+.menu-not{margin:0 16px 14px;padding:11px 14px;border-radius:14px;background:#FCEFD9;font-size:16px;line-height:1.4}
+.yemek summary.yemek-ust{justify-content:flex-start;gap:14px;padding:12px 16px;color:inherit;font-weight:400}
+.yemek-ust div{flex:1;min-width:0}
+.yemek-ust .em{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:#FCEFD9;font-size:30px}
+.yemek-ust h3{font-family:var(--serif);font-weight:650;font-size:20px;line-height:1.25}
 .yemek-ust p{font-size:15px;color:var(--murekkep2);margin-top:2px}
 .yemek details{border-top:1px solid var(--cizgi)}
 .yemek summary{list-style:none;cursor:pointer;padding:15px 16px;font-weight:700;color:var(--yesil);display:flex;justify-content:space-between;align-items:center}
@@ -329,6 +334,9 @@ a.satir{color:inherit;text-decoration:none}
 .kisi button:active{filter:brightness(.94)}
 .kisi button:disabled{opacity:.35}
 .kisi b{min-width:64px;text-align:center;font-size:22px;font-weight:750;font-variant-numeric:tabular-nums}
+.cesit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.cesit button{min-height:48px;padding:8px 12px;border-radius:14px;box-shadow:inset 0 0 0 1.5px #D5DBE6;color:var(--murekkep3);font-size:15.5px;font-weight:650;line-height:1.25;text-decoration:line-through}
+.cesit button[aria-pressed=true]{background:var(--yesil-acik);box-shadow:none;color:var(--yesil-koyu);text-decoration:none}
 .bim-liste{list-style:none;padding:0;margin:0}
 .bim-liste li{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--cizgi)}
 .bim-liste li div{flex:1;min-width:0}
@@ -429,7 +437,7 @@ a.satir{color:inherit;text-decoration:none}
     <div class="bolum-bas"><h2>Günün sözü</h2></div>
     <figure class="soz"><span class="tirnak" aria-hidden="true">“</span><blockquote id="soz"></blockquote><figcaption id="anlam"></figcaption></figure>
 
-    <div class="bolum-bas"><h2>Günün yemeği</h2></div>
+    <div class="bolum-bas"><h2>Günün menüsü</h2></div>
     <article class="yemek" id="yemek"></article>
 
     <div id="tv-bolum"><div class="bolum-bas"><h2>Bu akşam TV’de</h2><span id="tv-saat"></span></div>
@@ -485,6 +493,7 @@ a.satir{color:inherit;text-decoration:none}
 <script src="icerik-4.js"></script>
 <script src="gorseller.js"></script>
 <script src="tarifler.js"></script>
+<script src="menuler.js"></script>
 <script src="market.js"></script>
 <script>
 // [enlem, boylam, saat dilimi]
@@ -1182,17 +1191,21 @@ async function altinCiz(){
   }
 }
 
-/* ================= GÜNÜN YEMEĞİ (tarifler.js) ================= */
+/* ================= GÜNÜN MENÜSÜ (menuler.js, tarifler.js) ================= */
 function yemekCiz(){
-  const sira=Math.round((bugunMs-Date.UTC(2026,11,7))/86400000), Y=TARIFLER[((sira%TARIFLER.length)+TARIFLER.length)%TARIFLER.length];
-  const adres="https://www.youtube.com/results?search_query="+encodeURIComponent(Y.ad+" tarifi");
-  $("yemek").innerHTML=`<div class="yemek-ust"><span class="em" aria-hidden="true">${esc(Y.e)}</span><div><h3>${T(Y.ad)}</h3><p>${T(Y.tur)} · ${T(Y.sure)} · ${T(Y.kisi)} kişilik</p></div></div>
-    <details><summary>Tarifi göster</summary>
-    <div class="yemek-ic"><h4>Malzemeler</h4><ul>${Y.mal.map(x=>`<li>${T(x)}</li>`).join("")}</ul>
+  let tur=kayit.al("menu","etli"); if(!MENULER[tur]) tur="etli";
+  const menu=menuBul(tur,bugunMs), alinan=new Set(menu);
+  const aksam=ARSIV?[]:menuBul(tur,bugunMs+86400000).filter(Y=>/gece/.test(Y.sure));
+  const adres=Y=>"https://www.youtube.com/results?search_query="+encodeURIComponent(Y.ad+" tarifi");
+  $("yemek").innerHTML=`<div class="menu-sec" role="group" aria-label="Menü seçimi">${Object.entries(MENULER).map(([k,m])=>`<button data-k="${k}" aria-pressed="${k===tur}">${esc(m.ad)}</button>`).join("")}</div>
+    ${aksam.length?`<p class="menu-not">Yarının menüsünde <b>${aksam.map(Y=>T(Y.ad)).join(" ve ")}</b> var, hazırlığı bu akşamdan başlıyor.</p>`:""}
+    ${menu.map(Y=>`<details><summary class="yemek-ust"><span class="em" aria-hidden="true">${esc(Y.e)}</span><div><h3>${T(Y.ad)}</h3><p>${T(Y.tur)} · ${T(Y.sure)}</p></div></summary>
+    <div class="yemek-ic"><h4>Malzemeler (${T(Y.kisi)} ${Y.tur==="Tatlı"&&MARKET.bolunmez(Y)||Y.tur==="Hamur işi"?"porsiyon":"kişilik"})</h4><ul>${Y.mal.map(x=>`<li>${T(x)}</li>`).join("")}</ul>
     <h4 style="margin-top:14px">Yapılışı</h4><ol>${Y.yap.map(x=>`<li>${T(x)}</li>`).join("")}</ol>
-    <a class="btn ikincil" target="_blank" rel="noopener" href="${adres}">Videosunu YouTube’da aç</a></div></details>
+    <a class="btn ikincil" target="_blank" rel="noopener" href="${adres(Y)}">Videosunu YouTube’da aç</a></div></details>`).join("")}
     <details id="bim-d"><summary>Marketten alınacaklar ve maliyeti</summary><div class="bim-ic" id="bim"></div></details>`;
-  const d=$("bim-d"); d.addEventListener("toggle",()=>{if(d.open) marketCiz(Y)});
+  $("yemek").querySelectorAll(".menu-sec button").forEach(b=>b.onclick=()=>{kayit.yaz("menu",b.dataset.k);yemekCiz()});
+  const d=$("bim-d"); d.addEventListener("toggle",()=>{if(d.open) marketCiz(menu,alinan)});
 }
 
 /* ================= BU AKŞAM TV'DE (tv-akisi.json, GitHub'da her gün güncellenir) ================= */
@@ -1264,10 +1277,13 @@ function marketHesap(m,alinacak,o){
   }
   return {m,kasa,pay,eksik,zaman,bulunamadi,satirlar:satirlar.join(""),veri:eksik<alinacak.length};
 }
-function marketCiz(Y){
-  const kutu=$("bim"), yemekKisi=parseInt(Y.kisi)||4;
-  const kisi=Math.min(12,Math.max(1,kayit.al("kisi",yemekKisi)));
-  const h=MARKET.ihtiyac(Y,kisi/yemekKisi);
+// menu: günün tarifleri, alinan: bunlardan listeye girenler (kullanıcı istemediğini çıkarabilir)
+let marketCizim=0;
+function marketCiz(menu,alinan){
+  const kutu=$("bim"), cizim=++marketCizim;
+  const kisi=Math.min(12,Math.max(1,kayit.al("kisi",4)));
+  const secilen=menu.filter(Y=>alinan.has(Y)), tepsi=secilen.filter(Y=>MARKET.bolunmez(Y)&&parseInt(Y.kisi)>kisi);
+  const h=MARKET.menuIhtiyac(secilen,kisi);
   const alinacak=h.liste.filter(x=>!x.istege), istege=h.liste.filter(x=>x.istege);
   const ciz=(o)=>{
     let govde;
@@ -1286,18 +1302,21 @@ function marketCiz(Y){
         govde=`<div class="mkt" role="tablist">${hes.map(x=>`<button role="tab" data-m="${x.m}" aria-selected="${x===secili}" class="${x===secili?"secili":""}"><span>${ad(x.m)}</span><b>${tl(x.kasa)}</b>${x===ucuz?`<i>En ucuz</i>`:x.eksik>enAzEksik?`<em>${x.eksik-enAzEksik} ürün eksik</em>`:`<em>+${tl(x.kasa-ucuz.kasa)}</em>`}</button>`).join("")}</div>
           <ul class="bim-liste">${secili.satirlar}</ul>
           <div class="bim-toplam"><span>${ad(secili.m)}${({bim:"’de",a101:"’de",sok:"’ta",migros:"’ta"})[secili.m]} kasada</span><b>${tl(secili.kasa)}</b></div>
-          ${secili.kasa-secili.pay>1?`<p class="bim-not">Bu yemekte kullanılan kısım yaklaşık <b>${tl(secili.pay)}</b>. Artan un, yağ, salça gibi şeyler evde kalır.</p>`:""}
+          ${secili.kasa-secili.pay>1?`<p class="bim-not">Bu menüde kullanılan kısım yaklaşık <b>${tl(secili.pay)}</b>. Artan un, yağ, salça gibi şeyler evde kalır.</p>`:""}
           ${secili.eksik?`<p class="bim-not">${secili.eksik} ürün ${ad(secili.m)}${({bim:"’de",a101:"’de",sok:"’ta",migros:"’ta"})[secili.m]} bulunamadı ya da fiyatı alınamadı, toplama dahil değil.</p>`:""}
           <p class="bim-kaynak">Fiyatlar marketfiyati.org.tr’den${kaynak?", "+esc(kaynak.kaynak)+" yakınındaki şubeler":""}${secili.zaman?" · "+esc(secili.zaman):""}. Raftaki fiyat ve paket boyu biraz farklı olabilir.</p>`;
       }
     }
     kutu.innerHTML=`<div class="kisi"><span>Kaç kişi?</span><button id="kisi-az" aria-label="Bir kişi azalt" ${kisi<=1?"disabled":""}>−</button><b>${kisi}</b><button id="kisi-cok" aria-label="Bir kişi artır" ${kisi>=12?"disabled":""}>+</button></div>
+      <p class="bim-not" style="margin:0 0 8px">Yapmayacağın yemeğe dokun, listeden çıksın.</p>
+      <div class="cesit">${menu.map((Y,i)=>`<button data-i="${i}" aria-pressed="${alinan.has(Y)}">${T(Y.ad)}</button>`).join("")}</div>
       ${govde}
       ${istege.length?`<p class="bim-not">İsteğe bağlı, toplama dahil değil: ${istege.map(x=>esc(x.u.ad)).join(", ")}.</p>`:""}
       ${h.evde.length?`<p class="bim-not">Evde olduğu varsayıldı: ${h.evde.map(esc).join(", ")}.</p>`:""}
-      <p class="bim-kaynak">Tarif ${yemekKisi} kişilik, liste ${kisi} kişiye göre.</p>`;
-    $("kisi-az").onclick=()=>{kayit.yaz("kisi",kisi-1);marketCiz(Y)};
-    $("kisi-cok").onclick=()=>{kayit.yaz("kisi",kisi+1);marketCiz(Y)};
+      <p class="bim-kaynak">Liste ${kisi} kişiye göre.${tepsi.length?` ${tepsi.map(Y=>T(Y.ad)).join(", ")} bir tam tepsi/kalıp olarak hesaplandı.`:""}</p>`;
+    $("kisi-az").onclick=()=>{kayit.yaz("kisi",kisi-1);marketCiz(menu,alinan)};
+    $("kisi-cok").onclick=()=>{kayit.yaz("kisi",kisi+1);marketCiz(menu,alinan)};
+    kutu.querySelectorAll(".cesit button").forEach(b=>b.onclick=()=>{const Y=menu[b.dataset.i]; if(!alinan.has(Y)) alinan.add(Y); else if(alinan.size>1) alinan.delete(Y); marketCiz(menu,alinan)});
     kutu.querySelectorAll(".mkt button").forEach(b=>b.onclick=()=>{kayit.yaz("market",b.dataset.m);ciz(o)});
   };
   // Tanı: adresin sonuna ?tani yazınca marketfiyati'nın ham yanıtının özeti listenin altına basılır
@@ -1319,7 +1338,7 @@ function marketCiz(Y){
   const anahtarlar=h.liste.map(x=>x.u.k);
   const is=(fiyatYukleniyor||Promise.resolve()).then(()=>marketFiyatlar(anahtarlar));
   fiyatYukleniyor=is.catch(()=>{});
-  is.then(o=>{ if(kayit.al("kisi",yemekKisi)===kisi) ciz(o) });
+  is.then(o=>{ if(cizim===marketCizim&&kutu.isConnected) ciz(o) });
 }
 
 /* ================= BAŞLANGIÇ ================= */
