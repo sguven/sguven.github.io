@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RiskLab — Case study · Serhat Guven</title>
+<meta name="description" content="A learning platform for market risk and the FRTB capital rules: written topics, calculators that show their steps, and a linked library of the Basel text.">
+<meta property="og:title" content="RiskLab — Case study">
+<meta property="og:description" content="A learning platform for market risk and the FRTB capital rules: written topics, calculators that show their steps, and a linked library of the Basel text.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sguven.github.io/projects/risklab/">
+<meta property="og:image" content="https://sguven.github.io/img/thumbs/risklab.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121212'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&amp;family=Libre+Franklin:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/case.css">
+</head>
+<body>
+<a class="skip" href="#problem">Skip to the case study</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../../"><span class="mono">SG</span>Serhat Guven</a>
+<nav class="nav" aria-label="Main">
+<a class="keep" href="../../#work">Projects</a>
+<a class="keep" href="../../#about">About</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap" data-id="risklab">
+<a class="back" href="../../#risklab"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg> All projects</a>
+<header class="cs-hero">
+<p class="meta"><span class="status live">Live</span><span>Finance &amp; Fintech</span><span class="plat">Case study</span></p>
+<h1>RiskLab</h1>
+<p class="cs-lede">A learning platform for market risk and the FRTB capital rules: written topics, calculators that show their steps, and a linked library of the Basel text.</p>
+<div class="cs-actions">
+<a class="btn accent" href="https://sguven.github.io/risklab/" target="_blank" rel="noopener">Live site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+<a class="btn" href="https://github.com/sguven/risklab" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Source on GitHub</a>
+</div>
+<dl class="facts"><div><dt>Role</dt><dd>Idea, scope and review, built with Claude</dd></div><div><dt>Runs</dt><dd>In the browser, no sign-in</dd></div><div><dt>Output</dt><dd>Topics, calculators and a regulatory library</dd></div><div><dt>Status</dt><dd>13 of 61 topics written, more to come</dd></div></dl>
+</header>
+
+<figure class="cs-cover"><a class="frame" href="../../img/risklab.jpg" data-lightbox data-cap="Dashboard: topics written so far, calculators and learning paths."><img src="../../img/risklab.jpg" alt="RiskLab dashboard with topic counts, calculators and learning paths"></a><figcaption>Dashboard: topics written so far, calculators and learning paths.</figcaption></figure>
+
+<div class="cs-layout">
+<nav class="toc" aria-label="On this page"><p class="label">On this page</p><a href="#problem"><span>01</span>Problem</a><a href="#solution"><span>02</span>Solution</a><a href="#architecture"><span>03</span>Architecture</a><a href="#technology"><span>04</span>Technology</a><a href="#challenges"><span>05</span>Challenges</a><a href="#results"><span>06</span>Results</a></nav>
+<div class="cs-body">
+
+<section id="problem"><header class="cs-h"><p class="label accent">01 · Problem</p><h2>What need does it solve?</h2></header><p>The market risk capital rules are long and heavily cross-referenced. It is easy to read a paragraph and still not know what it does to a number.</p><p>I wanted one place where the explanation, the formula, the Basel paragraph and a working calculation sit next to each other.</p></section>
+
+<section id="solution"><header class="cs-h"><p class="label accent">02 · Solution</p><h2>How it works</h2></header><p>The site has three connected parts:</p><ul><li><b>Learn:</b> 61 planned topics in six paths. Each written topic follows the same outline, from the concept and a real-world example to a worked example, an interactive exercise and a knowledge check</li><li><b>Calculators:</b> 11 so far, including VaR and Expected Shortfall, the sensitivities-based method, default risk charge, backtesting, the P&amp;L attribution test and IMA capital</li><li><b>Regulatory Library:</b> 15 chapters of the Basel market risk standard with search, 13 provision pages in plain language and a graph of how they connect</li></ul><div class="gallery" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><figure class="shot"><a href="../../img/cases/rl-calc.jpg" data-lightbox data-cap="Interest rate delta capital under three correlation scenarios."><img src="../../img/cases/rl-calc.jpg" loading="lazy" alt="RiskLab calculator for SBM delta capital with inputs and results"></a><figcaption>Interest rate delta capital under three correlation scenarios.</figcaption></figure><figure class="shot"><a href="../../img/cases/rl-library.jpg" data-lightbox data-cap="The Regulatory Library, by chapter."><img src="../../img/cases/rl-library.jpg" loading="lazy" alt="RiskLab regulatory library with cards for Basel MAR chapters"></a><figcaption>The Regulatory Library, by chapter.</figcaption></figure></div></section>
+
+<section id="architecture"><header class="cs-h"><p class="label accent">03 · Architecture</p><h2>How the system fits together</h2></header><div class="diagram"><svg viewBox="0 0 960 470" role="img" aria-label="Architecture: topics, Basel provisions and the Python engine are checked by tests and exported to a snapshot; the static site uses the snapshot and a TypeScript copy of the engine" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8E8E8A"/></marker></defs><style>.t{font:600 15px "Libre Franklin",Arial,sans-serif;fill:#121212;text-anchor:middle}.s{font:500 12.5px "Libre Franklin",Arial,sans-serif;fill:#6B6B6B;text-anchor:middle}</style><rect x="40" y="30" width="260" height="100" rx="10" fill="#FFFFFF" stroke="#D4D4CF" stroke-width="1.2"/><text x="170.0" y="67.0" class="t">Topics</text><text x="170.0" y="87.0" class="s">Written as YAML,</text><text x="170.0" y="105.0" class="s">checked for missing parts</text><rect x="350" y="30" width="260" height="100" rx="10" fill="#FFFFFF" stroke="#D4D4CF" stroke-width="1.2"/><text x="480.0" y="67.0" class="t">Basel provisions</text><text x="480.0" y="87.0" class="s">Paragraph pages and</text><text x="480.0" y="105.0" class="s">cross-references</text><rect x="660" y="30" width="260" height="100" rx="10" fill="#FFFFFF" stroke="#D4D4CF" stroke-width="1.2"/><text x="790.0" y="67.0" class="t">Python engine</text><text x="790.0" y="87.0" class="s">Calculations with a</text><text x="790.0" y="105.0" class="s">step-by-step trace</text><rect x="250" y="200" width="460" height="80" rx="10" fill="#EEF2FB" stroke="#2350B8" stroke-width="1.6"/><text x="480.0" y="236.0" class="t">Tests and export</text><text x="480.0" y="256.0" class="s">Runs on every update; stops if a check fails</text><rect x="120" y="360" width="320" height="80" rx="10" fill="#EEF2FB" stroke="#2350B8" stroke-width="1.6"/><text x="280.0" y="396.0" class="t">Static site</text><text x="280.0" y="416.0" class="s">Learn, calculators, library</text><rect x="520" y="360" width="320" height="80" rx="10" fill="#FFFFFF" stroke="#D4D4CF" stroke-width="1.2"/><text x="680.0" y="396.0" class="t">TypeScript engine</text><text x="680.0" y="416.0" class="s">Must match the Python results</text><line x1="170" y1="132" x2="360" y2="196" stroke="#8E8E8A" stroke-width="1.5" marker-end="url(#ah)"/><line x1="480" y1="132" x2="480" y2="196" stroke="#8E8E8A" stroke-width="1.5" marker-end="url(#ah)"/><line x1="790" y1="132" x2="600" y2="196" stroke="#8E8E8A" stroke-width="1.5" marker-end="url(#ah)"/><line x1="400" y1="282" x2="300" y2="356" stroke="#8E8E8A" stroke-width="1.5" marker-end="url(#ah)"/><line x1="560" y1="282" x2="670" y2="356" stroke="#8E8E8A" stroke-width="1.5" marker-end="url(#ah)"/><line x1="518" y1="400" x2="444" y2="400" stroke="#8E8E8A" stroke-width="1.5" marker-end="url(#ah)"/></svg></div><p>The calculations are written once in Python and tested there. For the public site the content is exported to a snapshot and the engine runs as a TypeScript copy in the browser, so no server is needed. Every update compares the two engines on the same cases before the site is published.</p></section>
+
+<section id="technology"><header class="cs-h"><p class="label accent">04 · Technology</p><h2>What it is built with</h2></header>
+<ul class="tags"><li>Python</li><li>NumPy</li><li>FastAPI</li><li>Next.js</li><li>TypeScript</li><li>GitHub Actions</li></ul>
+<table class="tech"><tbody><tr><th scope="row">Engine</th><td>Python with NumPy, SciPy and pandas; no AI in the calculations</td></tr><tr><th scope="row">Content</th><td>YAML files for topics and provisions</td></tr><tr><th scope="row">Site</th><td>Next.js and Tailwind, exported as static pages</td></tr><tr><th scope="row">Checks</th><td>91 automated tests, plus 38 cases comparing the two engines</td></tr><tr><th scope="row">Hosting</th><td>GitHub Pages</td></tr></tbody></table>
+</section>
+
+<section id="challenges"><header class="cs-h"><p class="label accent">05 · Challenges</p><h2>Hard parts and how they were solved</h2></header>
+<ol class="challenges"><li><h3>Keeping AI away from the numbers</h3><p>AI helped write the code and the text, but every figure on the site comes from the tested engine, not from a language model.</p></li><li><h3>Being clear about what a result is</h3><p>Each calculator carries a label, such as educational or partial regulatory, and lists the Basel paragraphs it follows. All data is synthetic.</p></li><li><h3>Two engines, one answer</h3><p>The browser version could drift from the Python one, so an update is published only if both give the same results.</p></li></ol>
+</section>
+
+<section id="results"><header class="cs-h"><p class="label accent">06 · Results</p><h2>What came out of it</h2></header>
+<ul class="results"><li>13 of 61 topics are written, with six on the FRTB rules added in December 2026.</li><li>11 calculators, each with its steps and Basel references.</li><li>A searchable library of the 15 market risk chapters.</li><li>Next on the plan: full labs for the standardised and internal models approaches.</li></ul>
+<div class="cs-actions">
+<a class="btn accent" href="https://sguven.github.io/risklab/" target="_blank" rel="noopener">Live site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+<a class="btn" href="https://github.com/sguven/risklab" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Source on GitHub</a>
+</div>
+</section>
+
+</div>
+</div>
+
+<a class="next-case" href="../black-scholes-lab/"><span><small class="label">Next case study</small><strong>Black-Scholes Laboratory</strong></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© 2026 Serhat Guven · <a href="../../">All projects</a></span><span><a href="../../#contact">Contact</a></span></div></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image preview"><div class="lb-box"><button class="lb-x" type="button" aria-label="Close">×</button><img alt=""><p class="lb-cap"></p></div></div>
+<script src="../../assets/site.js"></script>
+<script>
+(function(){var K='sg-portfolio-viewed-v3',s=SG.loadSeen(K);s['risklab']=1;SG.saveSeen(K,s);
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id);});}});},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('.cs-body section').forEach(function(s){io.observe(s);});}})();
+</script>
+<script data-goatcounter="https://sguven.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

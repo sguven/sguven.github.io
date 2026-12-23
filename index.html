@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Serhat Guven — Projects</title>
-<meta name="description" content="Projects Serhat Guven has made with AI: personal finance tools, automated news briefs and everyday apps. 16 projects, 15 live.">
+<meta name="description" content="Projects Serhat Guven has made with AI: personal finance tools, automated news briefs and everyday apps. 19 projects, 18 live.">
 <meta property="og:title" content="Serhat Guven — Projects">
 <meta property="og:description" content="Risk simulations, personal finance tools, health trackers, automated briefs and family projects, all made with AI.">
 <meta property="og:type" content="website">
@@ -55,6 +55,9 @@
 .duo-head h3{margin:12px 0 0;font-size:32px;line-height:1.12;letter-spacing:-.01em}
 .duo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .duo-grid.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo-grid.five{grid-template-columns:repeat(6,minmax(0,1fr))}
+.duo-grid.five .card{grid-column:span 2}
+.duo-grid.five .card:nth-child(-n+2){grid-column:span 3}
 .duo-grid.quad{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .duo-grid.quad .card{padding:10px;border-radius:14px}
 .duo-grid.quad .c-body{padding:12px 4px 2px}
@@ -123,7 +126,8 @@ figure.frame{margin:0}
 .dock-b:hover{background:#2A2A2A}
 
 @media (max-width:980px){
-  .duo-grid,.duo-grid.pair,.duo-grid.quad{grid-template-columns:minmax(0,1fr)}
+  .duo-grid,.duo-grid.pair,.duo-grid.quad,.duo-grid.five{grid-template-columns:minmax(0,1fr)}
+  .duo-grid.five .card,.duo-grid.five .card:nth-child(-n+2){grid-column:auto}
   .feature{grid-template-columns:minmax(0,1fr);gap:22px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about{grid-template-columns:minmax(0,1fr);gap:20px}
@@ -172,13 +176,13 @@ figure.frame{margin:0}
 <a class="btn primary" href="#work">View projects <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
 <a class="btn" href="#about">About me</a>
 </div>
-<p class="cats"><b>16 projects</b> in 6 groups: <span class="cats-list"><a href="#g-risk">Risk Simulations</a> <a href="#g-health">Health &amp; Fitness</a> <a href="#g-social">Social Media</a> <a href="#g-daily">Daily Briefings</a> <a href="#g-finance">Personal Finance</a> <a href="#g-personal">Personal Projects</a></span></p>
+<p class="cats"><b>19 projects</b> in 6 groups: <span class="cats-list"><a href="#g-risk">Risk Simulations</a> <a href="#g-health">Health &amp; Fitness</a> <a href="#g-social">Social Media</a> <a href="#g-daily">Daily Briefings</a> <a href="#g-finance">Personal Finance</a> <a href="#g-personal">Personal Projects</a></span></p>
 </section>
 
 <section class="sec" id="work" aria-labelledby="work-h">
 <div class="sec-head">
 <div><p class="label accent">Selected work</p><h2 id="work-h">Projects</h2><p class="sub">Grouped by theme, with a closer look at each.</p></div>
-<p class="progress" aria-live="polite"><span class="bar"><i id="bar1"></i></span><span><span class="n-seen">0</span> of 16 viewed</span></p>
+<p class="progress" aria-live="polite"><span class="bar"><i id="bar1"></i></span><span><span class="n-seen">0</span> of 19 viewed</span></p>
 </div>
 
 <div class="group" id="g-featured">
@@ -187,12 +191,20 @@ figure.frame{margin:0}
 <section class="duo" id="g-risk" aria-labelledby="duo-fin">
 <div class="duo-head">
 <p class="f-num">01</p>
-<p class="meta"><span>Finance &amp; Fintech</span><span class="plat">3 projects · market-risk-toolkit</span></p>
+<p class="meta"><span>Finance &amp; Fintech</span><span class="plat">4 projects · in the browser</span></p>
 <h3 id="duo-fin">Risk Simulations</h3>
-<p class="f-desc">Three online courses, each with a tested Python library behind it, that take a topic from the pricing model to the bank capital rules.</p>
+<p class="f-desc">A learning platform for market risk capital rules, and three online courses that take a topic from the pricing model to the bank capital charge. Each has tested Python code behind it.</p>
 </div>
-<div class="duo-grid">
-<article class="card proj" id="blackscholes" data-id="blackscholes" data-cat="finance">
+<div class="duo-grid pair">
+<article class="card proj" id="risklab" data-id="risklab" data-cat="finance">
+<a class="frame" href="img/risklab.jpg" data-lightbox data-cap="Dashboard of the live site."><img src="img/thumbs/risklab.jpg" width="1200" height="750" loading="lazy" alt="RiskLab dashboard: 13 of 61 topics written, 11 calculators, learning paths and Basel chapters"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
+<div class="c-body">
+<p class="meta"><span class="status live">Live</span><span class="plat">Web platform · Python and TypeScript</span></p>
+<h3>RiskLab</h3>
+<p class="c-desc">A learning platform for market risk and the FRTB capital rules: written topics, calculators that show every step, and a linked library of the Basel text. New topics are added over time.</p>
+<div class="c-links"><a class="icon-link" href="projects/risklab/">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="icon-link" href="https://sguven.github.io/risklab/" target="_blank" rel="noopener">Live site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+</div>
+</article><article class="card proj" id="blackscholes" data-id="blackscholes" data-cat="finance">
 <a class="frame" href="img/blackscholes.jpg" data-lightbox data-cap="Home page of the live course, with three of its result charts."><img src="img/thumbs/blackscholes.jpg" width="1600" height="1000" loading="lazy" alt="Home page of the live course, with three of its result charts."><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
 <div class="c-body">
 <p class="meta"><span class="status live">Live</span><span class="plat">Web course · Python</span></p>
@@ -276,16 +288,16 @@ figure.frame{margin:0}
 <p class="f-num">04</p>
 <p class="meta"><span>AI &amp; Automation</span><span class="plat">4 projects · scheduled routines</span></p>
 <h3 id="duo-brief">Automated Daily Briefings</h3>
-<p class="f-desc">Scheduled AI routines that research, write and deliver a fresh issue on their own, on the web or by email.</p>
+<p class="f-desc">Scheduled AI routines that research, write and deliver a fresh issue on their own, mostly by email.</p>
 </div>
 <div class="duo-grid quad">
 <article class="card proj" id="worldbrief" data-id="worldbrief" data-cat="ai">
 <a class="frame" href="img/worldbrief.jpg" data-lightbox data-cap="A real issue on the live site."><img src="img/thumbs/worldbrief.jpg" width="1600" height="1000" loading="lazy" alt="World Brief site: the evening issue for Thursday, November 5, 2026, with world headlines"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
 <div class="c-body">
-<p class="meta"><span class="status live">Live</span><span class="plat">Every evening · web + email</span></p>
+<p class="meta"><span class="status live">Live</span><span class="plat">Weekday evenings · email</span></p>
 <h3>World Brief</h3>
-<p class="c-desc">Researches the day&#x27;s news, emails a full brief every evening and publishes the world section to a public site with a searchable archive.</p>
-<div class="c-links"><a class="icon-link" href="projects/world-brief/">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="icon-link" href="https://sguven.github.io/bulten/" target="_blank" rel="noopener">Live site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+<p class="c-desc">Researches the day&#x27;s news and emails a full brief every weekday evening. A public site keeps an archive of English issues from November 2026.</p>
+<div class="c-links"><a class="icon-link" href="projects/world-brief/">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="icon-link" href="https://sguven.github.io/bulten/" target="_blank" rel="noopener">Archive site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
 </div>
 </article><article class="card proj" id="cinema" data-id="cinema" data-cat="ai">
 <a class="frame" href="img/cinema.jpg" data-lightbox data-cap="A real issue."><img src="img/thumbs/cinema.jpg" width="1200" height="750" loading="lazy" alt="Cinema Bulletin email for November 4 to 11, 2026: this week&#x27;s three picks and film cards"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
@@ -296,19 +308,19 @@ figure.frame{margin:0}
 <div class="c-links"><a class="icon-link" href="https://sguven.github.io/cinema-sample/" target="_blank" rel="noopener">Sample issue <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
 </div>
 </article><article class="card proj" id="dailyclaude" data-id="dailyclaude" data-cat="ai">
-<a class="frame" href="img/daily-claude.jpg" data-lightbox data-cap="A real entry on the live page."><img src="img/thumbs/daily-claude.jpg" width="1200" height="750" loading="lazy" alt="Daily Claude Idea page: today&#x27;s feature and today&#x27;s project, with steps and a ready-to-copy prompt"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
+<a class="frame" href="img/daily-claude.jpg" data-lightbox data-cap="A real entry on the sample site."><img src="img/thumbs/daily-claude.jpg" width="1200" height="750" loading="lazy" alt="Daily Claude Idea page: today&#x27;s feature and today&#x27;s project, with steps and a ready-to-copy prompt"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
 <div class="c-body">
-<p class="meta"><span class="status live">Live</span><span class="plat">Daily web page</span></p>
+<p class="meta"><span class="status live">Live</span><span class="plat">Email · four days a week</span></p>
 <h3>Daily Claude Idea</h3>
-<p class="c-desc">One lesser-known Claude feature and one project that puts it to work, researched and published every day with an archive.</p>
+<p class="c-desc">One lesser-known Claude feature and one project that puts it to work, researched and sent by email. The sample site shows the first entries in English.</p>
 <div class="c-links"><a class="icon-link" href="https://sguven.github.io/daily-claude/" target="_blank" rel="noopener">Sample site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
 </div>
 </article><article class="card proj" id="filmtheory" data-id="filmtheory" data-cat="personal">
-<a class="frame" href="img/filmtheory.jpg" data-lightbox data-cap="The latest lesson on the live site."><img src="img/thumbs/filmtheory.jpg" width="1200" height="750" loading="lazy" alt="Film Theory site: the latest lesson, a film day on Sherlock Jr. by Buster Keaton"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
+<a class="frame" href="img/filmtheory.jpg" data-lightbox data-cap="A lesson page on the site, from when it also had an English version."><img src="img/thumbs/filmtheory.jpg" width="1200" height="750" loading="lazy" alt="Film Theory site: a lesson page, a film day on Sherlock Jr. by Buster Keaton"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
 <div class="c-body">
-<p class="meta"><span class="status live">Live</span><span class="plat">52-week program</span></p>
+<p class="meta"><span class="status live">Live</span><span class="plat">52-week program · Turkish</span></p>
 <h3>A Year of Film Theory</h3>
-<p class="c-desc">A self-study program with a short AI-written lesson every day, readings, a film each week and weekly tests.</p>
+<p class="c-desc">A self-study program with short AI-written daily lessons, readings, a film each week and a weekly quiz. Nine weeks done; it continues in January after a winter break.</p>
 <div class="c-links"><a class="icon-link" href="https://sguven.github.io/film-teorisi/" target="_blank" rel="noopener">Live site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
 </div>
 </article>
@@ -342,12 +354,36 @@ figure.frame{margin:0}
 </section><section class="duo" id="g-personal" aria-labelledby="duo-own">
 <div class="duo-head">
 <p class="f-num">06</p>
-<p class="meta"><span>Personal Projects</span><span class="plat">3 projects · in the browser</span></p>
+<p class="meta"><span>Personal Projects</span><span class="plat">5 projects · in the browser</span></p>
 <h3 id="duo-own">Personal Projects</h3>
-<p class="f-desc">Projects made for my own learning and for family: a Mandarin course with handwriting practice, learning games for a young child and an interactive 3D model of a small town.</p>
+<p class="f-desc">Projects made for family, for a village community and for my own learning: a village website, learning games for a young child, a 3D model of a small town, a Mandarin course and a pocket game console.</p>
 </div>
-<div class="duo-grid">
-<article class="card proj" id="hanzi" data-id="hanzi" data-cat="personal">
+<div class="duo-grid five">
+<article class="card proj" id="cesnigir" data-id="cesnigir" data-cat="personal">
+<a class="frame" href="img/cesnigir.jpg" data-lightbox data-cap="The live site on desktop and phone. The site is in Turkish."><img src="img/thumbs/cesnigir.jpg" width="1200" height="750" loading="lazy" alt="Çeşnigir-Der website on desktop and phone: a stone bridge at sunset, menu, and latest announcements"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
+<div class="c-body">
+<p class="meta"><span class="status live">Live</span><span class="plat">Community website · Turkish</span></p>
+<h3>Çeşnigir-Der Village Website</h3>
+<p class="c-desc">The website of a village association: announcements, events, photos, local history and online table games, with an admin mode its managers use from their phones.</p>
+<div class="c-links"><a class="icon-link" href="projects/cesnigir-der/">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="icon-link" href="https://cesnigirder.org/" target="_blank" rel="noopener">Live site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+</div>
+</article><article class="card proj" id="ipek" data-id="ipek" data-cat="personal">
+<a class="frame" href="img/ipek.jpg" data-lightbox data-cap="Home screen of the live site."><img src="img/thumbs/ipek.jpg" width="1200" height="750" loading="lazy" alt="İpek&#x27;s Games home screen with cards for a cat care game, hide and seek and a puppet theatre"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
+<div class="c-body">
+<p class="meta"><span class="status live">Live</span><span class="plat">Web · TR / EN</span></p>
+<h3>İpek&#x27;s Games</h3>
+<p class="c-desc">Seventeen small games for a young child, from counting and letters to a puppet theatre, an animal hospital and a cat to look after. With voice narration; several need no reading at all.</p>
+<div class="c-links"><a class="icon-link" href="https://sguven.github.io/ipek-oyunlari/" target="_blank" rel="noopener">Live site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+</div>
+</article><article class="card proj" id="koprukoy" data-id="koprukoy" data-cat="personal">
+<a class="frame" href="img/koprukoy.jpg" data-lightbox data-cap="The Çeşnigir Bridge and the village in the live model."><img src="img/thumbs/koprukoy.jpg" width="1200" height="750" loading="lazy" alt="3D model of Köprüköy: the stone Çeşnigir Bridge over the reservoir, with the village on the hillside behind"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
+<div class="c-body">
+<p class="meta"><span class="status live">Live</span><span class="plat">3D · in the browser</span></p>
+<h3>Köprüköy in 3D</h3>
+<p class="c-desc">A small town in Kırıkkale, Turkey, rebuilt from elevation data and satellite imagery around the 13th-century Çeşnigir Bridge. Walk, fly or drive through it.</p>
+<div class="c-links"><a class="icon-link" href="projects/koprukoy-3d/">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="icon-link" href="https://cesnigirder.org/3d/" target="_blank" rel="noopener">Live site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+</div>
+</article><article class="card proj" id="hanzi" data-id="hanzi" data-cat="personal">
 <a class="frame" href="img/hanzi.jpg" data-lightbox data-cap="Home screen of the live course: Chapter 1 lessons, progress and the calligraphy studio."><img src="img/thumbs/hanzi.jpg" width="1200" height="750" loading="lazy" alt="Hanzi Workshop home screen: Chapter 1 lessons, progress and a large brush-style 你好"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
 <div class="c-body">
 <p class="meta"><span class="status live">Live</span><span class="plat">Web · made for a tablet and pen</span></p>
@@ -355,21 +391,13 @@ figure.frame{margin:0}
 <p class="c-desc">A Mandarin course for learning to write characters by hand: tones, pinyin, stroke order and handwriting checked stroke by stroke, with a chapter exam that unlocks the next chapter.</p>
 <div class="c-links"><a class="icon-link" href="projects/hanzi-workshop/">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="icon-link" href="https://sguven.github.io/hanzi-workshop/" target="_blank" rel="noopener">Live site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
 </div>
-</article><article class="card proj" id="ipek" data-id="ipek" data-cat="personal">
-<a class="frame" href="img/ipek.jpg" data-lightbox data-cap="Home screen of the live site."><img src="img/thumbs/ipek.jpg" width="1200" height="750" loading="lazy" alt="İpek&#x27;s Games home screen with three game cards: Little Explorer, a unicorn rainbow game and brain games"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
+</article><article class="card proj" id="pocketconsole" data-id="pocketconsole" data-cat="personal">
+<a class="frame" href="img/pocketconsole.jpg" data-lightbox data-cap="Three of the six games running on the live page."><img src="img/thumbs/pocketconsole.jpg" width="1200" height="750" loading="lazy" alt="Three retro handheld consoles on screen, running a falling-blocks game, a space shooter and a platform game"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
 <div class="c-body">
-<p class="meta"><span class="status live">Live</span><span class="plat">Web · TR / EN</span></p>
-<h3>İpek&#x27;s Games</h3>
-<p class="c-desc">Bilingual learning games for a young child: numbers, colors, shapes, patterns and memory, with voice narration and rewards.</p>
-<div class="c-links"><a class="icon-link" href="https://sguven.github.io/ipek-oyunlari/" target="_blank" rel="noopener">Live site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
-</div>
-</article><article class="card proj" id="koprukoy" data-id="koprukoy" data-cat="personal">
-<a class="frame" href="img/koprukoy.jpg" data-lightbox data-cap="The Çeşnigir Bridge and the village in the live model."><img src="img/thumbs/koprukoy.jpg" width="1200" height="750" loading="lazy" alt="3D model of Köprüköy: the stone Çeşnigir Bridge over the reservoir, with the village on the hillside behind"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
-<div class="c-body">
-<p class="meta"><span class="status proto">Prototype</span><span class="plat">3D · in the browser</span></p>
-<h3>Köprüköy in 3D</h3>
-<p class="c-desc">A small town in Kırıkkale, Turkey, rebuilt from elevation data and satellite imagery around the 13th-century Çeşnigir Bridge.</p>
-<div class="c-links"><a class="icon-link" href="projects/koprukoy-3d/">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="icon-link" href="https://sguven.github.io/koprukoy-3d/" target="_blank" rel="noopener">Live site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+<p class="meta"><span class="status live">Live</span><span class="plat">Phone browser · Turkish</span></p>
+<h3>Pocket Console</h3>
+<p class="c-desc">A retro handheld drawn in the browser, with a pixel screen, working buttons and six small games. It fills the phone screen, so it feels like holding the real thing.</p>
+<div class="c-links"><a class="icon-link" href="https://sguven.github.io/cep-konsol/" target="_blank" rel="noopener">Live site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
 </div>
 </article>
 </div>
@@ -382,7 +410,7 @@ figure.frame{margin:0}
 <section class="sec about" id="about" aria-labelledby="about-h">
 <div><p class="label accent">About me</p><h2 id="about-h">Hi, I'm Serhat.</h2></div>
 <div class="about-text">
-<p>In my spare time I make small projects with AI as my coding partner. Most of them started from something I needed: keeping track of my money, getting the day's news in one place, or making learning games for a child in the family.</p>
+<p>In my spare time I make small projects with AI as my coding partner. Most of them started from something I needed: keeping track of my money, getting the day's news in one place, making learning games for a child in the family, or building a website for a village association.</p>
 <p>I enjoy the whole process, from working out the data to the small details of the interface, and I keep learning as I go.</p>
 <ul class="principles">
 <li><b>Start from a real need</b><span>Each one began as a problem I had; I still use most of them.</span></li>
@@ -407,7 +435,7 @@ figure.frame{margin:0}
 
 <div class="dock" id="dock" role="status" aria-live="polite">
 <span class="bar"><i id="bar2"></i></span>
-<span class="dock-t"><span class="n-seen">0</span> of 16 viewed <em id="dock-m"></em></span>
+<span class="dock-t"><span class="n-seen">0</span> of 19 viewed <em id="dock-m"></em></span>
 <button class="dock-b" id="dock-b" type="button">Next project →</button>
 </div>
 
