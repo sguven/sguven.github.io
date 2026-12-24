@@ -248,6 +248,11 @@ canvas{width:100%;aspect-ratio:4/3;background:var(--pan);border-radius:10px;touc
 footer{background:var(--kob);color:#fff;font-size:15px;padding-block:24px}footer a{color:#fff}footer p{margin-block:0}
 @media(max-width:900px){.kapak .ic,.elif,.arac,.unite{grid-template-columns:minmax(0,1fr)}.yan{position:static}.kapak .lale{display:none}header{flex-wrap:wrap;gap:4px 10px}.ad{flex:1}nav{order:3;flex-basis:100%}}
 @media(max-width:600px){table{font-size:15px}th,td{padding-right:8px}.sik{grid-template-columns:minmax(0,1fr)}.kl button{font-size:20px;min-height:44px}.kl{gap:4px}.kl div{gap:3px}.uc{grid-template-columns:minmax(0,1fr)}}
+/* elle yazma */
+.ytahta{color:var(--link);aspect-ratio:2/1;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ytahta.harf{aspect-ratio:16/9}.ytahta.cumle{aspect-ratio:5/2}.ytahta.defter{aspect-ratio:4/5}
+.yz .sat{user-select:none;-webkit-user-select:none}
+.yust{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:19px}.yust .o{font-size:clamp(28px,5vw,46px);line-height:1.8;display:block}
 
 header{padding-top:max(6px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 footer{padding-bottom:max(24px,env(safe-area-inset-bottom))}

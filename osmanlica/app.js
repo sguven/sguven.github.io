@@ -13,13 +13,14 @@ DERSLER.forEach((d,i)=>{d.no=i+1;d.kel=d.m.split('\n').filter(l=>l.startsWith('+
 const MT=Object.fromEntries(METINLER.map(m=>{m.sat=m.s.trim().split('\n').map(l=>l.split(' | ').map(x=>x.trim()));return[m.id,m]}));
 
 /* ---- Kayıt: tarayıcı + (varsa) kişiye özel bulut kopyası ---- */
-const BOS={ders:{},srs:{},gun:{},matbu:false};
+const BOS={ders:{},srs:{},gun:{},el:{},matbu:false};
 let S={...BOS},belge=null,yazT;
 try{S={...BOS,...JSON.parse(localStorage.getItem('osm1')||'{}')}}catch{}
 const bugun=()=>{const d=new Date;return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
-const kaydet=()=>{try{localStorage.setItem('osm1',JSON.stringify(S))}catch{}clearTimeout(yazT);if(belge)yazT=setTimeout(()=>belge.set({veri:JSON.stringify({ders:S.ders,srs:S.srs,gun:S.gun})}).catch(()=>{}),1500)};
+const kaydet=()=>{try{localStorage.setItem('osm1',JSON.stringify(S))}catch{}clearTimeout(yazT);if(belge)yazT=setTimeout(()=>belge.set({veri:JSON.stringify({ders:S.ders,srs:S.srs,gun:S.gun,el:S.el})}).catch(()=>{}),1500)};
 const birles=v=>{for(const k in v.ders||{})S.ders[k]=Math.max(S.ders[k]||0,v.ders[k]);
   for(const k in v.srs||{})if(!S.srs[k]||v.srs[k][2]>S.srs[k][2])S.srs[k]=v.srs[k];
+  for(const k in v.el||{})S.el[k]=Math.max(S.el[k]||0,+v.el[k]||0);
   for(const k in v.gun||{})S.gun[k]=Math.max(S.gun[k]||0,v.gun[k])};
 (async()=>{try{if(!window.claude?.use)return;const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
   const id=await user.id();if(!id)return;const b=db.collection('data/users/'+id).doc('ilerleme');const s=await b.get();
@@ -74,7 +75,7 @@ function cozKur(){const k=$('.coz');if(!k)return;
 const LALE=`<svg class="lale" viewBox="0 0 520 330" aria-hidden="true"><g fill="none" stroke="#7fd6d6" stroke-width="7" stroke-linecap="round"><path d="M110 330C120 240 90 190 110 130M250 330C240 230 280 180 262 90M400 330C390 260 420 220 405 170"/></g><g fill="#7fd6d6"><path d="M112 330C40 290 20 220 34 150C70 200 104 250 112 330ZM252 330C300 280 350 260 372 200C310 210 262 250 252 330ZM402 330C450 300 480 260 486 210C440 230 408 270 402 330ZM248 330C200 300 176 250 172 200C214 226 244 270 248 330Z"/></g><g fill="#ff7a63"><path d="M110 134C62 118 66 60 84 20C94 44 100 50 110 10C122 50 128 44 138 20C156 60 158 118 110 134Z"/><path d="M405 174C365 160 368 112 383 78C392 98 397 102 405 70C414 102 419 98 428 78C443 112 446 160 405 174Z"/></g><g fill="#fff"><circle cx="262" cy="70" r="24"/><circle cx="262" cy="24" r="21"/><circle cx="306" cy="54" r="21"/><circle cx="290" cy="106" r="21"/><circle cx="234" cy="106" r="21"/><circle cx="218" cy="54" r="21"/></g><circle cx="262" cy="70" r="13" fill="#ff7a63"/></svg>`;
 
 /* ---- Sayfalar ---- */
-const NAV=[['dersler','Dersler'],['elifba','Elifba'],['alistirma','Alıştırma'],['metinler','Metinler'],['sozluk','Sözlük'],['araclar','Araçlar']];
+const NAV=[['dersler','Dersler'],['elifba','Elifba'],['alistirma','Alıştırma'],['yazi','Yazı'],['metinler','Metinler'],['sozluk','Sözlük'],['araclar','Araçlar']];
 const biten=()=>DERSLER.filter(d=>(S.ders[d.no]||0)>=70).length;
 const sonraki=()=>DERSLER.find(d=>(S.ders[d.no]||0)<70);
 const uniteler=()=>UNITELER.map((u,i)=>`<section class="unite"><h2>${u}</h2><ol>${DERSLER.filter(d=>d.u===i).map(d=>`<li><a href="#ders-${d.no}"><b>${d.no}</b><span>${d.t}</span>${S.ders[d.no]!=null?`<em>%${S.ders[d.no]}</em>`:''}</a></li>`).join('')}</ol></section>`).join('');
@@ -86,10 +87,10 @@ ana(){const n=sonraki(),v=vadeli().length,b=biten(),sr=seri();
   <p class="dim" style="margin:16px 0 0">${b} / ${DERSLER.length} ders bitti${v?` · bugün ${v} kelime tekrar bekliyor`:''}${sr?` · ${sr} gündür aralıksız`:''}</p></div>${cozHTML}</div></div>
   <div class="band"><div>${uniteler()}</div></div>`;cozKur()},
 dersler(){main.innerHTML=`<div class="band"><div><h1>Dersler</h1><p class="dim" style="margin:12px 0 20px">Sırayla git. Ders sonu sorularında %70 alınca ders bitmiş sayılır; istediğin derse atlayabilirsin.</p>${uniteler()}<div class="sat"><a class="btn ana" href="#sinav">Genel sınav: 25 soru</a></div></div></div>`},
-ders(no){const d=DERSLER[no-1];if(!d)return P.dersler();
+ders(no){const d=DERSLER[no-1];if(!d)return P.dersler();const hav=d.kel.filter(k=>k.l);
   main.innerHTML=`<div class="band"><div class="ders"><p class="dim">${UNITELER[d.u]} · ders ${d.no}</p><h1 style="margin-bottom:22px">${d.t}</h1>${govde(d.m)}<div class="soru" id="soru"></div>
-  <div class="sat" style="margin-top:34px;justify-content:space-between">${d.no>1?`<a class="btn" href="#ders-${d.no-1}">Önceki ders</a>`:'<span></span>'}${d.no<DERSLER.length?`<a class="btn" href="#ders-${d.no+1}">Sonraki: ${DERSLER[d.no].t}</a>`:'<a class="btn" href="#sinav">Genel sınav</a>'}</div></div></div>`;
-  const hav=d.kel.filter(k=>k.l);
+  ${hav.length?`<div class="sat" style="margin-top:30px"><a class="btn" href="#yazi" id="elle">Bu dersin kelimelerini elle yaz</a></div>`:''}<div class="sat" style="margin-top:34px;justify-content:space-between">${d.no>1?`<a class="btn" href="#ders-${d.no-1}">Önceki ders</a>`:'<span></span>'}${d.no<DERSLER.length?`<a class="btn" href="#ders-${d.no+1}">Sonraki: ${DERSLER[d.no].t}</a>`:'<a class="btn" href="#sinav">Genel sınav</a>'}</div></div></div>`;
+  if($('#elle'))$('#elle').onclick=()=>{ayar.ytur='kelime';ayar.yset='d'+d.no;ayar.yi=0};
   const ek=kar(hav).slice(0,Math.min(7,hav.length)).map((k,i)=>soruYap(k,i%3===2&&k.a&&k.a!==k.l?'anlam':'oku',hav.length>7?hav:TUM));
   sinav($('#soru'),'Ders sonu soruları',[...d.q.map(hazir),...ek],p=>{S.ders[d.no]=Math.max(S.ders[d.no]||0,p);S.gun[bugun()]=(S.gun[bugun()]||0)+1;hav.forEach(k=>{if(!S.srs[k.id])S.srs[k.id]=[0,bugun(),Date.now()]});kaydet();return p>=70?(hav.length?`Ders bitti. ${hav.length} kelimesi tekrar kartlarına eklendi.`:'Ders bitti.'):'%70 için bir kez daha dene; yanlışların açıklamasına bak.'})},
 sinav(){main.innerHTML=`<div class="band"><div class="ders"><h1>Genel sınav</h1><div class="soru" id="soru"></div></div></div>`;
@@ -104,6 +105,7 @@ alistirma(){const v=vadeli();
   <select id="ayazi" aria-label="Yazı türü"><option value="">Nesih</option><option value="rika">Rik'a</option><option value="talik">Ta'lik</option></select></div><div id="kart" style="margin-top:20px"></div></div></div>`;
   if(!v.length)$('#akonu').value='hepsi';
   ['amod','akonu','ayazi'].forEach(i=>{const e=$('#'+i);if(ayar[i]!=null&&!(i==='akonu'&&ayar[i]==='tekrar'&&!v.length))e.value=ayar[i];e.onchange=()=>{ayar[i]=e.value;alistir()}});alistir()},
+yazi(){yaziKur()},
 metinler(){main.innerHTML=`<div class="band"><div><h1>Metinler</h1><p class="dim" style="margin:12px 0 24px">Kelimeye dokun, okunuşunu gör. Kolaydan zora üç düzey.</p>${[1,2,3].map(d=>`<h2 style="margin-top:28px">${['','Başlangıç','Orta: yeni Osmanlıca nesir','İleri: ağır dil, şiir, belge'][d]}</h2><div class="mlist">${METINLER.filter(m=>m.sv===d).map(m=>`<a href="#metin-${METINLER.indexOf(m)+1}"><b>${esc(m.ad)}</b>${O(m.sat[0][0])}<span class="dim kck">${m.sat.length} satır</span></a>`).join('')}</div>`).join('')}</div></div>`},
 metin(i){const m=METINLER[i-1];if(!m)return P.metinler();
   main.innerHTML=`<div class="band"><div><h1>${esc(m.ad)}</h1><p class="dim kck" style="margin:10px 0 18px;max-width:75ch">${satir(m.kaynak)}</p>
@@ -137,7 +139,7 @@ function harfGoster(i){const h=HARFLER[i],[o,l]=h[6].split('='),b=h[3]==='1';
   $('#harf').innerHTML=`<h2>${h[1]}</h2><p><b>Ses:</b> ${h[2]} · <b>Ebced:</b> ${h[4]} · ${b?'iki yana bağlanır':'sola bağlanmaz'}</p>
   <div class="bicim">${[['yalın',h[0]],['başta',b?h[0]+ZWJ:h[0]],['ortada',b?ZWJ+h[0]+ZWJ:ZWJ+h[0]],['sonda',ZWJ+h[0]]].map(([a,x])=>`<div><span class="o" lang="ota">${x}</span>${a}</div>`).join('')}</div>
   <p style="margin-top:14px">${satir(h[5])} Örnek: ${O(o)} ${esc(l)}.</p>
-  <canvas id="tahta" aria-label="Harfin üstünden çizme alanı"></canvas><div class="sat" style="margin-top:10px"><button id="tsil">Temizle</button><button id="tyazi" aria-pressed="false">Rik'a biçimi</button><span id="tpuan" class="sonuc" aria-live="polite">Gri harfin üstünden çiz.</span></div>`;
+  <canvas id="tahta" aria-label="Harfin üstünden çizme alanı"></canvas><div class="sat" style="margin-top:10px"><button id="tsil">Temizle</button><button id="tyazi" aria-pressed="false">Rik'a biçimi</button><span id="tpuan" class="sonuc" aria-live="polite">Gri harfin üstünden çiz.</span></div><p style="margin-top:10px"><a href="#yazi" id="hy">Bu harfi dört biçimiyle elle çalış</a></p>`;$('#hy').onclick=()=>{ayar.ytur='harf';ayar.yi=i*4};
   const c=$('#tahta'),x=c.getContext('2d'),w=c.width=480,H=c.height=360;let riq=false,iz=[],cz=false;
   const harf=(k,renk)=>{k.save();k.fillStyle=renk;k.textAlign='center';k.textBaseline='alphabetic';k.font=`210px ${riq&&h[0]!=='ڭ'?"'Aref Ruqaa'":"'Amiri'"}`;const m=k.measureText(h[0]);const yk=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;k.fillText(h[0],w/2,H/2+yk/2-m.actualBoundingBoxDescent);k.restore()};
   const cizgi=(k,renk)=>{k.strokeStyle=renk;k.lineWidth=20;k.lineCap=k.lineJoin='round';for(const s of iz){k.beginPath();s.forEach((p,j)=>j?k.lineTo(...p):k.moveTo(...p));if(s.length===1)k.lineTo(s[0][0]+.1,s[0][1]);k.stroke()}};
@@ -182,6 +184,103 @@ function alistir(){const mod=$('#amod').value,g=$('#akonu').value,kap=$('#kart')
     let y=0;$('#ip').onclick=()=>{y=1;$('#yt').value=k.o[0]};$('#yt').onkeydown=e=>{if(e.key==='Enter')$('#kn').click()};
     $('#kn').onclick=()=>{const v=$('#yt').value;if(!v.trim())return;$('#kn').disabled=$('#ip').disabled=true;const hep=TUM.filter(x=>latin(x.l)===latin(k.l)).map(x=>sade(x.o));bit(hep.includes(sade(v))&&!y,y?'(ipucuyla)':'')}}}
 
+/* ---- Elle yazma: harf, kelime, cümle, defter ---- */
+const TARIF=[['ا','Yukarıdan aşağı tek çizgi. Sağdan bağlanınca aşağıdan yukarı çıkar.'],['بپتث','Sağdan başla, sığ tekneyi sola çek, ucu hafif kaldır. Noktalar en son.'],['جچحخ','Üstteki kısa başı soldan sağa çiz, sonra karnı sola ve aşağı doğru büyük bir yayla dön.'],['دذ','Yukarıdan sola kırılan kısa bir köşe. Satırın üstünde kalır.'],['رزژ','Kısa bir yay: satırdan başlar, sola aşağı kayar.'],['سش','Sağdan sola iki küçük diş, ardından derin çanak. Rik\'ada dişler tek düz çizgi olur.'],['صض','Önce yatık halka, sonra küçük diş, sonra çanak.'],['طظ','Önce yatık halka, dik çizgi sonra yukarıdan iner.'],['عغ','Küçük c gibi bir ağız, altına büyük kuyruk. Ortada ağız kapanıp üçgene döner.'],['ف','Küçük halka, sonra satır boyunca sola uzun tekne.'],['ق','Küçük halka, sonra satırın altına inen derin çanak.'],['كگڭ','Dik gövde ve satırda sola giden taban. Üst çizgi ya da içteki küçük işaret en son.'],['ل','Yukarıdan in, satırın altında sola çanak yap.'],['م','Küçük halkayı doldurur gibi dön, kuyruğu aşağı indir.'],['ن','Satırın altına inen derin çanak, nokta ortasının üstünde.'],['و','Küçük halka, ardından re gibi sola inen kuyruk.'],['ه','Yalın hâli kapalı bir damla. Başta iki gözlü, ortada altlı üstlü kıvrım.'],['ی','Baş sağa kıvrılır, sonra geniş tekne sola döner. Sonda nokta konmaz.']];
+const NOKTA=/[بپتثجچخذزژشضظغفقنڭةۀ]|ی(?=.)/;
+const BIC=['yalın','başta','ortada','sonda'];
+const HF=HARFLER.flatMap(h=>BIC.map((b,j)=>{const k=h[3]==='1';return{o:j===0||(j===1&&!k)?h[0]:j===1?h[0]+'ـ':j===2&&k?'ـ'+h[0]+'ـ':'ـ'+h[0],l:h[1],a:b,id:'h:'+h[0]+j,h:h[0],harf:1}}));
+const CUM=METINLER.flatMap(m=>m.sat.map((x,i)=>({o:x[0],l:x[1],a:m.ad,id:'c:'+m.id+i}))).filter(x=>x.o.split(/\s+/).length<=6);
+let defter=null;
+const YT=['ytur','yad','yyazi','yuc','ykal','yset'];try{const o=JSON.parse(localStorage.getItem('osm-yazi')||'{}');for(const k of YT)if(o[k]!=null)ayar[k]=o[k]}catch{}
+const yaziSakla=()=>{try{localStorage.setItem('osm-yazi',JSON.stringify(Object.fromEntries(YT.map(k=>[k,ayar[k]]))));if(defter)localStorage.setItem('osm-defter',JSON.stringify(defter))}catch{}};
+addEventListener('pagehide',yaziSakla);document.addEventListener('visibilitychange',()=>{if(document.hidden)yaziSakla()});
+const defterOku=()=>{if(defter)return;try{defter=JSON.parse(localStorage.getItem('osm-defter'))}catch{}if(!Array.isArray(defter)||!defter.length)defter=[[]]};
+
+/* Çizim yüzeyi. Noktalar tuvalin genişliğine göre 0–2000 arası tam sayı; [x,y,basınç(1–20)] düz dizi. */
+function yuzey(c,{ciz,bitti}){const x=c.getContext('2d');let iz=[],su=null,kalem=false,silgi=false,W=1,H=1;
+  const olc=()=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;W=c.width=Math.round(r.width*d);H=c.height=Math.round(r.height*d);boya()};
+  const parca=(k,s,i,renk,ol)=>{const z=W/2000*ol,b=(ayar.yuc==='kamis'?22:13)*z*(ayar.ykal||1);k.strokeStyle=k.fillStyle=renk;k.lineCap=k.lineJoin='round';const p=j=>[s[j]*W/2000,s[j+1]*W/2000,s[j+2]/10],B=p(i),A=i?p(i-3):B;
+    if(ayar.yuc==='kamis'){const nx=b*.42,ny=b*.36;k.lineWidth=Math.max(1,b*.16);k.beginPath();k.moveTo(A[0]-nx,A[1]-ny);k.lineTo(A[0]+nx,A[1]+ny);k.lineTo(B[0]+nx,B[1]+ny);k.lineTo(B[0]-nx,B[1]-ny);k.closePath();k.fill();k.stroke()}
+    else{k.lineWidth=b*(.35+.65*(A[2]+B[2])/2);k.beginPath();k.moveTo(A[0],A[1]);k.lineTo(B[0]+(i?0:.1),B[1]);k.stroke()}};
+  const renk=()=>getComputedStyle(c).color;
+  const boya=()=>{x.clearRect(0,0,W,H);ciz(x,W,H);const r=renk();for(const s of iz)for(let i=0;i<s.length;i+=3)parca(x,s,i,r,1)};
+  const nok=e=>{const r=c.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*2000),Math.round((e.clientY-r.top)/r.width*2000),e.pointerType==='pen'?Math.max(2,Math.min(20,Math.round((e.pressure||.5)*20))):10]};
+  const sil=p=>{const n=iz.length;iz=iz.filter(s=>{for(let i=0;i<s.length;i+=3){const j=Math.max(0,i-3),dx=s[i]-s[j],dy=s[i+1]-s[j+1],u=Math.max(0,Math.min(1,((p[0]-s[j])*dx+(p[1]-s[j+1])*dy)/(dx*dx+dy*dy||1)));if((s[j]+u*dx-p[0])**2+(s[j+1]+u*dy-p[1])**2<900)return false}return true});if(iz.length!==n)boya()};
+  let pid=null;
+  c.onpointerdown=e=>{if(e.pointerType==='pen'&&!kalem){kalem=true;if(pid!==null){su&&iz.pop();pid=su=null;boya()}}
+    if(kalem&&e.pointerType==='touch'||pid!==null||e.button>0&&e.button!==5)return;e.preventDefault();pid=e.pointerId;try{c.setPointerCapture(pid)}catch{}
+    const p=nok(e);if(silgi||e.button===5){su=null;sil(p);return}su=[...p];iz.push(su);parca(x,su,0,renk(),1)};
+  c.onpointermove=e=>{if(e.pointerId!==pid)return;const r=renk(),l=e.getCoalescedEvents?.()||[];for(const q of l.length?l:[e]){const p=nok(q);if(!su){sil(p);continue}const n=su.length;if((p[0]-su[n-3])**2+(p[1]-su[n-2])**2<9)continue;su.push(...p);parca(x,su,n,r,1)}};
+  c.onpointerup=c.onpointercancel=e=>{if(e.pointerId!==pid)return;if(e.type==='pointercancel'&&su){iz.pop();boya()}pid=su=null;bitti?.(iz)};
+  c.oncontextmenu=e=>e.preventDefault();
+  const ro=new ResizeObserver(()=>{if(!c.isConnected)return ro.disconnect();olc()});ro.observe(c);
+  return{boya,al:()=>iz,koy:v=>{iz=v;boya()},geri(){iz.pop();boya();bitti?.(iz)},temizle(){iz=[];boya();bitti?.(iz)},silgi:v=>silgi=v,olcu:()=>[W,H]}}
+
+const yfont=()=>ayar.yyazi==='rika'?'Aref Ruqaa':ayar.yyazi==='talik'?'Noto Nastaliq Urdu':'Amiri';
+/* Aref Ruqaa ve Noto Nastaliq'te ڭ yok; el yazısında da işaretsiz yazılır */
+const ymet=o=>{const t=gor(o);return ayar.yyazi&&ayar.yyazi!=='nesih'?t.replace(/ڭ/g,'ك'):t};
+function yerles(k,t,W,H){k.font=`200px '${yfont()}'`;k.direction='rtl';k.textAlign='center';k.textBaseline='alphabetic';const m=k.measureText(t),w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,a=m.actualBoundingBoxAscent,d=m.actualBoundingBoxDescent;
+  const f=Math.min(W*.86/w,H*.7/(a+d),H*.0036);return{f:200*f,x:W/2+(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)*f/2,y:H/2+(a-d)*f/2}}
+function ornekCiz(k,t,W,H,renk,al=1){const p=yerles(k,t,W,H);k.save();k.globalAlpha=al;k.fillStyle=renk;k.font=`${p.f}px '${yfont()}'`;k.fillText(t,p.x,p.y);k.restore();return p}
+/* Benzerlik 0–100: örneğin ne kadarı kaplandı ve çizginin ne kadarı örneğe yakın. Ezberde konum ve boy farkı düzeltilir. */
+function benzer(iz,t,oran,sabit){const W=400,H=Math.round(W*oran),mk=f=>{const c=document.createElement('canvas');c.width=W;c.height=H;const k=c.getContext('2d',{willReadFrequently:true});f(k);return k.getImageData(0,0,W,H).data};
+  let p;const T=mk(k=>{p=ornekCiz(k,t,W,H,'#000')}),kut=D=>{let a=W,b=H,c=0,d=0;for(let i=3,n=0;i<D.length;i+=4,n++)if(D[i]>90){const x=n%W,y=n/W|0;a=Math.min(a,x);c=Math.max(c,x);b=Math.min(b,y);d=Math.max(d,y)}return[a,b,c,d]};
+  const TB=kut(T);let n=iz.map(s=>{const r=[];for(let i=0;i<s.length;i+=3)r.push([s[i]*W/2000,s[i+1]*W/2000]);return r}),q=n.flat();
+  if(!sabit&&q.length){const X=q.map(a=>a[0]),Y=q.map(a=>a[1]),mn=A=>A.reduce((a,b)=>Math.min(a,b)),mx=A=>A.reduce((a,b)=>Math.max(a,b)),a=mn(X),b=mn(Y),c=mx(X),d=mx(Y),s=Math.min(4,Math.max(TB[2]-TB[0],TB[3]-TB[1])/Math.max(c-a,d-b,4));n=n.map(z=>z.map(([x,y])=>[(x-(a+c)/2)*s+(TB[0]+TB[2])/2,(y-(b+d)/2)*s+(TB[1]+TB[3])/2]))}
+  const R=Math.max(5,p.f*(sabit?.06:.085)),yol=(k,w)=>{k.lineWidth=w;k.lineCap=k.lineJoin='round';for(const z of n){k.beginPath();z.forEach((a,i)=>i?k.lineTo(...a):k.moveTo(...a));if(z.length===1)k.lineTo(z[0][0]+.1,z[0][1]);k.stroke()}};
+  const kal=mk(k=>yol(k,2*R)),ince=mk(k=>yol(k,2)),gen=mk(k=>{ornekCiz(k,t,W,H,'#000');k.font=`${p.f}px '${yfont()}'`;k.lineWidth=2*R;k.lineJoin='round';k.strokeText(t,p.x,p.y)});
+  let t0=0,t1=0,i0=0,i1=0;for(let i=3;i<T.length;i+=4){if(T[i]>90){t0++;t1+=kal[i]>90}if(ince[i]>90){i0++;i1+=gen[i]>90}}const K=t1/(t0||1),D=i1/(i0||1);return Math.round(100*2*K*D/(K+D||1))}
+
+function yaziKur(){ayar.ytur??='harf';ayar.yad??='ust';ayar.yyazi??='nesih';ayar.yuc??='kalem';ayar.ykal??=1;ayar.yi??=0;
+  const T=[['harf','Harf'],['kelime','Kelime'],['cumle','Cümle'],['defter','Serbest defter']];
+  main.innerHTML=`<div class="band yz"><div><h1 style="margin-bottom:16px">Yazı</h1><div class="sat" id="ytur">${T.map(([k,t])=>`<button data-t="${k}" aria-pressed="${ayar.ytur===k}">${t}</button>`).join('')}</div><div id="yg"></div></div></div>`;
+  $$('#ytur button').forEach(b=>b.onclick=()=>{ayar.ytur=b.dataset.t;ayar.yi=0;yaziKur()});
+  ayar.ytur==='defter'?defterKur():calisKur()}
+const uclar=()=>`<select id="yuc" aria-label="Uç"><option value="kalem">Kalem</option><option value="kamis">Kamış uç</option></select><select id="ykal" aria-label="Kalınlık"><option value=".6">İnce</option><option value="1">Orta</option><option value="1.7">Kalın</option></select>`;
+const ucKur=Y=>{for(const i of['yuc','ykal']){const e=$('#'+i);e.value=String(ayar[i]).replace(/^0/,'');e.onchange=()=>{ayar[i]=i==='ykal'?+e.value:e.value;Y.boya()}}};
+const YAZILAR=`<select id="yyazi" aria-label="Yazı türü"><option value="nesih">Nesih</option><option value="rika">Rik'a</option><option value="talik">Ta'lik</option></select>`;
+
+function calisKur(){const tur=ayar.ytur,v=vadeli();
+  const set=()=>{if(tur==='harf')return HF;if(tur==='cumle')return CUM;const g=ayar.yset??='k0';return g==='tekrar'?v:g[0]==='d'?DERSLER[g.slice(1)-1].kel.filter(k=>k.l):SOZ.filter(s=>s.konu===KONULAR[+g.slice(1)])};
+  if(tur==='kelime'&&ayar.yset==='tekrar'&&!v.length)ayar.yset='k0';
+  const L=set();if(ayar.yi>=L.length||ayar.yi<0)ayar.yi=0;const e=L[ayar.yi];
+  const AS=[['ust','Üstünden yaz'],['bak','Bakarak yaz'],['ezber','Ezberden yaz']];
+  $('#yg').innerHTML=`<div class="sat" style="margin:12px 0">${tur==='kelime'?`<select id="yset" aria-label="Kelime grubu">${v.length?`<option value="tekrar">Bugünün tekrarı (${v.length})</option>`:''}${KONULAR.map((k,i)=>`<option value="k${i}">${k}</option>`).join('')}${DERSLER.filter(d=>d.kel.some(k=>k.l)).map(d=>`<option value="d${d.no}">Ders ${d.no}: ${d.t}</option>`).join('')}</select>`:tur==='harf'?`<select id="yhar" aria-label="Harf">${HARFLER.map((h,i)=>`<option value="${i}">${h[1]}${BIC.every((_,j)=>S.el['h:'+h[0]+j])?' ✓':''}</option>`).join('')}</select>`:''}<select id="yad" aria-label="Aşama">${AS.map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select>${YAZILAR}${uclar()}</div>
+  <div class="yust"><div id="yor" class="${ayar.yyazi}">${ayar.yad==='bak'?O(ymet(e.o)):''}</div><div><b>${esc(e.l)}</b>${e.a&&e.a!==e.l?` <span class="dim">${esc(e.a)}</span>`:''}<br><span class="dim kck">${ayar.yi+1} / ${L.length}</span></div></div>
+  <canvas id="yt2" class="ytahta ${tur}" aria-label="Elle yazma alanı"></canvas>
+  <div class="sat" style="margin-top:12px"><button id="yger">Geri al</button><button id="ytem">Temizle</button><button class="ana" id="ykon">Kontrol et</button><span style="flex:1"></span><button id="yon">Önceki</button><button id="yso">Sonraki</button></div>
+  <div class="sonuc" id="ysn" aria-live="polite" style="margin-top:12px;font-weight:400">${tur==='harf'?`<p>${esc(TARIF.find(t=>t[0].includes(e.h))?.[1]||'')}</p>`:tur==='kelime'?'<p>Önce kelimenin gövdesini hiç kaldırmadan yaz, noktaları en son koy.</p>':'<p>Sağdan başla, harfleri çizgiye oturt.</p>'}</div>`;
+  const git=n=>{ayar.yi=(ayar.yi+n+L.length)%L.length;calisKur()};
+  let goster=ayar.yad==='ust';const t=ymet(e.o),c=$('#yt2');
+  const Y=yuzey(c,{ciz:(k,W,H)=>{const cs=getComputedStyle(document.body),p=yerles(k,t,W,H);k.save();k.globalAlpha=.35;k.strokeStyle=cs.color;k.lineWidth=1;k.setLineDash([6,6]);k.beginPath();k.moveTo(W*.03,p.y);k.lineTo(W*.97,p.y);k.stroke();k.restore();if(goster)ornekCiz(k,t,W,H,goster==='son'?getComputedStyle($('#ykon')).backgroundColor:cs.color,goster==='son'?.45:.2)}});
+  document.fonts?.load(`200px '${yfont()}'`,t).then(()=>{if(c.isConnected)Y.boya()}).catch(()=>{});
+  ucKur(Y);const sec=(i,f)=>{const s=$('#'+i);if(s){s.value=f==='yhar'?String(ayar.yi>>2):ayar[i];s.onchange=()=>{if(f==='yhar')ayar.yi=s.value*4;else{ayar[i]=s.value;if(i==='yset')ayar.yi=0}calisKur()}}};
+  sec('yset');sec('yhar','yhar');sec('yad');sec('yyazi');
+  $('#yger').onclick=()=>Y.geri();$('#ytem').onclick=()=>{goster=ayar.yad==='ust';Y.temizle()};$('#yon').onclick=()=>git(-1);$('#yso').onclick=()=>git(1);
+  $('#ykon').onclick=()=>{const iz=Y.al(),sn=$('#ysn');if(!iz.length){sn.innerHTML='<p>Önce tahtaya yaz.</p>';return}
+    const[W,H]=Y.olcu(),p=benzer(iz,t,H/W,ayar.yad==='ust'),kisa=iz.some(s=>{const X=s.filter((_,i)=>i%3===0),Z=s.filter((_,i)=>i%3===1);return Math.max(...X)-Math.min(...X)<90&&Math.max(...Z)-Math.min(...Z)<90});goster='son';Y.boya();
+    const nk=NOKTA.test(t.replace(/[ـ\u200c]/g,''))&&!kisa&&iz.length>0;
+    sn.innerHTML=`<p><b>Örneğe benzerlik %${p}.</b> ${p>=75?'Çok yakın.':p>=50?'Tanınıyor; kırmızı örnekle farkına bak.':'Kırmızı örnekle karşılaştır, sonra bir daha dene.'}${nk?' Noktaları unutmuş olabilirsin.':''} <span class="dim">Ölçü yazı tipine göredir; okunaklı ama farklı bir el düşük puan alabilir. Kararı sen ver:</span></p><div class="sat"><button class="ana" id="yev">Oldu, sıradaki</button><button id="yha">Bir daha yaz</button></div>`;
+    $('#yev').onclick=()=>{if(e.harf){S.el[e.id]=(S.el[e.id]||0)+1;S.gun[bugun()]=(S.gun[bugun()]||0)+1;kaydet()}else if(tur==='kelime'&&ayar.yad==='ezber')tekrar(e.id,true);else{S.gun[bugun()]=(S.gun[bugun()]||0)+1;kaydet()}
+      const kalan=tur==='kelime'&&ayar.yset==='tekrar'&&ayar.yad==='ezber';kalan?calisKur():git(1)};
+    $('#yha').onclick=()=>{if(tur==='kelime'&&ayar.yad==='ezber')tekrar(e.id,false);goster=ayar.yad==='ust';Y.temizle();sn.innerHTML=''}};
+}
+
+function defterKur(){defterOku();let s=Math.min(ayar.ysay||0,defter.length-1);ayar.ymet??='';ayar.ysat??=0;
+  $('#yg').innerHTML=`<div class="sat" style="margin:12px 0"><select id="ymet" aria-label="Kopyalanacak metin"><option value="">Örnek metin yok</option>${METINLER.map(m=>`<option value="${m.id}">${esc(m.ad)}</option>`).join('')}</select>${YAZILAR}${uclar()}</div><div id="yorn"></div>
+  <canvas id="yt2" class="ytahta defter" aria-label="Serbest yazma sayfası"></canvas>
+  <div class="sat" style="margin-top:12px"><button id="yger">Geri al</button><button id="ysil" aria-pressed="false">Silgi</button><button id="ytem">Sayfayı temizle</button><span style="flex:1"></span><button id="yon">Önceki sayfa</button><span id="yno"></span><button id="yso"></button></div><p class="dim kck" id="ydu" aria-live="polite" style="margin-top:10px">Sayfalar bu cihazda saklanır.</p>`;
+  let zam;const sakla=iz=>{defter[s]=iz;clearTimeout(zam);zam=setTimeout(yazD,400)},yazD=()=>{try{localStorage.setItem('osm-defter',JSON.stringify(defter));return true}catch{if($('#ydu'))$('#ydu').textContent='Yer doldu, son yazdıkların saklanamadı. Eski sayfalardan birini temizle.'}};
+  const Y=yuzey($('#yt2'),{ciz:(k,W,H)=>{k.save();k.globalAlpha=.3;k.strokeStyle=getComputedStyle(document.body).color;k.lineWidth=1;const a=W*.095;for(let y=a;y<H-4;y+=a){k.beginPath();k.moveTo(W*.02,y);k.lineTo(W*.98,y);k.stroke()}k.restore()},bitti:sakla});
+  const sayfa=n=>{ayar.ysay=s=n;Y.koy(defter[s]);$('#yno').textContent=`${s+1} / ${defter.length}`;$('#yon').disabled=!s;$('#yso').textContent=s+1<defter.length?'Sonraki sayfa':'Yeni sayfa';$('#yso').disabled=s+1===defter.length&&!defter[s].length};
+  const eski=Y.al;$('#yt2').addEventListener('pointerup',()=>setTimeout(()=>{$('#yso')&&($('#yso').disabled=s+1===defter.length&&!eski().length)}));
+  $('#yon').onclick=()=>sayfa(s-1);$('#yso').onclick=()=>{if(s+1===defter.length)defter.push([]);sayfa(s+1);yazD()};
+  $('#yger').onclick=()=>Y.geri();$('#ysil').onclick=e=>{const v=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',v);Y.silgi(v)};
+  let em=0;$('#ytem').onclick=e=>{if(!em&&Y.al().length){em=setTimeout(()=>{em=0;if(e.target.isConnected)e.target.textContent='Sayfayı temizle'},3000);e.target.textContent='Emin misin? Temizle';return}clearTimeout(em);em=0;e.target.textContent='Sayfayı temizle';Y.temizle()};
+  const orn=()=>{const m=MT[ayar.ymet],k=$('#yorn');if(!m){k.innerHTML='';return}ayar.ysat=Math.min(ayar.ysat,m.sat.length-1);const x=m.sat[ayar.ysat];k.innerHTML=`<div class="yust"><div class="${ayar.yyazi}">${O(ymet(x[0]))}</div><div>${esc(x[1])}</div><div class="sat"><button id="yo1" ${ayar.ysat?'':'disabled'}>Önceki satır</button><button id="yo2" ${ayar.ysat+1<m.sat.length?'':'disabled'}>Sonraki satır</button></div></div>`;$('#yo1').onclick=()=>{ayar.ysat--;orn()};$('#yo2').onclick=()=>{ayar.ysat++;orn()}};
+  $('#ymet').value=ayar.ymet;$('#ymet').onchange=e=>{ayar.ymet=e.target.value;ayar.ysat=0;orn()};$('#yyazi').value=ayar.yyazi;$('#yyazi').onchange=e=>{ayar.yyazi=e.target.value;orn()};
+  ucKur(Y);orn();sayfa(s)}
+
 /* ---- Klavye ---- */
 const TUS=['ض ص ث ق ف غ ع ه خ ح','ش س ی ب ل ا ت ن م ك','ظ ط ژ ز ر ذ د پ و ج','چ گ ڭ آ أ ئ ؤ ء ة ۀ'];
 function klavye(kap,hd){const ek=s=>{const a=hd.selectionStart??hd.value.length,b=hd.selectionEnd??a;hd.setRangeText(s,a,b,'end');hd.dispatchEvent(new Event('input'))};
@@ -219,7 +318,7 @@ function aracKur(){
   const kt=$('#kt');kt.value=ayar.kt||'';kt.oninput=()=>ayar.kt=kt.value;klavye($('#kk'),kt);$('#sil').onclick=()=>{kt.value=ayar.kt='';kt.focus()};
   $('#kop').onclick=async()=>{try{await navigator.clipboard.writeText(kt.value);$('#kd').textContent='Kopyalandı.'}catch{kt.select();$('#kd').textContent='Kopyalanamadı; metin seçildi, elle kopyala.'}};
   if($('#ial')){const ik=$('#ik'),d=$('#id');
-    $('#ial').onclick=async()=>{ik.value=btoa(JSON.stringify({ders:S.ders,srs:S.srs,gun:S.gun}).replace(/[\u0080-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0')));ik.select();try{await navigator.clipboard.writeText(ik.value);d.textContent='Kopyalandı.'}catch{d.textContent='Kodu elle kopyala.'}};
+    $('#ial').onclick=async()=>{ik.value=btoa(JSON.stringify({ders:S.ders,srs:S.srs,gun:S.gun,el:S.el}).replace(/[\u0080-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0')));ik.select();try{await navigator.clipboard.writeText(ik.value);d.textContent='Kopyalandı.'}catch{d.textContent='Kodu elle kopyala.'}};
     $('#iyuk').onclick=()=>{try{const v=JSON.parse(atob(ik.value.trim())),t=(o,f)=>Object.values(o||{}).every(f),n=Number.isFinite;if(!v||!v.ders||!v.srs||!t(v.ders,n)||!t(v.gun,n)||!t(v.srs,x=>Array.isArray(x)&&x.length===3&&x.every(n)))throw 0;birles(v);kaydet();d.textContent=`Yüklendi: ${biten()} ders bitmiş.`}catch{d.textContent='Bu kod okunamadı. Tamamını kopyaladığından emin ol.'}}}
   hocaKur()}
 async function hocaKur(){let sor=null;try{sor=window.claude?.use?await claude.use('sample'):null}catch{}const b=$('#hb');if(!sor||!b)return;$('#hoca').hidden=false;
@@ -237,5 +336,5 @@ const mb=$('#matbu'),mbC=()=>mb.setAttribute('aria-pressed',S.matbu);
 mb.onclick=()=>{S.matbu=!S.matbu;mbC();kaydet();const y=scrollY;ciz();scrollTo(0,y)};mbC();
 addEventListener('hashchange',()=>{ciz();scrollTo(0,0);main.focus({preventScroll:true})});
 ciz();
-window.claude?.hot?.snapshot?.(()=>({ayar}));window.claude?.hot?.ready?.(d=>{if(d?.ayar){Object.assign(ayar,d.ayar);if(/alistirma|araclar/.test(yer))ciz()}});
+window.claude?.hot?.snapshot?.(()=>({ayar}));window.claude?.hot?.ready?.(d=>{if(d?.ayar){Object.assign(ayar,d.ayar);if(/alistirma|araclar|yazi/.test(yer))ciz()}});
 }
