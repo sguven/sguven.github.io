@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buzdolabı Sanatı Müzesi</title>
+<meta name="claude:search" content="Buzdolabı Sanatı Müzesi, çocuk resimlerine Türkçe bir müze kurar. Resmin fotoğrafı düzeltilir, aydınlatılır ve mıknatısla buzdolabına asılır; dokununca kırmızı duvarlı galeride çerçevesi, ciddi müze etiketi ve sesli rehberiyle sergilenir. Kartpostal, davetiye, afiş ve baskı yapılır; bekçisi bir kedidir. Museum of Fridge Art'ın Türkçesi; çocuk resim galerisi, çocuk çizimi arşivi.">
+<meta name="robots" content="noindex"><meta name="description" content="Çocukların resimleri için küçük bir aile müzesi."><meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="Buzdolabı Sanatı Müzesi"><meta property="og:description" content="Çocuğunun resmini as, çerçevesini seç, müzede gez."><meta property="og:url" content="https://sguven.github.io/muze/"><meta property="og:image" content="https://sguven.github.io/muze/kapak.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="apple-mobile-web-app-title" content="Müze"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=National+Park:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="museum.css">
+<link rel="preload" as="image" href="img/nb/home_P.webp" media="(max-aspect-ratio: 105/100)">
+<link rel="preload" as="image" href="img/nb/home_L.webp" media="(min-aspect-ratio: 105/100)">
+<script>
+/* Your own copy: you can type the museum's name on the page, or set it here. For example "Güven Ailesi".
+   A name set here also greets people who are not signed in. */
+window.MUSEUM_SETTINGS = { name: "" };
+/* This copy lives on an ordinary website, outside Claude: every visitor's drawings stay in their own browser,
+   and nothing here offers a copy on Claude. */
+window.MUSEUM_SITE = true;
+</script>
+<script defer src="fittings.js"></script>
+<script defer src="museum.js"></script>
+<script defer src="gallery.js"></script>
+<script defer src="flatten.js"></script>
+<script defer src="desk.js"></script>
+<script defer src="keepsakes.js"></script>
+<script defer src="moving.js"></script>
+</head>
+<body>
+<noscript><p style="padding:40px;font:18px/1.5 Georgia,serif">Müzenin kapılarını açabilmesi için JavaScript gerekiyor.</p></noscript>
+
+<!-- ==================== the fridge ==================== -->
+<div id="kitchen">
+  <main id="fridge" tabindex="-1" aria-label="Buzdolabı kapısı">
+    <div id="sheet">
+      <header id="head">
+        <h1><span class="tape" id="whose" hidden></span> <img id="logo" src="img/nb/logo.webp" width="1200" height="584" alt="Buzdolabı Sanatı Müzesi" fetchpriority="high" draggable="false"></h1>
+        <p class="tape" id="promise">Çocuğunun resimleri bir müzeyi hak ediyor.</p>
+        <button id="ownbtn" type="button" hidden>Kendi müzeni kur</button>
+        <div id="kids" role="group" aria-label="Kimin resimleri" hidden></div>
+        <div id="years" role="group" aria-label="Hangi yıl" hidden></div>
+      </header>
+      <div id="door"></div>
+      <footer id="foot">
+        <p class="tape" id="rules">Giriş ücretsiz. Kendin yapmadıysan lütfen eserlere dokunma.</p>
+        <p class="tiny">Örnek resimler yapay zekâyla yapıldı. Hiçbir gerçek çocuğun emeği sömürülmedi.</p>
+        <button class="btn small light" id="exitbtn" type="button" hidden>Çıkış hediyelik dükkânından</button>
+      </footer>
+    </div>
+  </main>
+  <button id="cat" type="button" aria-label="Bekçi: buzdolabının üstünde uyuyan bir kedi"><img src="img/nb/cat_top_sleep.webp" width="900" height="506" alt="" draggable="false"></button>
+</div>
+
+<nav id="bar" aria-label="Müze">
+  <button class="btn red" id="hangbtn" type="button">Resim as</button>
+  <button class="btn light play" id="tourbtn" type="button" aria-label="Sesli rehberle turu başlat" hidden><span>Turu başlat</span></button>
+  <button class="round magnet" id="shopbtn" type="button" style="--tint:hue-rotate(222deg) saturate(.8) brightness(1.6)" aria-label="Hediyelik dükkânı" title="Hediyelik dükkânı"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 8.5h13l1 11.500h-15z"/><path d="M9 8.500V7a3 3 0 0 1 6 0v1.500"/></svg></button>
+  <button class="round magnet" id="officebtn" type="button" style="--tint:hue-rotate(150deg) saturate(.8) brightness(1.6)" aria-label="Ofis ve depo" title="Ofis ve depo" hidden><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 7.500h8M18 7.500h2M4 16.500h2M12 16.500h8"/><circle cx="15" cy="7.500" r="2.600"/><circle cx="9" cy="16.500" r="2.600"/></svg></button>
+</nav>
+<div id="toast" role="status" hidden></div>
+<p id="say" class="unseen" role="status"></p>
+
+<!-- ==================== the museum ==================== -->
+<dialog id="room" aria-label="Müze salonu">
+  <div id="veil"></div>
+  <div id="hall">
+    <div id="topbar">
+      <button id="back" type="button"><span aria-hidden="true">←</span> Geri</button>
+      <button class="round" id="lens" type="button" aria-label="Yakından bak" title="Yakından bak"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 20.500 20.500M10.500 7.800v5.400M7.800 10.500h5.400"/></svg></button>
+      <button class="round" id="prev" type="button" aria-label="Önceki resim">←</button>
+      <span id="count"></span>
+      <button class="round" id="next" type="button" aria-label="Sonraki resim">→</button>
+    </div>
+    <div id="wall" tabindex="-1" autofocus><div id="span"><div id="scene"><div id="photo"></div><div id="light"></div><div id="dusk"></div></div></div></div>
+    <div id="shelf"><div id="acts"></div></div>
+  </div>
+  <div id="fly" aria-hidden="true"></div>
+  <p class="say unseen" role="status"></p>
+</dialog>
+
+<dialog id="closer" aria-labelledby="looktitle">
+  <img id="lookimg" alt="" draggable="false">
+  <p id="lookcap"><b id="looktitle"></b><span id="lookby"></span></p>
+  <div id="lookbar"><button class="round" id="zoomout" type="button" aria-label="Uzaklaştır">−</button><button class="round" id="zoomin" type="button" aria-label="Yakınlaştır">+</button></div>
+  <button class="round" id="lookx" data-close type="button" aria-label="Yakın bakışı kapat">✕</button>
+</dialog>
+
+<!-- ==================== hanging a drawing ==================== -->
+<dialog class="sheet" id="desk" aria-labelledby="dtitle"><div class="card">
+  <header><h2 id="dtitle" tabindex="-1">Resim as</h2><button class="x" data-close type="button" aria-label="Kapat">✕</button></header>
+  <div class="body" id="dbody">
+
+    <section id="dphoto">
+      <div class="plate" id="carry" hidden><img alt=""><div><b id="carrysaid">Masada bir resim bırakmışsın.</b><p class="fine" id="carrylost"></p><div class="row"><button class="btn small dark" id="carryon" type="button">Devam et</button><button class="btn small quiet" id="startover" type="button">Baştan başla</button></div></div></div>
+      <label id="drop"><input class="unseen" id="file" type="file" accept="image/*" multiple aria-describedby="phototips"><span id="dropframe"></span></label>
+      <p class="status bad" id="photosaid" role="alert"></p>
+      <button class="btn small quiet" id="borrow" type="button">Elinde resim yok mu? Bir tane ödünç al.</button>
+      <ul class="tips" id="phototips"><li>En iyisi: resmi buzdolabından indir, kâğıttan daha koyu bir şeyin üzerine koy ve telefonu tam üstünde tut.</li><li>Biraz yamuk ya da loş olması sorun değil. Müze onu düzeltir ve ışığını dengeler; hem de bu cihazda.</li><li>Birkaç fotoğraf seçip tek tek ilerleyebilirsin.</li></ul>
+    </section>
+
+    <section id="dedges" hidden>
+      <p class="lead" id="edgelead"></p>
+      <div id="edgebox"><canvas id="edgecv"></canvas><svg id="edgelines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="rgb(12 8 6/.58)" fill-rule="evenodd"/><polygon fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+        <button class="dot" type="button" data-i="0" aria-label="Sol üst köşe. Ok tuşlarıyla taşı."></button><button class="dot" type="button" data-i="1" aria-label="Sağ üst köşe. Ok tuşlarıyla taşı."></button><button class="dot" type="button" data-i="2" aria-label="Sağ alt köşe. Ok tuşlarıyla taşı."></button><button class="dot" type="button" data-i="3" aria-label="Sol alt köşe. Ok tuşlarıyla taşı."></button>
+        <canvas id="loupe" width="240" height="240" hidden></canvas></div>
+    </section>
+
+    <section id="dframe" hidden>
+      <div id="easel"><button class="round" id="near" type="button" aria-label="Düzeltilmiş resme yakından bak" title="Yakından bak"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 20.500 20.500M10.500 7.800v5.400M7.800 10.500h5.400"/></svg></button></div>
+      <div class="row middle" id="tools" role="group" aria-label="Fotoğrafı düzelt"><button class="tool" id="tedges" type="button">Kenarlar</button><button class="tool" id="tturn" type="button">Döndür</button><button class="tool" id="tlight" type="button" aria-pressed="true">Işığı düzelt</button></div>
+      <h3 id="rackname">Çerçeve seç</h3>
+      <div id="rack" role="group" aria-labelledby="rackname"></div>
+    </section>
+
+    <section id="dlabel" hidden>
+      <div id="mini"><span id="minipic"></span><div><button class="btn small quiet" id="reframe" type="button">Çerçeveyi değiştir</button><button class="btn small dark" id="askclaude" type="button" hidden>Claude yazsın</button></div></div>
+      <p class="fine" id="askline" hidden>Kendi Claude hesabını kullanır. Resim, başlık ve malzemeler gönderilir. Sanatçı ve Yaş kutularına yazdıkların gönderilmez.</p>
+      <p class="status" id="asksaid" role="status"></p>
+      <div class="form">
+        <div class="field all"><label for="fartist">Sanatçı</label><div class="chips" id="fkids" hidden></div><input id="fartist" maxlength="60" placeholder="Adı" autocomplete="off" autocapitalize="words" enterkeyhint="next" aria-describedby="artisterr"><p class="err" id="artisterr" role="alert"></p></div>
+        <div class="field"><label for="ftitle">Başlık</label><input id="ftitle" maxlength="160" placeholder="Sanatçıya sor ya da tahmin et" autocomplete="off" enterkeyhint="next"></div>
+        <div class="field slim"><label for="fage">Yaş</label><input id="fage" inputmode="numeric" maxlength="2" placeholder="5" autocomplete="off" enterkeyhint="next" aria-describedby="ageerr"></div>
+        <p class="err all" id="ageerr" role="alert"></p>
+        <div class="field all"><label for="fsaid">Sanatçı bu resim için ne dedi?</label><input id="fsaid" maxlength="200" placeholder="Bu bir köpek ama hızlı" autocomplete="off" enterkeyhint="next"></div>
+        <div class="field all"><label for="fdesc">Resimde ne var? <small>Göremeyen ziyaretçilere sesli okunur.</small></label><input id="fdesc" maxlength="300" placeholder="Bir ağacın yanında mor bir dinozor" autocomplete="off" enterkeyhint="done"></div>
+        <div class="field all" role="group" aria-labelledby="medianame"><span class="cap" id="medianame">Malzeme</span><div class="chips" id="fmedia"></div><input id="fother" maxlength="90" placeholder="Çıkartma ve ip" aria-label="Başka bir malzeme" autocomplete="off" hidden></div>
+      </div>
+      <h3>Duvarda şöyle yazacak</h3>
+      <div id="proof"></div>
+      <div class="row"><button class="btn small dark" id="another" type="button">Başka bir not</button></div>
+      <details id="rest"><summary>Kendi notunu yaz ya da kalanları değiştir</summary>
+        <div class="form">
+          <div class="field all"><label for="fnote">Müzenin notu</label><textarea id="fnote" maxlength="600" rows="4"></textarea></div>
+          <div class="field"><label for="fvalue">Biçilen değer</label><input id="fvalue" maxlength="90" autocomplete="off"></div>
+          <div class="field slim"><label for="fyear">Yapıldığı yıl</label><input id="fyear" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+          <div class="field all"><button class="btn small quiet" id="revalue" type="button">Başka bir değer biç</button></div>
+        </div>
+      </details>
+    </section>
+
+  </div>
+  <footer id="dfoot" hidden><p class="fine" id="dwhere" role="status"></p><button class="btn small quiet" id="dback" type="button">Geri</button><button class="btn red" id="dgo" type="button">As</button></footer>
+</div><p class="say unseen" role="status"></p></dialog>
+
+<!-- ==================== gift shop ==================== -->
+<dialog class="sheet broad" id="shop" aria-labelledby="stitle"><div class="card">
+  <header><h2 id="stitle" tabindex="-1">Hediyelik dükkânı</h2><button class="x" data-close type="button" aria-label="Kapat">✕</button></header>
+  <div class="body">
+    <div id="pickrow" role="group" aria-label="Hangi resim?"></div>
+    <div id="counter"></div>
+    <section class="plate yellow" id="shopcopy" hidden><h3>Kendi müzeni kur</h3><p>Kendi kopyan, astığın her resmi saklar; büyükanne ve büyükbabalar da gezebilir.</p><button class="btn small dark" id="shopcopybtn" type="button">Nasıl yapılır?</button></section>
+  </div>
+</div><p class="say unseen" role="status"></p></dialog>
+
+<dialog class="sheet broad" id="print" aria-labelledby="ptitle"><div class="card">
+  <header><h2 id="ptitle" tabindex="-1">Kartpostal</h2><button class="x" data-close type="button" aria-label="Kapat">✕</button></header>
+  <div class="body">
+    <div class="chips" id="pshapes" role="group" aria-label="Boyut"></div>
+    <div id="pstage"><img id="ppic" alt="" hidden><p class="status" id="pwait" role="status"></p></div>
+    <p class="err" id="plost" role="status"></p>
+    <p class="fine" id="phelp"></p>
+    <div id="pchecks"></div>
+    <div class="field" id="pwords" hidden><label for="pcaption">Yanında gönderilecek yazı</label><textarea id="pcaption" rows="4"></textarea><p class="fine" id="pinvite"></p><button class="btn small quiet" id="pcopywords" type="button">Yazıyı kopyala</button></div>
+  </div>
+  <footer><p class="fine" id="psaid" role="status"></p><button class="btn small quiet" id="pcopy" type="button">Resmi kopyala</button><button class="btn red" id="psave" type="button">Kaydet</button></footer>
+</div><p class="say unseen" role="status"></p></dialog>
+
+<!-- ==================== the director's office ==================== -->
+<dialog class="sheet" id="office" aria-labelledby="otitle"><div class="card">
+  <header><h2 id="otitle" tabindex="-1">Müdürün odası</h2><button class="x" data-close type="button" aria-label="Kapat">✕</button></header>
+  <div class="body"><p class="status" id="osaid" role="status"></p><div id="officein"></div></div>
+</div><p class="say unseen" role="status"></p></dialog>
+
+<!-- ==================== a museum of your own ==================== -->
+<dialog class="sheet" id="copy" aria-labelledby="ctitle"><div class="card">
+  <header><h2 id="ctitle" tabindex="-1">Kendi müzeni kur</h2><button class="x" data-close type="button" aria-label="Kapat">✕</button></header>
+  <div class="body">
+    <div id="copypic" aria-hidden="true"></div>
+    <p class="lead" id="cmove">Bu sayfa herkese açık müze. Buraya astıkların bu tarayıcıda kalır, başka kimse görmez. Kendi kopyan her şeyi saklar; astıkların da onunla gelebilir.</p>
+    <ol class="steps">
+      <li id="cbox" hidden><span id="cboxsaid"></span><div class="row" id="cboxes"></div><p class="status" id="cboxstatus" role="status"></p></li>
+      <li>Bu sayfanın üstündeki <b>Duplicate</b> düğmesine bas. <b>Customize</b> yazıyor ya da <b>•••</b> menüsünde duruyor olabilir. İstenirse Claude’a giriş yap.</li>
+      <li>Kopyanı aç ve müzenin kime ait olduğunu yaz.</li>
+      <li id="cthird">İlk resmi as.</li>
+    </ol>
+    <ul class="gains">
+      <li><b>Her resim kayıtlı</b>Müzeni telefonunda, bilgisayarında ya da Claude’a giriş yaptığın herhangi bir yerde aç.</li>
+      <li><b>Büyükler gezebilir</b>Müzenin bağlantısını paylaş. Claude’a giriş yapıp bakabilirler. Resmi yalnızca sen asabilirsin.</li>
+      <li><b>Claude senin için çalışır</b>Yeni çerçeveler, kilden hayvanlar için bir bölüm ya da başka renk bir duvar iste.</li>
+    </ul>
+  </div>
+  <footer><button class="btn dark" data-close type="button">Anladım</button></footer>
+</div></dialog>
+
+<!-- ==================== the moving box ==================== -->
+<dialog class="sheet" id="unpack" aria-labelledby="utitle"><div class="card">
+  <header><h2 id="utitle" tabindex="-1">Taşıma kutusunu aç</h2><button class="x" data-close type="button" aria-label="Kapat">✕</button></header>
+  <div class="body">
+    <p class="lead">Herkese açık müze sayfasında “Kendi müzeni kur” (İngilizcesinde “Start your own museum”) düğmesine bas ve taşıma kutusunu kopyala. Sonra buraya yapıştır.</p>
+    <div class="field" id="ufield"><label for="ubox">Kutu</label><textarea id="ubox" rows="3" placeholder="Buraya yapıştır" autocomplete="off" spellcheck="false"></textarea></div>
+    <p class="status" id="usaid" role="status"></p>
+  </div>
+</div><p class="say unseen" role="status"></p></dialog>
+</body>
+</html>
