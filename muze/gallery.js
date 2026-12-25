@@ -642,8 +642,10 @@
     device(text, end) {
       try {
         const u = new SpeechSynthesisUtterance(text), voices = speechSynthesis.getVoices();
-        u.voice = voices.find(v => /^tr/i.test(v.lang) && v.localService) || voices.find(v => /^tr/i.test(v.lang)) || null;
-        u.lang = u.voice ? u.voice.lang : "tr-TR"; u.rate = .92; u.pitch = .92;
+        /* the most natural Turkish voice on this device: Premium or Enhanced Yelda, Edge's neural voices, then Google's */
+        const rank = v => (/premium|neural|natural|do[gğ]al/i.test(v.name) ? 5 : /enhanced|geli[sş]mi[sş]/i.test(v.name) ? 4 : /google/i.test(v.name) ? 3 : /yelda|emel|filiz/i.test(v.name) ? 2 : 1);
+        u.voice = voices.filter(v => /^tr/i.test(v.lang)).sort((a, b) => rank(b) - rank(a))[0] || null;
+        u.lang = u.voice ? u.voice.lang : "tr-TR"; u.rate = 1; u.pitch = 1;
         u.onend = u.onerror = end;
         speechSynthesis.cancel(); speechSynthesis.speak(u);
       } catch (e) { end(); M.toast("Sesli rehber burada kullanılamıyor."); }

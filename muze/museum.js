@@ -101,7 +101,7 @@
   /* ==================== the works ==================== */
 
   const YEAR = new Date().getFullYear();
-  const SAMPLES = F.samples.map(s => Object.assign({ origin: "sample", year: YEAR, src: "img/s/" + s.id + ".webp", thumb: "img/s/" + s.id + "-s.webp" }, s, { id: "s-" + s.id }));
+  const SAMPLES = F.samples.map(s => Object.assign({ origin: "sample", year: YEAR, src: "img/s/" + s.id + ".webp", thumb: "img/s/" + s.id + "-s.webp", audio: "audio/tr-" + s.id + ".mp3" }, s, { id: "s-" + s.id }));
   const KEPT = ["artist", "age", "title", "medium", "year", "frame", "said", "note", "appraisal", "desc", "ar", "at", "n", "removedAt"];
 
   /* whatever was saved, read it back safely */
@@ -1049,7 +1049,7 @@
     $("#tourbtn").addEventListener("click", () => M.startTour());
     $("#exitbtn").addEventListener("click", () => M.openShop());
     $("#officebtn").addEventListener("click", openOffice);
-    $("#cat").addEventListener("click", () => { wakeCat(); if (++pats === 3) toast("Bekçi ilgini not aldı."); else say("Bekçi iki gözünü de açıyor, sonra yeniden kapatıyor."); });
+    $("#cat").addEventListener("click", () => { wakeCat(); if (++pats === 3) toast("Bekçi Bade ilgini not aldı."); else say("Bade iki gözünü de açıyor, sonra yeniden kapatıyor."); });
     $$("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
     /* A double tap must not press what has just appeared under the finger. The place is remembered with
        what was open at the time; if that changed before a quick second tap, the second one does not count. */
