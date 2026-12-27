@@ -2,12 +2,12 @@
 
 **Live:** https://sguven.github.io
 
-Project portfolio of Serhat Guven: nineteen projects built with AI, in six groups: Risk Simulations, Health & Fitness, Social Media, Daily Briefings, Personal Finance and Personal Projects. Fourteen have full case studies.
+Project portfolio of Serhat Guven: seventeen projects built with AI, in five groups: Risk Simulations, Social Media, Daily Briefings, Personal Finance and Personal Projects. Twelve have full case studies. More interactive pieces are on [claude.ai/u/serhatguven](https://claude.ai/u/serhatguven).
 
 | Path | What it is |
 |---|---|
 | `index.html` | The portfolio home page: hero, featured projects, all projects with a category filter, about and contact (images open in an in-page viewer; viewed projects are kept in the browser's local storage) |
-| `projects/` | Case studies (`risklab/`, `black-scholes-lab/`, `xva-lab/`, `vol-corr-lab/`, `calorielog/`, `workoutlog/`, `cellbycell1/`, `thedayinbrief/`, `world-brief/`, `investment-portfolio/`, `cash-flow/`, `hanzi-workshop/`, `koprukoy-3d/`, `cesnigir-der/`): problem, solution, architecture, technology, challenges, results |
+| `projects/` | Case studies (`risklab/`, `black-scholes-lab/`, `xva-lab/`, `vol-corr-lab/`, `cellbycell1/`, `thedayinbrief/`, `world-brief/`, `investment-portfolio/`, `cash-flow/`, `hanzi-workshop/`, `koprukoy-3d/`, `cesnigir-der/`): problem, solution, architecture, technology, challenges, results |
 | `assets/` | Shared styles (`site.css`, `case.css`) and script (`site.js`) |
 | `img/` | Screenshots of real outputs; `img/thumbs/` holds the 16:10 card images, `img/cases/` the case-study screenshots. Finance app screenshots use illustrative figures |
 | `archive/v2-gamified/` | Previous (gamified, six-field) version, kept for reference; also saved as branch `archive/v2-gamified` |

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Serhat Guven — Projects</title>
-<meta name="description" content="Projects Serhat Guven has made with AI: personal finance tools, automated news briefs and everyday apps. 19 projects, 18 live.">
+<meta name="description" content="Projects Serhat Guven has made with AI: risk simulations, personal finance tools, automated news briefs and family projects. 17 projects, 16 live.">
 <meta property="og:title" content="Serhat Guven — Projects">
-<meta property="og:description" content="Risk simulations, personal finance tools, health trackers, automated briefs and family projects, all made with AI.">
+<meta property="og:description" content="Risk simulations, personal finance tools, automated briefs and family projects, all made with AI.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sguven.github.io/">
 <meta property="og:image" content="https://sguven.github.io/img/og-cover-v4.jpg">
@@ -33,6 +33,12 @@
 .cats a:hover{color:var(--accent);text-decoration:none}
 .cats-list a:not(:last-child)::after{content:"·";margin:0 9px;color:var(--faint)}
 .duo{scroll-margin-top:84px}
+
+/* Claude profile */
+.claude-box{display:flex;justify-content:space-between;align-items:center;gap:36px;margin-top:48px;padding:28px 32px;border:1px solid color-mix(in srgb,var(--accent) 25%,#fff);border-radius:18px;background:var(--accent-soft)}
+.claude-box h2{margin:8px 0 0;font-size:28px;line-height:1.15;letter-spacing:-.01em}
+.claude-box p:not(.label){margin:8px 0 0;max-width:660px;font-size:17px;line-height:1.55;color:var(--body)}
+.claude-box .btn{flex:none}
 
 /* Work */
 .sec{margin-top:96px}
@@ -137,6 +143,8 @@ figure.frame{margin:0}
   .hero h1{font-size:42px}
   .lede{font-size:19px}
   .sec{margin-top:72px}
+  .claude-box{flex-direction:column;align-items:flex-start;gap:20px;margin-top:36px;padding:22px 20px}
+  .claude-box h2{font-size:24px}
   .sec-head{flex-direction:column;align-items:flex-start;gap:14px}
   .sec-head h2,.about h2{font-size:30px}
   .feature{padding:14px;border-radius:16px}
@@ -176,13 +184,22 @@ figure.frame{margin:0}
 <a class="btn primary" href="#work">View projects <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
 <a class="btn" href="#about">About me</a>
 </div>
-<p class="cats"><b>19 projects</b> in 6 groups: <span class="cats-list"><a href="#g-risk">Risk Simulations</a> <a href="#g-health">Health &amp; Fitness</a> <a href="#g-social">Social Media</a> <a href="#g-daily">Daily Briefings</a> <a href="#g-finance">Personal Finance</a> <a href="#g-personal">Personal Projects</a></span></p>
+<p class="cats"><b>17 projects</b> in 5 groups: <span class="cats-list"><a href="#g-risk">Risk Simulations</a> <a href="#g-social">Social Media</a> <a href="#g-daily">Daily Briefings</a> <a href="#g-finance">Personal Finance</a> <a href="#g-personal">Personal Projects</a></span></p>
+</section>
+
+<section class="claude-box" id="claude" aria-labelledby="claude-h">
+<div>
+<p class="label accent">Claude profile</p>
+<h2 id="claude-h">More on my Claude profile</h2>
+<p>Interactive pieces that open and run right on Claude: Market Ocean, a 3D warehouse, short interactive films, and the workout and calorie logs I use myself.</p>
+</div>
+<a class="btn accent" href="https://claude.ai/u/serhatguven" target="_blank" rel="noopener">claude.ai/u/serhatguven <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
 </section>
 
 <section class="sec" id="work" aria-labelledby="work-h">
 <div class="sec-head">
 <div><p class="label accent">Selected work</p><h2 id="work-h">Projects</h2><p class="sub">Grouped by theme, with a closer look at each.</p></div>
-<p class="progress" aria-live="polite"><span class="bar"><i id="bar1"></i></span><span><span class="n-seen">0</span> of 19 viewed</span></p>
+<p class="progress" aria-live="polite"><span class="bar"><i id="bar1"></i></span><span><span class="n-seen">0</span> of 17 viewed</span></p>
 </div>
 
 <div class="group" id="g-featured">
@@ -230,35 +247,9 @@ figure.frame{margin:0}
 </div>
 </article>
 </div>
-</section><section class="duo" id="g-health" aria-labelledby="duo-health">
-<div class="duo-head">
-<p class="f-num">02</p>
-<p class="meta"><span>Applications</span><span class="plat">2 apps · on the phone</span></p>
-<h3 id="duo-health">Health &amp; Fitness Apps</h3>
-<p class="f-desc">Two everyday logging apps that live on the phone&#x27;s home screen: one for meals and calories, one for workouts.</p>
-</div>
-<div class="duo-grid pair">
-<article class="card proj" id="calorielog" data-id="calorielog" data-cat="apps">
-<a class="frame" href="img/calorielog.jpg" data-lightbox data-cap="Sample data."><img src="img/thumbs/calorielog.jpg" width="1600" height="1000" loading="lazy" alt="CalorieLog on a phone: daily calorie ring with macros, and a trends screen with a 7-day calorie chart and weight log"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
-<div class="c-body">
-<p class="meta"><span class="status live">Live</span><span class="plat">Mobile web app</span></p>
-<h3>CalorieLog</h3>
-<p class="c-desc">Photograph or type a meal and AI estimates the calories and macros; the day adds up in a simple diary with trends and a weight log.</p>
-<div class="c-links"><a class="icon-link" href="projects/calorielog/">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="icon-link live" href="https://sguven.github.io/calorie-demo/" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span>Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
-</div>
-</article><article class="card proj" id="workoutlog" data-id="workoutlog" data-cat="apps">
-<a class="frame" href="img/workoutlog.jpg" data-lightbox data-cap="Next workout and muscle map screens, with sample data."><img src="img/thumbs/workoutlog.jpg" width="1600" height="1000" loading="lazy" alt="WorkoutLog Pro on a phone: next workout card with a weekly tracker, and a muscle map showing sets per muscle"><span class="seen-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Viewed</span></a>
-<div class="c-body">
-<p class="meta"><span class="status live">Live</span><span class="plat">Mobile web app</span></p>
-<h3>WorkoutLog Pro</h3>
-<p class="c-desc">A gym log built for entry between sets, with an AI-written program, a rest timer and a weekly view of sets per muscle, plus a coaching email every Sunday.</p>
-<div class="c-links"><a class="icon-link" href="projects/workoutlog/">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="icon-link live" href="https://sguven.github.io/workoutlog-demo/" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span>Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
-</div>
-</article>
-</div>
 </section><section class="duo" id="g-social" aria-labelledby="duo-social">
 <div class="duo-head">
-<p class="f-num">03</p>
+<p class="f-num">02</p>
 <p class="meta"><span>Content &amp; Publishing</span><span class="plat">2 accounts · fully automated</span></p>
 <h3 id="duo-social">AI-Automated Social Media</h3>
 <p class="f-desc">Two accounts built to run on their own: AI creates each original post and a scheduler publishes it at prime time, with no manual step.</p>
@@ -285,7 +276,7 @@ figure.frame{margin:0}
 </div>
 </section><section class="duo" id="g-daily" aria-labelledby="duo-brief">
 <div class="duo-head">
-<p class="f-num">04</p>
+<p class="f-num">03</p>
 <p class="meta"><span>AI &amp; Automation</span><span class="plat">4 projects · scheduled routines</span></p>
 <h3 id="duo-brief">Automated Daily Briefings</h3>
 <p class="f-desc">Scheduled AI routines that research, write and deliver a fresh issue on their own, mostly by email.</p>
@@ -327,7 +318,7 @@ figure.frame{margin:0}
 </div>
 </section><section class="duo" id="g-finance" aria-labelledby="duo-money">
 <div class="duo-head">
-<p class="f-num">05</p>
+<p class="f-num">04</p>
 <p class="meta"><span>Finance &amp; Fintech</span><span class="plat">2 projects · Mac and iPhone</span></p>
 <h3 id="duo-money">Personal Finance</h3>
 <p class="f-desc">Two personal finance tools that keep the data on the device: one tracks net worth and where it is heading, the other projects the bank balance day by day.</p>
@@ -353,7 +344,7 @@ figure.frame{margin:0}
 </div>
 </section><section class="duo" id="g-personal" aria-labelledby="duo-own">
 <div class="duo-head">
-<p class="f-num">06</p>
+<p class="f-num">05</p>
 <p class="meta"><span>Personal Projects</span><span class="plat">5 projects · in the browser</span></p>
 <h3 id="duo-own">Personal Projects</h3>
 <p class="f-desc">Projects made for family, for a village community and for my own learning: a village website, learning games for a young child, a 3D model of a small town, a Mandarin course and a pocket game console.</p>
@@ -435,7 +426,7 @@ figure.frame{margin:0}
 
 <div class="dock" id="dock" role="status" aria-live="polite">
 <span class="bar"><i id="bar2"></i></span>
-<span class="dock-t"><span class="n-seen">0</span> of 19 viewed <em id="dock-m"></em></span>
+<span class="dock-t"><span class="n-seen">0</span> of 17 viewed <em id="dock-m"></em></span>
 <button class="dock-b" id="dock-b" type="button">Next project →</button>
 </div>
 
